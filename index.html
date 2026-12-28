@@ -384,6 +384,88 @@
   @media (max-width:760px){
     .review-card{width:82vw;}
   }
+
+  /* ===== NAV MENU FIX (additive) =====
+     The close ("X") icon reuses the hamburger's span colour, which is white
+     whenever the header hasn't scrolled yet — invisible against the white
+     mobile menu panel behind it. Force it dark whenever the menu is open. */
+  .nav-links.open ~ .nav-cta .hamburger span{background:var(--navy);}
+
+  /* ===== EXTRA NAV LINK STYLING (additive) ===== */
+  .nav-link-admin{opacity:.9;}
+  .nav-links a .nav-link-icon{margin-right:6px;}
+
+  /* ===== REVIEWS CTA BUTTON (additive) ===== */
+  .reviews-cta{text-align:center;margin:-20px auto 34px;}
+
+  /* ===== REVIEW CARD ENHANCEMENTS (additive) ===== */
+  .review-card{min-height:240px;}
+  .review-card.star-only{align-items:center;text-align:center;justify-content:center;gap:16px;}
+  .review-card.star-only .review-stars{font-size:1.5rem;}
+  .review-quote-icon{color:var(--teal);opacity:.25;font-size:1.8rem;}
+  .review-card .review-text.clamped{
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .review-read-more{
+    align-self:flex-start;background:none;border:none;color:var(--teal-dark);font-weight:700;
+    font-size:.82rem;cursor:pointer;padding:0;margin-top:-10px;
+  }
+  .review-read-more:hover{text-decoration:underline;}
+  .media-thumb{
+    position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden;flex:0 0 auto;
+    border:1px solid var(--border);background:#000;cursor:pointer;padding:0;transition:.25s ease;
+    display:block;
+  }
+  .media-thumb:hover{transform:scale(1.06);box-shadow:var(--shadow);}
+  .review-card .review-media-strip .media-thumb img,
+  .review-card .review-media-strip .media-thumb video{
+    width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+    border:none;border-radius:0;background:transparent;
+  }
+  .media-thumb .thumb-play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(15,34,56,.35);color:#fff;font-size:1.3rem;
+  }
+  @media (max-width:760px){
+    .media-thumb{width:78px;height:78px;}
+  }
+
+  /* ===== MEDIA LIGHTBOX (additive) ===== */
+  body.lightbox-open{overflow:hidden;}
+  .media-lightbox{
+    position:fixed;inset:0;z-index:4000;background:rgba(8,14,22,.94);
+    display:none;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .25s ease;
+  }
+  .media-lightbox.open{display:flex;opacity:1;}
+  .lightbox-stage{max-width:90vw;max-height:80vh;display:flex;align-items:center;justify-content:center;}
+  .lightbox-stage img,.lightbox-stage video{
+    max-width:90vw;max-height:80vh;border-radius:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7);background:#000;
+  }
+  .lightbox-close{
+    position:absolute;top:22px;right:26px;width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);color:#fff;
+    font-size:1.6rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .lightbox-close:hover{background:#fff;color:var(--navy);}
+  .lightbox-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;
+    background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);color:#fff;
+    font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .lightbox-nav:hover{background:#fff;color:var(--navy);}
+  .lightbox-nav.prev{left:18px;}
+  .lightbox-nav.next{right:18px;}
+  .lightbox-counter{
+    position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;
+    font-size:.85rem;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;letter-spacing:.04em;
+  }
+  @media (max-width:760px){
+    .lightbox-close{top:14px;right:14px;width:40px;height:40px;font-size:1.3rem;}
+    .lightbox-nav{width:42px;height:42px;}
+    .lightbox-nav.prev{left:8px;}
+    .lightbox-nav.next{right:8px;}
+  }
 </style>
 </head>
 <body>
@@ -400,6 +482,8 @@
       <a href="#reviews">Reviews</a>
       <a href="#about">About Us</a>
       <a href="#contact">Contact</a>
+      <a href="https://gopalson-travel.github.io/share-your-experience/" target="_blank" rel="noopener"><i class="fa-solid fa-comment-dots nav-link-icon"></i>Share Feedback</a>
+      <a href="https://gopalson-travel.github.io/admin/" target="_blank" rel="noopener" class="nav-link-admin"><i class="fa-solid fa-user-shield nav-link-icon"></i>Admin Panel</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-wa btn-sm" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener">
@@ -637,6 +721,12 @@
       <p>Real feedback from families and groups who've ridden with us across Punjab, Himachal Pradesh and Jammu &amp; Kashmir.</p>
     </div>
 
+    <div class="reviews-cta reveal">
+      <a href="https://gopalson-travel.github.io/share-your-experience/" target="_blank" rel="noopener" class="btn btn-dark btn-sm">
+        <i class="fa-solid fa-pen-to-square"></i> Share Your Experience
+      </a>
+    </div>
+
     <div id="reviewsSummary" class="reviews-summary" style="display:none;">
       <span class="stars" id="reviewsSummaryStars"></span>
       <span class="score" id="reviewsSummaryScore"></span>
@@ -845,6 +935,15 @@
 <div class="sticky-bar">
   <a class="call" href="tel:+919779431237"><i class="fa-solid fa-phone"></i> Call Now</a>
   <a class="wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<!-- ===== Media lightbox markup (additive) ===== -->
+<div class="media-lightbox" id="mediaLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close media viewer">&times;</button>
+  <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous media"><i class="fa-solid fa-chevron-left"></i></button>
+  <div class="lightbox-stage" id="lightboxStage"></div>
+  <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next media"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
 <script>
@@ -1104,15 +1203,23 @@
       return R2_PUBLIC_URL + '/' + objectKey;
     }
 
+    // Updated (additive edit): thumbnails are now buttons carrying data
+    // attributes so the lightbox script can read the full-size source and a
+    // play indicator is shown on video thumbnails.
     function renderMediaStrip(mediaItems) {
       if (!mediaItems || !mediaItems.length) return '';
       var html = '<div class="review-media-strip">';
       mediaItems.forEach(function (m) {
         var url = mediaUrl(m.object_key);
         if (m.media_type === 'video') {
-          html += '<video src="' + escapeHtml(url) + '" muted playsinline preload="metadata" title="Customer video"></video>';
+          html += '<button type="button" class="media-thumb" data-media-type="video" data-media-src="' + escapeHtml(url) + '" aria-label="Play customer video">' +
+                    '<video src="' + escapeHtml(url) + '" muted playsinline preload="metadata"></video>' +
+                    '<span class="thumb-play"><i class="fa-solid fa-play"></i></span>' +
+                  '</button>';
         } else {
-          html += '<img src="' + escapeHtml(url) + '" alt="Customer photo" loading="lazy">';
+          html += '<button type="button" class="media-thumb" data-media-type="image" data-media-src="' + escapeHtml(url) + '" aria-label="View customer photo">' +
+                    '<img src="' + escapeHtml(url) + '" alt="Customer photo" loading="lazy">' +
+                  '</button>';
         }
       });
       html += '</div>';
@@ -1131,11 +1238,29 @@
 
       reviews.forEach(function (r) {
         totalStars += Number(r.rating) || 0;
+
+        // Additive edit: classify the card so CSS can lay it out well for
+        // every case (with media, text-only, or a bare star rating).
+        var hasMedia = !!(r.review_media && r.review_media.length);
+        var hasText = !!(r.review_text && r.review_text.trim().length);
+        var cardClasses = ['review-card', hasMedia ? 'has-media' : 'no-media'];
+        if (!hasMedia && !hasText) cardClasses.push('star-only');
+
         var card = document.createElement('article');
-        card.className = 'review-card';
+        card.className = cardClasses.join(' ');
+
+        var isLong = hasText && r.review_text.trim().length > 220;
+        var textHtml;
+        if (hasText) {
+          textHtml = '<p class="review-text' + (isLong ? ' clamped' : '') + '">' + escapeHtml(r.review_text) + '</p>' +
+            (isLong ? '<button type="button" class="review-read-more">Read more</button>' : '');
+        } else {
+          textHtml = '<div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>';
+        }
+
         card.innerHTML =
           '<div class="review-stars" aria-label="' + escapeHtml(r.rating) + ' out of 5 stars">' + starString(r.rating) + '</div>' +
-          (r.review_text ? '<p class="review-text">' + escapeHtml(r.review_text) + '</p>' : '') +
+          textHtml +
           renderMediaStrip(r.review_media) +
           '<div class="review-author">' +
             '<div class="review-avatar">' + escapeHtml(initials(r.customer_name)) + '</div>' +
@@ -1149,6 +1274,16 @@
 
       carouselEl.appendChild(frag);
       if (loadingEl) loadingEl.style.display = 'none';
+
+      // Additive: wire up "Read more / Show less" toggles for long reviews.
+      carouselEl.querySelectorAll('.review-read-more').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var textEl = btn.previousElementSibling;
+          if (!textEl) return;
+          var isClamped = textEl.classList.toggle('clamped');
+          btn.textContent = isClamped ? 'Read more' : 'Show less';
+        });
+      });
 
       if (reviews.length > 1 && navEl) navEl.style.display = 'flex';
 
@@ -1199,6 +1334,109 @@
     // Reviews widget must never break the rest of the page.
     var loadingElFallback = document.getElementById('reviewsLoading');
     if (loadingElFallback) loadingElFallback.style.display = 'none';
+  }
+})();
+</script>
+
+<!-- ===== Review media lightbox (additive, self-contained) ===== -->
+<script>
+(function () {
+  try {
+    var lightbox = document.getElementById('mediaLightbox');
+    var stage = document.getElementById('lightboxStage');
+    var closeBtn = document.getElementById('lightboxClose');
+    var prevBtn = document.getElementById('lightboxPrev');
+    var nextBtn = document.getElementById('lightboxNext');
+    var counterEl = document.getElementById('lightboxCounter');
+    if (!lightbox || !stage) return;
+
+    var currentItems = [];
+    var currentIndex = 0;
+
+    function renderStage() {
+      var item = currentItems[currentIndex];
+      if (!item) return;
+      stage.innerHTML = '';
+      var el;
+      if (item.type === 'video') {
+        el = document.createElement('video');
+        el.src = item.src;
+        el.controls = true;
+        el.autoplay = true;
+        el.playsInline = true;
+      } else {
+        el = document.createElement('img');
+        el.src = item.src;
+        el.alt = 'Customer media';
+      }
+      stage.appendChild(el);
+
+      var multi = currentItems.length > 1;
+      if (prevBtn) prevBtn.style.display = multi ? 'flex' : 'none';
+      if (nextBtn) nextBtn.style.display = multi ? 'flex' : 'none';
+      if (counterEl) counterEl.textContent = multi ? (currentIndex + 1) + ' / ' + currentItems.length : '';
+    }
+
+    function openLightbox(items, index) {
+      currentItems = items || [];
+      currentIndex = index || 0;
+      if (!currentItems.length) return;
+      renderStage();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      stage.innerHTML = '';
+    }
+
+    function showNext() {
+      if (!currentItems.length) return;
+      currentIndex = (currentIndex + 1) % currentItems.length;
+      renderStage();
+    }
+    function showPrev() {
+      if (!currentItems.length) return;
+      currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
+      renderStage();
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (nextBtn) nextBtn.addEventListener('click', showNext);
+    if (prevBtn) prevBtn.addEventListener('click', showPrev);
+
+    // Click on the dark backdrop (not on the stage/controls) closes it.
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    });
+
+    // Delegate on document so this also works for the asynchronously
+    // rendered review cards (and any media added later).
+    document.addEventListener('click', function (e) {
+      var thumb = e.target.closest ? e.target.closest('.media-thumb') : null;
+      if (!thumb) return;
+      var strip = thumb.closest('.review-media-strip');
+      if (!strip) return;
+      var thumbs = Array.prototype.slice.call(strip.querySelectorAll('.media-thumb'));
+      var items = thumbs.map(function (t) {
+        return { type: t.getAttribute('data-media-type'), src: t.getAttribute('data-media-src') };
+      });
+      var idx = thumbs.indexOf(thumb);
+      openLightbox(items, idx);
+    });
+  } catch (err) {
+    // The lightbox must never break the rest of the page.
   }
 })();
 </script>

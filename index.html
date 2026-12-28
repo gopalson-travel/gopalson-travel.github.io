@@ -334,6 +334,56 @@
     .sticky-bar a.wa{background:#25D366;color:#fff;}
     .float-wa{width:52px;height:52px;bottom:76px;right:18px;font-size:1.4rem;}
   }
+
+  /* ===== REVIEWS / TESTIMONIALS (additive) ===== */
+  .reviews-section{background:#fff;}
+  .reviews-summary{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:-30px auto 40px;}
+  .reviews-summary .stars{color:var(--orange);font-size:1.1rem;letter-spacing:2px;}
+  .reviews-summary .score{font-weight:800;color:var(--navy);font-size:1.05rem;}
+  .reviews-summary .count{color:var(--muted);font-size:.9rem;}
+  .reviews-carousel-wrap{position:relative;}
+  .reviews-carousel{
+    display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
+    padding:8px 4px 28px;scrollbar-width:thin;scrollbar-color:var(--teal) #eef2f1;
+    -webkit-overflow-scrolling:touch;
+  }
+  .reviews-carousel::-webkit-scrollbar{height:7px;}
+  .reviews-carousel::-webkit-scrollbar-track{background:#eef2f1;border-radius:999px;}
+  .reviews-carousel::-webkit-scrollbar-thumb{background:var(--teal);border-radius:999px;}
+  .review-card{
+    scroll-snap-align:start;flex:0 0 auto;width:320px;max-width:85vw;
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 24px;display:flex;flex-direction:column;gap:14px;
+    transition:.3s ease;
+  }
+  .review-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+  .review-card .review-stars{color:var(--orange);font-size:1rem;letter-spacing:2px;}
+  .review-card .review-text{color:var(--ink);font-size:.95rem;line-height:1.65;flex-grow:1;}
+  .review-card .review-media-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;}
+  .review-card .review-media-strip img,.review-card .review-media-strip video{
+    width:76px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#000;
+    border:1px solid var(--border);
+  }
+  .review-card .review-author{display:flex;align-items:center;gap:12px;margin-top:4px;}
+  .review-avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+  }
+  .review-author-name{font-weight:700;color:var(--navy);font-size:.92rem;}
+  .review-author-meta{font-size:.76rem;color:var(--muted);}
+  .reviews-nav{display:flex;justify-content:center;gap:14px;margin-top:4px;}
+  .reviews-nav button{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:#fff;
+    color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:1rem;transition:.25s;
+  }
+  .reviews-nav button:hover{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .reviews-empty,.reviews-loading{text-align:center;color:var(--muted);padding:30px 0;font-size:.95rem;}
+  .reviews-loading i{margin-right:8px;animation:spin 1s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (max-width:760px){
+    .review-card{width:82vw;}
+  }
 </style>
 </head>
 <body>
@@ -347,6 +397,7 @@
       <a href="#home">Home</a>
       <a href="#destinations">Destinations</a>
       <a href="#fleet">Our Vehicles</a>
+      <a href="#reviews">Reviews</a>
       <a href="#about">About Us</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -574,6 +625,32 @@
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow" style="justify-content:center;">What Our Customers Say</p>
+      <h2>Trusted By Travellers Like You</h2>
+      <p>Real feedback from families and groups who've ridden with us across Punjab, Himachal Pradesh and Jammu &amp; Kashmir.</p>
+    </div>
+
+    <div id="reviewsSummary" class="reviews-summary" style="display:none;">
+      <span class="stars" id="reviewsSummaryStars"></span>
+      <span class="score" id="reviewsSummaryScore"></span>
+      <span class="count" id="reviewsSummaryCount"></span>
+    </div>
+
+    <div class="reviews-carousel-wrap reveal">
+      <div class="reviews-loading" id="reviewsLoading"><i class="fa-solid fa-circle-notch"></i> Loading reviews…</div>
+      <div class="reviews-empty" id="reviewsEmpty" style="display:none;">Be the first to share your experience with Gopalson Travel!</div>
+      <div class="reviews-carousel" id="reviewsCarousel"></div>
+      <div class="reviews-nav" id="reviewsNav" style="display:none;">
+        <button type="button" id="reviewsPrev" aria-label="Scroll reviews left"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" id="reviewsNext" aria-label="Scroll reviews right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
     </div>
   </div>
 </section>
@@ -868,6 +945,262 @@
     const text = encodeURIComponent(lines.join('\n'));
     window.open(`https://wa.me/919779431237?text=${text}`, '_blank', 'noopener');
   });
+</script>
+
+<!-- ===== Supabase analytics (additive, non-blocking, runs in the background) ===== -->
+<script>
+(function () {
+  try {
+    var SUPABASE_URL = 'https://znqxbgowwnkbrenfoemr.supabase.co';
+    var SUPABASE_ANON_KEY = 'sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ';
+    var REST = SUPABASE_URL + '/rest/v1/analytics_events';
+
+    function restHeaders(extra) {
+      var h = {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json'
+      };
+      for (var k in extra) h[k] = extra[k];
+      return h;
+    }
+
+    function detectDevice() {
+      var ua = navigator.userAgent || '';
+      if (/iPad|Tablet|Nexus 7|Nexus 10|SM-T/i.test(ua)) return 'tablet';
+      if (/Mobi|Android|iPhone|iPod|Windows Phone/i.test(ua)) return 'mobile';
+      if (/Macintosh|Windows NT|X11/i.test(ua)) return 'desktop';
+      return 'other';
+    }
+
+    function detectReferrer() {
+      var ref = document.referrer;
+      if (!ref) return 'direct';
+      try {
+        var host = new URL(ref).hostname;
+        if (/(^|\.)google\.|(^|\.)bing\.|(^|\.)yahoo\.|(^|\.)duckduckgo\.|(^|\.)baidu\.|(^|\.)yandex\./i.test(host)) return 'search';
+        return 'other';
+      } catch (e) {
+        return 'other';
+      }
+    }
+
+    var deviceType = detectDevice();
+    var referrerType = detectReferrer();
+    var pagePath = (location.pathname || '/').slice(0, 300);
+
+    // Note: navigator.sendBeacon can't attach the apikey/Authorization headers
+    // Supabase requires, so every event is sent with fetch(..., {keepalive:true})
+    // instead, which still fires reliably during page unload.
+    function sendBeaconOrFetch(url, method, headers, body) {
+      return fetch(url, {
+        method: method,
+        headers: headers,
+        body: body ? JSON.stringify(body) : undefined,
+        keepalive: true
+      }).catch(function () { /* never let analytics break the page */ });
+    }
+
+    // --- Pageview event ---------------------------------------------------
+    var pageviewId = null;
+    if (window.crypto && crypto.randomUUID) {
+      pageviewId = crypto.randomUUID();
+      sendBeaconOrFetch(REST, 'POST', restHeaders({ 'Prefer': 'return=minimal' }), {
+        id: pageviewId,
+        event_type: 'pageview',
+        page_path: pagePath,
+        device_type: deviceType,
+        referrer_type: referrerType
+      });
+    }
+
+    // --- Fill in duration_seconds once, on page hide/unload ---------------
+    var startTime = Date.now();
+    var durationSent = false;
+    function sendDuration() {
+      if (durationSent || !pageviewId) return;
+      durationSent = true;
+      var seconds = Math.min(21600, Math.max(0, Math.round((Date.now() - startTime) / 1000)));
+      var url = REST + '?id=eq.' + encodeURIComponent(pageviewId);
+      try {
+        fetch(url, {
+          method: 'PATCH',
+          headers: restHeaders({ 'Prefer': 'return=minimal' }),
+          body: JSON.stringify({ duration_seconds: seconds }),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) { /* ignore */ }
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') sendDuration();
+    });
+    window.addEventListener('pagehide', sendDuration);
+
+    // --- Call-click / WhatsApp-click events --------------------------------
+    function logEvent(eventType) {
+      sendBeaconOrFetch(REST, 'POST', restHeaders({ 'Prefer': 'return=minimal' }), {
+        event_type: eventType,
+        page_path: pagePath,
+        device_type: deviceType,
+        referrer_type: referrerType
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      if (href.indexOf('tel:') === 0) {
+        logEvent('call_click');
+      } else if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) {
+        logEvent('whatsapp_click');
+      }
+    }, true);
+  } catch (err) {
+    // Analytics must never break the site.
+  }
+})();
+</script>
+
+<!-- ===== Customer reviews carousel, backed by Supabase (additive) ===== -->
+<script>
+(function () {
+  try {
+    var SUPABASE_URL = 'https://znqxbgowwnkbrenfoemr.supabase.co';
+    var SUPABASE_ANON_KEY = 'sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ';
+    var R2_PUBLIC_URL = 'https://pub-2ee027ccc4b045d396fad1729d0650a9.r2.dev';
+
+    var carouselEl = document.getElementById('reviewsCarousel');
+    var loadingEl = document.getElementById('reviewsLoading');
+    var emptyEl = document.getElementById('reviewsEmpty');
+    var navEl = document.getElementById('reviewsNav');
+    var summaryEl = document.getElementById('reviewsSummary');
+    var summaryStarsEl = document.getElementById('reviewsSummaryStars');
+    var summaryScoreEl = document.getElementById('reviewsSummaryScore');
+    var summaryCountEl = document.getElementById('reviewsSummaryCount');
+    var prevBtn = document.getElementById('reviewsPrev');
+    var nextBtn = document.getElementById('reviewsNext');
+
+    if (!carouselEl) return; // section not present, nothing to do
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function starString(rating) {
+      rating = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+      return '★★★★★☆☆☆☆☆'.slice(5 - rating, 10 - rating);
+    }
+
+    function initials(name) {
+      var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '?';
+      return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+    }
+
+    function mediaUrl(objectKey) {
+      return R2_PUBLIC_URL + '/' + objectKey;
+    }
+
+    function renderMediaStrip(mediaItems) {
+      if (!mediaItems || !mediaItems.length) return '';
+      var html = '<div class="review-media-strip">';
+      mediaItems.forEach(function (m) {
+        var url = mediaUrl(m.object_key);
+        if (m.media_type === 'video') {
+          html += '<video src="' + escapeHtml(url) + '" muted playsinline preload="metadata" title="Customer video"></video>';
+        } else {
+          html += '<img src="' + escapeHtml(url) + '" alt="Customer photo" loading="lazy">';
+        }
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderReviews(reviews) {
+      if (!reviews || !reviews.length) {
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (emptyEl) emptyEl.style.display = 'block';
+        return;
+      }
+
+      var totalStars = 0;
+      var frag = document.createDocumentFragment();
+
+      reviews.forEach(function (r) {
+        totalStars += Number(r.rating) || 0;
+        var card = document.createElement('article');
+        card.className = 'review-card';
+        card.innerHTML =
+          '<div class="review-stars" aria-label="' + escapeHtml(r.rating) + ' out of 5 stars">' + starString(r.rating) + '</div>' +
+          (r.review_text ? '<p class="review-text">' + escapeHtml(r.review_text) + '</p>' : '') +
+          renderMediaStrip(r.review_media) +
+          '<div class="review-author">' +
+            '<div class="review-avatar">' + escapeHtml(initials(r.customer_name)) + '</div>' +
+            '<div>' +
+              '<div class="review-author-name">' + escapeHtml(r.customer_name) + '</div>' +
+              '<div class="review-author-meta">Verified customer</div>' +
+            '</div>' +
+          '</div>';
+        frag.appendChild(card);
+      });
+
+      carouselEl.appendChild(frag);
+      if (loadingEl) loadingEl.style.display = 'none';
+
+      if (reviews.length > 1 && navEl) navEl.style.display = 'flex';
+
+      if (summaryEl) {
+        var avg = totalStars / reviews.length;
+        summaryStarsEl.textContent = starString(Math.round(avg));
+        summaryScoreEl.textContent = avg.toFixed(1) + ' / 5';
+        summaryCountEl.textContent = 'based on ' + reviews.length + (reviews.length === 1 ? ' review' : ' reviews');
+        summaryEl.style.display = 'flex';
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () {
+      carouselEl.scrollBy({ left: -340, behavior: 'smooth' });
+    });
+    if (nextBtn) nextBtn.addEventListener('click', function () {
+      carouselEl.scrollBy({ left: 340, behavior: 'smooth' });
+    });
+
+    var query = SUPABASE_URL +
+      '/rest/v1/reviews' +
+      '?select=id,customer_name,rating,review_text,created_at,review_media(object_key,media_type)' +
+      '&status=eq.approved' +
+      '&order=created_at.desc' +
+      '&limit=20';
+
+    fetch(query, {
+      method: 'GET',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+      }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Failed to load reviews');
+        return res.json();
+      })
+      .then(function (data) {
+        renderReviews(Array.isArray(data) ? data : []);
+      })
+      .catch(function () {
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (emptyEl) {
+          emptyEl.style.display = 'block';
+        }
+      });
+  } catch (err) {
+    // Reviews widget must never break the rest of the page.
+    var loadingElFallback = document.getElementById('reviewsLoading');
+    if (loadingElFallback) loadingElFallback.style.display = 'none';
+  }
+})();
 </script>
 </body>
 </html>

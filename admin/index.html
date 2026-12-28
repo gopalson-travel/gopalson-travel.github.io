@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>Admin | Gopalson Travel</title>
+<link rel="icon" href="https://gopalson-travel.github.io/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0d9488;--orange:#f97316;--gold:#f59e0b;--navy:#0f2238;--ink:#1f2937;--muted:#5b6b7b;--bg:#fbfaf7;--card:#fff;--line:#e6e9eb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e7edf3;--muted:#9fb0c0;--bg:#0a1420;--card:#101e2e;--line:#1e3045;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:15px/1.55 Inter,'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.3}
+h2{font-size:1.05rem;margin-bottom:10px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button{cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.del{color:#e11d48}
+header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header img{height:44px}
+header h1{font-size:1rem;margin-right:auto}
+header button{background:transparent;color:#fff;border-color:#ffffff40}
+header button.on{background:var(--teal)}
+main{max-width:980px;margin:auto;padding:18px 14px 60px}
+section{animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row>select,.row>input{width:auto;flex:1;min-width:140px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid .box{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--card);border-radius:16px;padding:14px;border-top:4px solid var(--teal)}
+.stats b{display:block;font:800 1.7rem Poppins}
+small,.mut{color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;overflow-x:auto}
+.chart button{flex:1;min-width:8px;height:100%;padding:0;border:0;border-radius:4px;background:none;display:flex;align-items:flex-end}
+.chart i{width:100%;background:var(--teal);border-radius:4px 4px 0 0}
+.chart button:hover i{background:var(--orange)}
+.bar{display:block;width:100%;border:0;border-radius:8px;text-align:left;margin-bottom:5px;padding:6px 10px;background:linear-gradient(90deg,#0d948833 var(--w),transparent var(--w));overflow-wrap:anywhere}
+.bar b{float:right;margin-left:8px}
+.stars{color:var(--gold);letter-spacing:2px}
+.tag{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#f9731625;float:right}
+.approved .tag{background:#0d948830}.rejected .tag{background:#e11d4825}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.media{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.media figure{position:relative}
+.media img,.media video{width:92px;height:92px;object-fit:cover;border-radius:12px;background:#000;display:block}
+.media figure button{position:absolute;top:2px;right:2px;padding:0 8px}
+dialog{margin:auto;width:min(560px,94vw);max-height:92dvh;border:0;border-radius:20px;padding:20px;background:var(--bg);color:var(--ink);animation:in .25s}
+dialog::backdrop{background:#000c}
+label{display:block;font-weight:600;margin:10px 0 4px}
+#pick button{border:0;background:none;font-size:2.2rem;padding:0 4px;color:var(--gold)}
+#cam video{width:100%;border-radius:14px;background:#000;margin-bottom:10px}
+#login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:linear-gradient(165deg,var(--teal),var(--navy) 55%,var(--orange))}
+#login form{background:var(--card);border-radius:20px;padding:26px;width:min(380px,100%);text-align:center}
+#login img{height:80px;margin:0 auto 8px}
+#login label{text-align:left}
+#login .pri{width:100%;margin:16px 0 8px}
+#toast{margin:auto auto 20px;border:0;border-radius:12px;padding:11px 18px;background:var(--navy);color:#fff;max-width:92vw}
+</style>
+</head>
+<body>
+
+<div id="login">
+<form id="lf">
+  <img src="https://gopalson-travel.github.io/images/logo.png" alt="Gopalson Travel">
+  <h2 data-t="signin"></h2>
+  <label for="em" data-t="email"></label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw" data-t="pass"></label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="pri" data-t="login"></button>
+  <button type="button" class="lang"></button>
+</form>
+</div>
+
+<div id="app" hidden>
+<header>
+  <img src="https://gopalson-travel.github.io/images/logo.png" alt="">
+  <h1>Gopalson Travel</h1>
+  <button class="lang"></button><button id="out" data-t="logout"></button>
+</header>
+<main>
+  <nav class="row">
+    <button data-tab="dash" class="on" data-t="dash"></button>
+    <button data-tab="rev" data-t="reviews"></button>
+  </nav>
+
+  <section id="dash">
+    <div class="row" id="ranges"></div>
+    <div class="row" id="custom" hidden><input type="date" id="from"><input type="date" id="to"></div>
+    <div class="row"><select id="fPage"></select><select id="fDev"></select><select id="fRef"></select><button id="reset" data-t="reset"></button><button id="refresh" data-t="refresh"></button></div>
+    <p class="box" id="summary"></p>
+    <div class="stats" id="stats"></div>
+    <div class="box"><h2 data-t="daily"></h2><div class="chart" id="chart"></div><small data-t="tap"></small></div>
+    <div class="grid" id="splits"></div>
+  </section>
+
+  <section id="rev" hidden>
+    <div class="box" id="storage"></div>
+    <div class="row"><button class="pri" id="add" data-t="add"></button><input id="q" type="search"></div>
+    <div class="row" id="tabs"></div>
+    <div id="list"></div>
+  </section>
+</main>
+</div>
+
+<dialog id="ed">
+<form id="ef">
+  <h2 id="edTitle"></h2>
+  <label for="nm" data-t="name"></label><input id="nm" maxlength="120" required>
+  <label data-t="rating"></label><div id="pick"></div>
+  <label for="tx" data-t="text"></label><textarea id="tx" rows="4" maxlength="2000"></textarea>
+  <label for="st" data-t="status"></label><select id="st"></select>
+  <label data-t="media"></label>
+  <div class="media" id="edMedia"></div>
+  <div class="row"><button type="button" id="openCam" data-t="camera"></button><button type="button" id="openFile" data-t="gallery"></button></div>
+  <input type="file" id="file" accept="image/*,video/*" multiple hidden>
+  <div class="row"><button class="pri" id="save" data-t="save"></button><button type="button" id="cancel" data-t="close"></button></div>
+</form>
+</dialog>
+
+<dialog id="cam">
+  <video id="cv" autoplay playsinline muted></video>
+  <div class="row"><button class="pri" id="snap" data-t="photo"></button><button id="rec"></button><button id="camX" data-t="close"></button></div>
+</dialog>
+<div id="toast" popover="manual" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const R2="https://pub-2ee027ccc4b045d396fad1729d0650a9.r2.dev";
+const QUOTA_GB=10; // set this to match ORG_STORAGE_QUOTA_BYTES in the Edge Function
+const db=supabase.createClient("https://znqxbgowwnkbrenfoemr.supabase.co","sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ");
+
+/* [English, Hindi] */
+const T={signin:["Admin sign in","एडमिन लॉगिन"],email:["Email","ईमेल"],pass:["Password","पासवर्ड"],login:["Sign in","लॉगिन करें"],logout:["Log out","लॉगआउट"],
+dash:["Website visitors","वेबसाइट विज़िटर"],reviews:["Customer reviews","ग्राहक समीक्षाएँ"],today:["Today","आज"],d7:["Last 7 days","पिछले 7 दिन"],d30:["Last 30 days","पिछले 30 दिन"],d90:["Last 90 days","पिछले 90 दिन"],cust:["Choose dates","तारीख चुनें"],
+allPage:["All pages","सभी पेज"],allDev:["All devices","सभी डिवाइस"],allRef:["All sources","सभी स्रोत"],reset:["Clear filters","फ़िल्टर हटाएँ"],refresh:["Refresh","ताज़ा करें"],
+pageview:["Page visits","पेज विज़िट"],call_click:["Call button taps","कॉल बटन टैप"],whatsapp_click:["WhatsApp taps","व्हाट्सऐप टैप"],time:["Average time on page","पेज पर औसत समय"],sec:["sec","सेकंड"],
+sum:["{v} page visits led to {c} call taps and {w} WhatsApp taps.","{v} पेज विज़िट से {c} कॉल टैप और {w} व्हाट्सऐप टैप मिले।"],
+daily:["Visits per day","हर दिन की विज़िट"],tap:["Tap a bar to see only that day.","किसी एक दिन का डेटा देखने के लिए बार पर टैप करें।"],pages:["Top pages","सबसे ज़्यादा देखे गए पेज"],devices:["Devices","डिवाइस"],sources:["Where visitors came from","विज़िटर कहाँ से आए"],
+mobile:["Mobile","मोबाइल"],desktop:["Computer","कंप्यूटर"],tablet:["Tablet","टैबलेट"],other:["Other","अन्य"],direct:["Direct","सीधे"],search:["Search engine","सर्च इंजन"],none:["Nothing to show","दिखाने के लिए कुछ नहीं"],
+all:["All","सभी"],pending:["Pending","लंबित"],approved:["Approved","स्वीकृत"],rejected:["Rejected","अस्वीकृत"],approve:["Approve","स्वीकार करें"],reject:["Reject","अस्वीकार करें"],edit:["Edit","बदलें"],del:["Delete","हटाएँ"],
+add:["+ Add review","+ समीक्षा जोड़ें"],find:["Search name or text","नाम या शब्द खोजें"],name:["Customer name","ग्राहक का नाम"],rating:["Rating","रेटिंग"],text:["Review (optional)","समीक्षा (वैकल्पिक)"],status:["Status","स्थिति"],media:["Photos and videos (up to 100 MB each)","फ़ोटो और वीडियो (हर फ़ाइल 100 MB तक)"],
+camera:["Use camera","कैमरा खोलें"],gallery:["Choose files","फ़ाइल चुनें"],save:["Save review","समीक्षा सेव करें"],close:["Close","बंद करें"],photo:["Take photo","फ़ोटो लें"],rec:["Record video","वीडियो रिकॉर्ड करें"],stop:["Stop recording","रिकॉर्डिंग रोकें"],
+used:["Storage used by media","मीडिया द्वारा उपयोग स्टोरेज"],files:["files","फ़ाइलें"],sure:["Delete permanently? This cannot be undone.","हमेशा के लिए हटाएँ? इसे वापस नहीं लाया जा सकता।"],
+saved:["Saved","सेव हो गया"],deleted:["Deleted","हटा दिया गया"],up:["Uploading file","फ़ाइल अपलोड हो रही है"],bad:["Only photos or videos up to 100 MB","केवल 100 MB तक की फ़ोटो या वीडियो"],
+notAdmin:["This account is not an admin","यह खाता एडमिन नहीं है"],noCam:["Camera not available. Choose a file instead.","कैमरा उपलब्ध नहीं है। फ़ाइल चुनें।"],err:["Something went wrong","कुछ गड़बड़ हुई"],partial:["Deleted, but some files remain in storage","हटा दिया गया, पर कुछ फ़ाइलें स्टोरेज में रह गईं"]};
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let lang=0;try{lang=+localStorage.getItem("gt_lang")||0}catch(e){}
+const t=k=>T[k][lang];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const num=n=>n.toLocaleString(lang?"hi-IN":"en-IN");
+const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+let toastT;
+function toast(m){const e=$("#toast");e.textContent=m;try{e.hidePopover();e.showPopover()}catch(x){}clearTimeout(toastT);toastT=setTimeout(()=>{try{e.hidePopover()}catch(x){}},4000)}
+const fail=e=>{console.error(e);toast(t("err")+": "+(e.message||e))};
+const must=r=>{if(r.error)throw r.error;return r.data};
+async function fetchAll(make){let out=[],d;do{d=must(await make().range(out.length,out.length+999));out=out.concat(d)}while(d.length===1000);return out}
+
+/* ---- analytics ---- */
+let events=[],range="d7",seq=0;
+const day=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return day(d)};
+function setRange(r){range=r;if(r!=="cust"){$("#from").value=ago({today:0,d7:6,d30:29,d90:89}[r]);$("#to").value=ago(0)}loadStats()}
+async function loadStats(){
+  const me=++seq,a=$("#from").value,b=$("#to").value;drawRanges();
+  if(!a||!b||a>b)return;
+  const end=new Date(b+"T00:00");end.setDate(end.getDate()+1);
+  try{
+    const d=await fetchAll(()=>db.from("analytics_events").select("occurred_at,event_type,page_path,device_type,referrer_type,duration_seconds").gte("occurred_at",new Date(a+"T00:00").toISOString()).lt("occurred_at",end.toISOString()).order("occurred_at").order("id"));
+    if(me===seq){events=d;drawStats()}
+  }catch(e){fail(e)}
+}
+function drawRanges(){
+  $("#ranges").innerHTML=["today","d7","d30","d90","cust"].map(r=>`<button data-r="${r}" class="${r===range?"on":""}">${t(r)}</button>`).join("");
+  $("#custom").hidden=range!=="cust";
+}
+const FILTERS={fPage:"page_path",fDev:"device_type",fRef:"referrer_type"};
+function drawFilters(){
+  const lists={fPage:["allPage",[...new Set(events.map(e=>e.page_path))].sort()],fDev:["allDev",["mobile","desktop","tablet","other"]],fRef:["allRef",["direct","search","other"]]};
+  for(const id in lists){
+    const el=$("#"+id),v=el.value,[all,vals]=lists[id];
+    if(v&&!vals.includes(v))vals.push(v);
+    el.innerHTML=opt("",t(all))+vals.map(x=>opt(x,id==="fPage"?x:t(x))).join("");el.value=v;
+  }
+}
+function drawStats(){
+  drawFilters();
+  const rows=events.filter(e=>Object.entries(FILTERS).every(([id,k])=>!$("#"+id).value||e[k]===$("#"+id).value));
+  const count=k=>rows.filter(e=>e.event_type===k).length;
+  const views=rows.filter(e=>e.event_type==="pageview"),timed=views.filter(e=>e.duration_seconds!=null);
+  $("#summary").textContent=t("sum").replace("{v}",num(views.length)).replace("{c}",num(count("call_click"))).replace("{w}",num(count("whatsapp_click")));
+  $("#stats").innerHTML=["pageview","call_click","whatsapp_click"].map(k=>`<div><b>${num(count(k))}</b>${t(k)}</div>`).join("")+
+    `<div><b>${timed.length?num(Math.round(timed.reduce((s,e)=>s+e.duration_seconds,0)/timed.length))+" "+t("sec"):"—"}</b>${t("time")}</div>`;
+  const per={};for(let d=new Date($("#from").value+"T00:00");day(d)<=$("#to").value&&Object.keys(per).length<400;d.setDate(d.getDate()+1))per[day(d)]=0;
+  views.forEach(e=>{const k=day(new Date(e.occurred_at));if(k in per)per[k]++});
+  const max=Math.max(1,...Object.values(per));
+  $("#chart").innerHTML=Object.entries(per).map(([d,n])=>`<button data-day="${d}" title="${d}: ${n}" aria-label="${d}: ${n}"><i style="height:${n/max*100}%"></i></button>`).join("");
+  $("#splits").innerHTML=[["pages","fPage"],["devices","fDev"],["sources","fRef"]].map(([title,id])=>{
+    const c={};views.forEach(e=>c[e[FILTERS[id]]]=(c[e[FILTERS[id]]]||0)+1);
+    return `<div class="box"><h2>${t(title)}</h2>${Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,n])=>`<button class="bar" data-f="${id}" data-v="${esc(k)}" style="--w:${n/views.length*100}%">${esc(id==="fPage"?k:t(k))}<b>${num(n)}</b></button>`).join("")||`<small>${t("none")}</small>`}</div>`}).join("");
+}
+
+/* ---- reviews ---- */
+let reviews=[],tab="pending",cur=null,files=[],stars=5,busy=false;
+async function loadReviews(){
+  try{reviews=await fetchAll(()=>db.from("reviews").select("*,review_media(*)").order("created_at",{ascending:false}).order("id"));drawReviews()}catch(e){fail(e)}
+}
+const thumb=(m,extra="")=>{const u=m.url||R2+"/"+m.object_key;return `<figure>${m.media_type==="video"?`<video src="${esc(u)}" controls preload="metadata" playsinline></video>`:`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt=""></a>`}${extra}</figure>`};
+function drawReviews(){
+  const media=reviews.flatMap(r=>r.review_media),gb=media.reduce((s,m)=>s+Number(m.size_bytes),0)/1024**3;
+  $("#storage").innerHTML=`<h2>${t("used")}</h2><meter style="width:100%;height:18px" max="${QUOTA_GB}" high="${QUOTA_GB*.8}" value="${gb}"></meter><small>${gb<1?(gb*1024).toFixed(1)+" MB":gb.toFixed(2)+" GB"} / ${QUOTA_GB} GB, ${media.length} ${t("files")}</small>`;
+  $("#tabs").innerHTML=["pending","approved","rejected","all"].map(s=>`<button data-s="${s}" class="${s===tab?"on":""}">${t(s)} (${reviews.filter(r=>s==="all"||r.status===s).length})</button>`).join("");
+  const q=$("#q").value.toLowerCase();$("#q").placeholder=t("find");
+  $("#list").innerHTML=reviews.filter(r=>(tab==="all"||r.status===tab)&&(r.customer_name+" "+(r.review_text||"")).toLowerCase().includes(q)).map(r=>`<article class="box ${r.status}" data-id="${r.id}">
+<span class="tag">${t(r.status)}</span><h3>${esc(r.customer_name)}</h3>
+<span class="stars">${"★".repeat(r.rating)+"☆".repeat(5-r.rating)}</span> <small>${new Date(r.created_at).toLocaleDateString(lang?"hi-IN":"en-IN",{dateStyle:"medium"})}</small>
+<p class="txt">${esc(r.review_text)}</p><div class="media">${r.review_media.map(m=>thumb(m)).join("")}</div>
+<div class="row">${r.status!=="approved"?`<button class="on" data-a="approved">${t("approve")}</button>`:""}${r.status!=="rejected"?`<button data-a="rejected">${t("reject")}</button>`:""}<button data-a="edit">${t("edit")}</button><button class="del" data-a="del">${t("del")}</button></div></article>`).join("")||`<p class="mut">${t("none")}</p>`;
+}
+async function edge(body){
+  const {data,error}=await db.functions.invoke("reviews-media",{body});
+  if(error){const d=await error.context?.json?.().catch(()=>null);throw new Error(d?.error||error.message)}
+  return data;
+}
+const stamp=async()=>({reviewed_by:(await db.auth.getUser()).data.user.id,reviewed_at:new Date().toISOString()});
+async function act(id,a,btn){
+  const r=reviews.find(x=>x.id===id);
+  if(a==="edit")return openEditor(r);
+  if(a==="del"&&!confirm(t("sure")))return;
+  btn.disabled=true;
+  try{
+    if(a==="del"){const d=await edge({action:"delete-review",review_id:id});toast(t(d.errors?.length?"partial":"deleted"))}
+    else{must(await db.from("reviews").update({status:a,...await stamp()}).eq("id",id));toast(t("saved"))}
+  }catch(e){fail(e)}
+  await loadReviews();
+}
+function openEditor(r){
+  cur=r;clearFiles();stars=r?.rating||5;
+  $("#edTitle").textContent=r?t("edit"):t("add");
+  $("#nm").value=r?.customer_name||"";$("#tx").value=r?.review_text||"";
+  $("#st").innerHTML=["approved","pending","rejected"].map(s=>opt(s,t(s))).join("");$("#st").value=r?.status||"approved";
+  drawStars();drawEdMedia();$("#ed").showModal();
+}
+function clearFiles(){files.forEach(f=>URL.revokeObjectURL(f.url));files=[]}
+function drawStars(){$("#pick").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n}" aria-pressed="${n===stars}">${n<=stars?"★":"☆"}</button>`).join("")}
+function drawEdMedia(){
+  $("#edMedia").innerHTML=(cur?.review_media||[]).map(m=>thumb(m,`<button type="button" class="del" data-key="${esc(m.object_key)}" aria-label="${t("del")}">✕</button>`)).join("")+
+    files.map((f,i)=>thumb(f,`<button type="button" class="del" data-i="${i}" aria-label="${t("del")}">✕</button>`)).join("");
+}
+function addFile(f){
+  const type=f.type.replace("x-matroska","mkv").replace("x-msvideo","avi").replace("x-m4v","m4v");
+  if(!/^(image|video)\//.test(type)||type.includes("svg")||!f.size||f.size>100*1024*1024)return toast(t("bad"));
+  files.push({file:f,type,media_type:type.startsWith("video")?"video":"photo",url:URL.createObjectURL(f)});drawEdMedia();
+}
+async function save(ev){
+  ev.preventDefault();if(busy)return;
+  const name=$("#nm").value.trim();if(!name)return;
+  busy=true;$("#save").disabled=true;
+  try{
+    const status=$("#st").value,row={customer_name:name,rating:stars,review_text:$("#tx").value.trim()||null,status};
+    if(!cur||cur.status!==status)Object.assign(row,await stamp());
+    const q=cur?db.from("reviews").update(row).eq("id",cur.id):db.from("reviews").insert({...row,created_by_admin:true});
+    const saved=must(await q.select("*,review_media(*)").single());cur=saved;
+    let n=0;const total=files.length;
+    while(files.length){
+      const f=files[0];toast(`${t("up")} ${++n}/${total}`);
+      const u=await edge({action:"create-upload-url",review_id:cur.id,content_type:f.type,file_size:f.file.size});
+      const put=await fetch(u.upload_url,{method:"PUT",headers:{"content-type":f.type},body:f.file});
+      if(!put.ok)throw new Error("Upload "+put.status);
+      await edge({action:"confirm-upload",review_id:cur.id,key:u.key});
+      URL.revokeObjectURL(f.url);files.shift();
+      cur.review_media.push({object_key:u.key,media_type:u.media_type,size_bytes:f.file.size});drawEdMedia();
+    }
+    $("#ed").close();toast(t("saved"));
+  }catch(e){fail(e)} // editor stays open, so Save retries only the remaining files
+  busy=false;$("#save").disabled=false;loadReviews();
+}
+
+/* ---- camera ---- */
+let stream,recorder,timer;
+async function openCam(){
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true})}
+  catch(e){return toast(t("noCam"))}
+  $("#cv").srcObject=stream;$("#rec").textContent=t("rec");$("#cam").showModal();
+}
+$("#cam").addEventListener("close",()=>{if(recorder?.state==="recording")recorder.stop();stream?.getTracks().forEach(x=>x.stop())});
+$("#snap").onclick=()=>{
+  const v=$("#cv"),c=document.createElement("canvas");if(!v.videoWidth)return;
+  c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+  c.toBlob(b=>{addFile(new File([b],"photo.jpg",{type:"image/jpeg"}));$("#cam").close()},"image/jpeg",.9);
+};
+$("#rec").onclick=()=>{
+  if(recorder?.state==="recording")return recorder.stop();
+  const type=["video/webm","video/mp4"].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));
+  if(!type)return toast(t("noCam"));
+  const chunks=[];recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:2500000});
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onstop=()=>{clearTimeout(timer);addFile(new File(chunks,"video."+type.split("/")[1],{type}));$("#cam").close()};
+  recorder.start();$("#rec").textContent="● "+t("stop");
+  timer=setTimeout(()=>recorder.state==="recording"&&recorder.stop(),120000);
+};
+
+/* ---- language, auth, events ---- */
+function applyLang(){
+  document.documentElement.lang=lang?"hi":"en";
+  $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $$(".lang").forEach(e=>e.textContent=lang?"English":"हिन्दी");
+  drawRanges();drawStats();drawReviews();
+}
+function show(inApp){$("#login").hidden=inApp;$("#app").hidden=!inApp}
+async function enter(){
+  const {data,error}=await db.rpc("is_admin");
+  if(error||data!==true){await db.auth.signOut();return toast(error?error.message:t("notAdmin"))}
+  show(true);setRange("d7");loadReviews();
+}
+db.auth.onAuthStateChange(e=>{if(e==="SIGNED_OUT"){events=[];reviews=[];$("#list").innerHTML="";$$("dialog[open]").forEach(d=>d.close());show(false)}});
+$("#lf").onsubmit=async e=>{
+  e.preventDefault();
+  const {error}=await db.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});
+  if(error)return toast(error.message);
+  $("#pw").value="";enter();
+};
+$("#out").onclick=()=>db.auth.signOut();
+$$(".lang").forEach(b=>b.onclick=()=>{lang=1-lang;try{localStorage.setItem("gt_lang",lang)}catch(e){}applyLang()});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.tab){$$("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("#dash").hidden=d.tab!=="dash";$("#rev").hidden=d.tab!=="rev"}
+  if(d.r)setRange(d.r);
+  if(d.day){$("#from").value=$("#to").value=d.day;setRange("cust")}
+  if(d.f){$("#"+d.f).value=d.v;drawStats()}
+  if(d.s){tab=d.s;drawReviews()}
+  if(d.a)act(b.closest("article").dataset.id,d.a,b);
+  if(d.n){stars=+d.n;drawStars()}
+  if(d.i){URL.revokeObjectURL(files.splice(+d.i,1)[0].url);drawEdMedia()}
+  if(d.key&&!busy&&confirm(t("sure"))){
+    b.disabled=true;
+    edge({action:"delete-object",key:d.key}).then(()=>{cur.review_media=cur.review_media.filter(m=>m.object_key!==d.key);drawEdMedia();toast(t("deleted"));loadReviews()}).catch(x=>{b.disabled=false;fail(x)});
+  }
+});
+["fPage","fDev","fRef"].forEach(id=>$("#"+id).onchange=drawStats);
+$("#from").onchange=$("#to").onchange=loadStats;
+$("#reset").onclick=()=>{["fPage","fDev","fRef"].forEach(id=>$("#"+id).value="");setRange("d7")};
+$("#refresh").onclick=()=>{loadStats();loadReviews()};
+$("#q").oninput=drawReviews;
+$("#add").onclick=()=>openEditor(null);
+$("#ef").onsubmit=save;
+$("#cancel").onclick=()=>busy||$("#ed").close();
+$("#ed").addEventListener("cancel",e=>{if(busy)e.preventDefault()});
+$("#openFile").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{[...e.target.files].forEach(addFile);e.target.value=""};
+$("#openCam").onclick=openCam;
+$("#camX").onclick=()=>$("#cam").close();
+
+$("#from").value=ago(6);$("#to").value=ago(0);applyLang();
+db.auth.getSession().then(({data})=>{if(data.session)enter()});
+</script>
+</body>
+</html>

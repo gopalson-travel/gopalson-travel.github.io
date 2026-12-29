@@ -1,658 +1,1438 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Share Your Travel Experience | Gopalson Travel</title>
-<meta name="description" content="Travelled with Gopalson Travel? Share your experience, rate our taxi services and upload trip photos. Your feedback helps us serve travellers better.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="Gopalson Travel">
-<meta name="application-name" content="Gopalson Travel">
-<meta name="theme-color" content="#0f2238">
-<link rel="canonical" href="https://gopalsontravel.com/share-your-experience/">
-<!-- Open Graph / Facebook / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Gopalson Travel">
-<meta property="og:title" content="Share Your Travel Experience | Gopalson Travel">
-<meta property="og:description" content="Enjoyed your journey with Gopalson Travel? Rate your experience, share feedback and upload memorable trip photos.">
-<meta property="og:url" content="https://gopalsontravel.com/share-your-experience/">
-<meta property="og:image" content="https://gopalsontravel.com/images/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gopalson Travel – Taxi and Himalayan Tour Services">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Share Your Travel Experience | Gopalson Travel</title>
+    <meta name="description" content="Travelled with Gopalson Travel? Share your experience, rate our taxi services and upload trip photos. Your feedback helps us serve travellers better.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Gopalson Travel">
+    <meta name="application-name" content="Gopalson Travel">
+    <meta name="theme-color" content="#0f2238">
+    <link rel="canonical" href="https://gopalsontravel.com/share-your-experience/">
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gopalson Travel">
+    <meta property="og:title" content="Share Your Travel Experience | Gopalson Travel">
+    <meta property="og:description" content="Enjoyed your journey with Gopalson Travel? Rate your experience, share feedback and upload memorable trip photos.">
+    <meta property="og:url" content="https://gopalsontravel.com/share-your-experience/">
+    <meta property="og:image" content="https://gopalsontravel.com/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gopalson Travel – Taxi and Himalayan Tour Services">
 
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Share Your Travel Experience | Gopalson Travel">
-<meta name="twitter:description" content="Rate your journey with Gopalson Travel and share your feedback and travel memories.">
-<meta name="twitter:image" content="https://gopalsontravel.com/images/og.png">
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Share Your Travel Experience | Gopalson Travel">
+    <meta name="twitter:description" content="Rate your journey with Gopalson Travel and share your feedback and travel memories.">
+    <meta name="twitter:image" content="https://gopalsontravel.com/images/og.png">
 
-<!-- Geographic SEO -->
-<meta name="geo.region" content="IN-PB">
-<meta name="geo.placename" content="Pathankot, Punjab, India">
-<!-- Favicon -->
-<link rel="icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/favicon-180.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --teal:#0d9488; --teal-dark:#0f766e; --orange:#f97316; --orange-dark:#ea580c;
-  --gold:#f5b942; --gold-dark:#e09b1f;
-  --navy:#0f2238; --ink:#1f2937; --muted:#5b6b7b; --bg:#fbfaf7; --card:#ffffff;
-  --border:#eceeef; --radius:20px; --radius-sm:12px;
-  --shadow:0 10px 30px -12px rgba(15,34,56,.18); --shadow-lg:0 25px 60px -20px rgba(15,34,56,.35);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#e7edf3; --muted:#9fb0c0; --bg:#0a1420; --card:#101e2e; --border:#1e3045;
-    --shadow:0 10px 30px -12px rgba(0,0,0,.5); --shadow-lg:0 25px 60px -20px rgba(0,0,0,.6);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#e7edf3; --muted:#9fb0c0; --bg:#0a1420; --card:#101e2e; --border:#1e3045;
-  --shadow:0 10px 30px -12px rgba(0,0,0,.5); --shadow-lg:0 25px 60px -20px rgba(0,0,0,.6);
-  color-scheme: dark;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px);}
-body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;min-height:100%;}
-h1,h2,h3,.logo-text{font-family:'Poppins',sans-serif;}
-img,video{max-width:100%;display:block;}
-button{font-family:inherit;}
-svg{display:block;}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px 64px;}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy);}
+    <!-- Geographic SEO -->
+    <meta name="geo.region" content="IN-PB">
+    <meta name="geo.placename" content="Pathankot, Punjab, India">
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/favicon-180.png">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --teal: #0d9488;
+        --teal-dark: #0f766e;
+        --orange: #f97316;
+        --orange-dark: #ea580c;
+        --gold: #f5b942;
+        --gold-dark: #e09b1f;
+        --navy: #0f2238;
+        --ink: #1f2937;
+        --muted: #5b6b7b;
+        --bg: #fbfaf7;
+        --card: #ffffff;
+        --border: #eceeef;
+        --radius: 20px;
+        --radius-sm: 12px;
+        --shadow: 0 10px 30px -12px rgba(15, 34, 56, .18);
+        --shadow-lg: 0 25px 60px -20px rgba(15, 34, 56, .35);
+        color-scheme: light;
+      }
 
-/* ---------- header ---------- */
-header.top{background:var(--navy);padding:16px 0;position:relative;top:env(safe-area-inset-top,0px);}
-header.top .wrap{display:flex;align-items:center;gap:12px;padding:0 20px;}
-header.top img{height:48px;width:auto;flex-shrink:0;}
-header.top .brand-text{color:#fff;}
-header.top .brand-text strong{display:block;font-size:1.02rem;font-weight:700;}
-header.top .brand-text small{display:block;color:#a9bccc;font-weight:500;font-size:.74rem;letter-spacing:.02em;}
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --ink: #e7edf3;
+          --muted: #9fb0c0;
+          --bg: #0a1420;
+          --card: #101e2e;
+          --border: #1e3045;
+          --shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
+          --shadow-lg: 0 25px 60px -20px rgba(0, 0, 0, .6);
+          color-scheme: dark;
+        }
+      }
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;}
-.hero-media{position:relative;height:260px;background:linear-gradient(135deg,var(--teal) 0%,var(--navy) 100%);}
-.hero-media img{width:100%;height:100%;object-fit:cover;}
-.hero-media .overlay{position:absolute;inset:0;background:linear-gradient(165deg,rgba(13,148,136,.35) 0%,rgba(9,20,35,.72) 55%,rgba(249,115,22,.5) 100%);}
-.hero-card{margin:-56px 20px 0;position:relative;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:30px 26px 26px;text-align:center;z-index:2;}
-.hero-card .mountain-mark{width:40px;height:40px;margin:0 auto 10px;color:var(--orange);}
-.hero-card h1{font-size:1.5rem;color:var(--navy);font-weight:800;margin-bottom:8px;}
-.hero-card p{color:var(--muted);font-size:.95rem;}
-:root[data-theme="dark"] .hero-card h1{color:#fff;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-card h1{color:#fff;}}
+      :root[data-theme="dark"] {
+        --ink: #e7edf3;
+        --muted: #9fb0c0;
+        --bg: #0a1420;
+        --card: #101e2e;
+        --border: #1e3045;
+        --shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
+        --shadow-lg: 0 25px 60px -20px rgba(0, 0, 0, .6);
+        color-scheme: dark;
+      }
 
-form{margin-top:30px;display:flex;flex-direction:column;gap:24px;padding:0 20px;max-width:600px;margin-left:auto;margin-right:auto;}
-.field{display:flex;flex-direction:column;gap:8px;}
-.field label{font-weight:600;font-size:.88rem;color:var(--navy);}
-:root[data-theme="dark"] .field label{color:#fff;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .field label{color:#fff;}}
-.field input[type=text],.field textarea{
-  width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;
-  font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--card);transition:.2s;
-}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);}
-.char-count{font-size:.75rem;color:var(--muted);text-align:right;}
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-/* ---------- stars ---------- */
-.stars-picker{display:flex;gap:8px;justify-content:center;}
-.stars-picker button{background:none;border:none;cursor:pointer;padding:4px;transition:transform .18s ease;}
-.stars-picker button svg{width:44px;height:44px;}
-.stars-picker button:active{transform:scale(1.2);}
-.stars-picker button .star-fill{fill:url(#starGradient);stroke:var(--gold-dark);stroke-width:1;opacity:0;transition:opacity .15s ease;}
-.stars-picker button .star-outline{fill:none;stroke:var(--border);stroke-width:1.6;}
-.stars-picker button.filled .star-fill{opacity:1;}
-.stars-picker button.filled .star-outline{stroke:var(--gold-dark);}
-.stars-picker button.hovered svg{transform:scale(1.1);}
-.rating-hint{font-size:.9rem;font-weight:600;color:var(--gold-dark);text-align:center;min-height:1.3em;}
+      html {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
 
-/* ---------- media ---------- */
-.media-actions{display:flex;gap:12px;flex-wrap:wrap;}
-.media-btn{
-  flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:9px;
-  padding:14px;border-radius:var(--radius-sm);border:1.5px dashed var(--border);background:var(--card);
-  color:var(--navy);font-weight:600;font-size:.88rem;cursor:pointer;
-}
-.media-btn svg{width:20px;height:20px;flex-shrink:0;color:var(--teal);}
-:root[data-theme="dark"] .media-btn{color:#fff;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .media-btn{color:#fff;}}
-.media-btn:disabled{opacity:.5;cursor:not-allowed;}
-.media-hint{font-size:.78rem;color:var(--muted);}
-.media-grid{display:flex;gap:10px;flex-wrap:wrap;}
-.media-thumb{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--border);flex-shrink:0;}
-.media-thumb img,.media-thumb video{width:100%;height:100%;object-fit:cover;}
-.media-thumb .remove{
-  position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(15,34,56,.85);
-  color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-}
-.media-thumb .remove svg{width:12px;height:12px;}
-.media-thumb .kind-badge{position:absolute;bottom:3px;left:3px;font-size:.62rem;background:rgba(15,34,56,.75);color:#fff;padding:1px 6px;border-radius:6px;}
+      body {
+        font-family: 'Inter', sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+        min-height: 100%;
+      }
 
-.submit-btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:999px;
-  background:var(--orange);color:#fff;font-weight:700;font-size:1rem;border:none;cursor:pointer;
-  box-shadow:0 14px 28px -10px rgba(249,115,22,.55);transition:.2s;
-}
-.submit-btn svg{width:18px;height:18px;}
-.submit-btn:hover{background:var(--orange-dark);}
-.submit-btn:disabled{opacity:.6;cursor:not-allowed;}
-.status-msg{font-size:.9rem;text-align:center;border-radius:var(--radius-sm);padding:12px;display:none;}
-.status-msg.show{display:block;}
-.status-msg.ok{background:#e9f8f3;color:var(--teal-dark);}
-.status-msg.err{background:#fdecec;color:#b42318;}
-:root[data-theme="dark"] .status-msg.ok{background:#0e2b26;}
-:root[data-theme="dark"] .status-msg.err{background:#381414;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .status-msg.ok{background:#0e2b26;} :root:not([data-theme="light"]) .status-msg.err{background:#381414;}}
+      h1,
+      h2,
+      h3,
+      .logo-text {
+        font-family: 'Poppins', sans-serif;
+      }
 
-.upload-progress{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted);}
+      img,
+      video {
+        max-width: 100%;
+        display: block;
+      }
 
-.mine-section{margin-top:44px;padding:0 20px;max-width:600px;margin-left:auto;margin-right:auto;}
-.mine-section h2{font-size:1.15rem;color:var(--navy);margin-bottom:4px;}
-:root[data-theme="dark"] .mine-section h2{color:#fff;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mine-section h2{color:#fff;}}
-.mine-section .sub{font-size:.85rem;color:var(--muted);margin-bottom:16px;}
-.mine-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:14px;}
-.mine-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-.mine-card .stars-static{display:flex;gap:2px;}
-.mine-card .stars-static svg{width:16px;height:16px;}
-.mine-card .badge{font-size:.72rem;font-weight:700;color:var(--teal-dark);background:#e9f8f3;padding:3px 9px;border-radius:999px;white-space:nowrap;}
-:root[data-theme="dark"] .mine-card .badge{background:#0e2b26;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mine-card .badge{background:#0e2b26;}}
-.mine-card p.text{font-size:.9rem;margin:10px 0;}
-.mine-card .thumbs{display:flex;gap:8px;margin-bottom:12px;}
-.mine-card .thumbs img,.mine-card .thumbs video{width:56px;height:56px;object-fit:cover;border-radius:8px;}
-.mine-card .actions{display:flex;gap:10px;flex-wrap:wrap;}
-.mine-card .actions a,.mine-card .actions button{
-  font-size:.78rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border);
-  background:transparent;color:var(--navy);cursor:pointer;text-decoration:none;
-}
-:root[data-theme="dark"] .mine-card .actions a,:root[data-theme="dark"] .mine-card .actions button{color:#fff;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mine-card .actions a,:root:not([data-theme="light"]) .mine-card .actions button{color:#fff;}}
-.empty-mine{font-size:.85rem;color:var(--muted);}
+      button {
+        font-family: inherit;
+      }
 
-/* ---------- camera modal ---------- */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));}
-.modal[hidden]{display:none;}
-.modal video{width:100%;max-width:420px;border-radius:16px;background:#000;}
-.modal canvas{display:none;}
-.modal-controls{display:flex;gap:20px;align-items:center;}
-.cam-btn{width:60px;height:60px;border-radius:50%;border:none;background:#fff;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.cam-btn svg{width:24px;height:24px;}
-.cam-btn.rec{background:#e11d48;color:#fff;}
-.cam-btn.close{background:rgba(255,255,255,.2);color:#fff;width:46px;height:46px;}
-.cam-btn.close svg{width:18px;height:18px;}
-.modal .timer{color:#fff;font-size:.85rem;font-weight:600;min-height:1.2em;}
-.modal .cam-error{color:#ffb673;font-size:.88rem;text-align:center;max-width:320px;}
+      svg {
+        display: block;
+      }
 
-footer.pg{margin-top:48px;text-align:center;font-size:.8rem;color:var(--muted);padding:0 20px;}
-footer.pg a{color:var(--teal-dark);}
-</style>
-</head>
-<body>
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 20px 64px;
+      }
 
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fcd34d"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-  </defs>
-</svg>
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        z-index: 10;
+        background: var(--navy);
+      }
 
-<header class="top">
-  <div class="wrap">
-    <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel logo">
-    <div class="brand-text"><strong>Gopalson Travel</strong><small>Pathankot &middot; Himachal &middot; Punjab &middot; J&amp;K</small></div>
-  </div>
-</header>
+      /* ---------- header ---------- */
+      header.top {
+        background: var(--navy);
+        padding: 16px 0;
+        position: relative;
+        top: env(safe-area-inset-top, 0px);
+      }
 
-<div class="hero">
-  <div class="hero-media">
-    <!-- TODO: no hero photo URL was supplied, so this placeholder gradient stands in for the
+      header.top .wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 20px;
+      }
+
+      header.top img {
+        height: 48px;
+        width: auto;
+        flex-shrink: 0;
+      }
+
+      header.top .brand-text {
+        color: #fff;
+      }
+
+      header.top .brand-text strong {
+        display: block;
+        font-size: 1.02rem;
+        font-weight: 700;
+      }
+
+      header.top .brand-text small {
+        display: block;
+        color: #a9bccc;
+        font-weight: 500;
+        font-size: .74rem;
+        letter-spacing: .02em;
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-media {
+        position: relative;
+        height: 260px;
+        background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-media .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(165deg, rgba(13, 148, 136, .35) 0%, rgba(9, 20, 35, .72) 55%, rgba(249, 115, 22, .5) 100%);
+      }
+
+      .hero-card {
+        margin: -56px 20px 0;
+        position: relative;
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        padding: 30px 26px 26px;
+        text-align: center;
+        z-index: 2;
+      }
+
+      .hero-card .mountain-mark {
+        width: 40px;
+        height: 40px;
+        margin: 0 auto 10px;
+        color: var(--orange);
+      }
+
+      .hero-card h1 {
+        font-size: 1.5rem;
+        color: var(--navy);
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .hero-card p {
+        color: var(--muted);
+        font-size: .95rem;
+      }
+
+      :root[data-theme="dark"] .hero-card h1 {
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .hero-card h1 {
+          color: #fff;
+        }
+      }
+
+      form {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 0 20px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field label {
+        font-weight: 600;
+        font-size: .88rem;
+        color: var(--navy);
+      }
+
+      :root[data-theme="dark"] .field label {
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .field label {
+          color: #fff;
+        }
+      }
+
+      .field input[type=text],
+      .field textarea {
+        width: 100%;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 13px 14px;
+        font-family: inherit;
+        font-size: .95rem;
+        color: var(--ink);
+        background: var(--card);
+        transition: .2s;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--teal);
+      }
+
+      .char-count {
+        font-size: .75rem;
+        color: var(--muted);
+        text-align: right;
+      }
+
+      /* ---------- stars ---------- */
+      .stars-picker {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .stars-picker button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        transition: transform .18s ease;
+      }
+
+      .stars-picker button svg {
+        width: 44px;
+        height: 44px;
+      }
+
+      .stars-picker button:active {
+        transform: scale(1.2);
+      }
+
+      .stars-picker button .star-fill {
+        fill: url(#starGradient);
+        stroke: var(--gold-dark);
+        stroke-width: 1;
+        opacity: 0;
+        transition: opacity .15s ease;
+      }
+
+      .stars-picker button .star-outline {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 1.6;
+      }
+
+      .stars-picker button.filled .star-fill {
+        opacity: 1;
+      }
+
+      .stars-picker button.filled .star-outline {
+        stroke: var(--gold-dark);
+      }
+
+      .stars-picker button.hovered svg {
+        transform: scale(1.1);
+      }
+
+      .rating-hint {
+        font-size: .9rem;
+        font-weight: 600;
+        color: var(--gold-dark);
+        text-align: center;
+        min-height: 1.3em;
+      }
+
+      /* ---------- media ---------- */
+      .media-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .media-btn {
+        flex: 1;
+        min-width: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px dashed var(--border);
+        background: var(--card);
+        color: var(--navy);
+        font-weight: 600;
+        font-size: .88rem;
+        cursor: pointer;
+      }
+
+      .media-btn svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: var(--teal);
+      }
+
+      :root[data-theme="dark"] .media-btn {
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .media-btn {
+          color: #fff;
+        }
+      }
+
+      .media-btn:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+      }
+
+      .media-hint {
+        font-size: .78rem;
+        color: var(--muted);
+      }
+
+      .media-grid {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .media-thumb {
+        position: relative;
+        width: 76px;
+        height: 76px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .media-thumb img,
+      .media-thumb video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .media-thumb .remove {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(15, 34, 56, .85);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .media-thumb .remove svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .media-thumb .kind-badge {
+        position: absolute;
+        bottom: 3px;
+        left: 3px;
+        font-size: .62rem;
+        background: rgba(15, 34, 56, .75);
+        color: #fff;
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
+
+      .submit-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #fff;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 14px 28px -10px rgba(249, 115, 22, .55);
+        transition: .2s;
+      }
+
+      .submit-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .submit-btn:hover {
+        background: var(--orange-dark);
+      }
+
+      .submit-btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+      }
+
+      .status-msg {
+        font-size: .9rem;
+        text-align: center;
+        border-radius: var(--radius-sm);
+        padding: 12px;
+        display: none;
+      }
+
+      .status-msg.show {
+        display: block;
+      }
+
+      .status-msg.ok {
+        background: #e9f8f3;
+        color: var(--teal-dark);
+      }
+
+      .status-msg.err {
+        background: #fdecec;
+        color: #b42318;
+      }
+
+      :root[data-theme="dark"] .status-msg.ok {
+        background: #0e2b26;
+      }
+
+      :root[data-theme="dark"] .status-msg.err {
+        background: #381414;
+      }
+
+      @media (prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .status-msg.ok {
+          background: #0e2b26;
+        }
+
+        :root:not([data-theme="light"]) .status-msg.err {
+          background: #381414;
+        }
+      }
+
+      .upload-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: .8rem;
+        color: var(--muted);
+      }
+
+      .mine-section {
+        margin-top: 44px;
+        padding: 0 20px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .mine-section h2 {
+        font-size: 1.15rem;
+        color: var(--navy);
+        margin-bottom: 4px;
+      }
+
+      :root[data-theme="dark"] .mine-section h2 {
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .mine-section h2 {
+          color: #fff;
+        }
+      }
+
+      .mine-section .sub {
+        font-size: .85rem;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .mine-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+
+      .mine-card .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .mine-card .stars-static {
+        display: flex;
+        gap: 2px;
+      }
+
+      .mine-card .stars-static svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .mine-card .badge {
+        font-size: .72rem;
+        font-weight: 700;
+        color: var(--teal-dark);
+        background: #e9f8f3;
+        padding: 3px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      :root[data-theme="dark"] .mine-card .badge {
+        background: #0e2b26;
+      }
+
+      @media (prefers-color-scheme:dark) {
+        :root:not([data-theme="light"]) .mine-card .badge {
+          background: #0e2b26;
+        }
+      }
+
+      .mine-card p.text {
+        font-size: .9rem;
+        margin: 10px 0;
+      }
+
+      .mine-card .thumbs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .mine-card .thumbs img,
+      .mine-card .thumbs video {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .mine-card .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .mine-card .actions a,
+      .mine-card .actions button {
+        font-size: .78rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border);
+        background: transparent;
+        color: var(--navy);
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      :root[data-theme="dark"] .mine-card .actions a,
+      :root[data-theme="dark"] .mine-card .actions button {
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme:dark) {
+
+        :root:not([data-theme="light"]) .mine-card .actions a,
+        :root:not([data-theme="light"]) .mine-card .actions button {
+          color: #fff;
+        }
+      }
+
+      .empty-mine {
+        font-size: .85rem;
+        color: var(--muted);
+      }
+
+      /* ---------- camera modal ---------- */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .88);
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 20px;
+        padding-top: calc(20px + env(safe-area-inset-top, 0px));
+      }
+
+      .modal[hidden] {
+        display: none;
+      }
+
+      .modal video {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 16px;
+        background: #000;
+      }
+
+      .modal canvas {
+        display: none;
+      }
+
+      .modal-controls {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .cam-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: none;
+        background: #fff;
+        color: var(--navy);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cam-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .cam-btn.rec {
+        background: #e11d48;
+        color: #fff;
+      }
+
+      .cam-btn.close {
+        background: rgba(255, 255, 255, .2);
+        color: #fff;
+        width: 46px;
+        height: 46px;
+      }
+
+      .cam-btn.close svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .modal .timer {
+        color: #fff;
+        font-size: .85rem;
+        font-weight: 600;
+        min-height: 1.2em;
+      }
+
+      .modal .cam-error {
+        color: #ffb673;
+        font-size: .88rem;
+        text-align: center;
+        max-width: 320px;
+      }
+
+      footer.pg {
+        margin-top: 48px;
+        text-align: center;
+        font-size: .8rem;
+        color: var(--muted);
+        padding: 0 20px;
+      }
+
+      footer.pg a {
+        color: var(--teal-dark);
+      }
+    </style>
+  </head>
+  <body>
+
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fcd34d" />
+          <stop offset="100%" stop-color="#f59e0b" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <header class="top">
+      <div class="wrap">
+        <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel logo">
+        <div class="brand-text"><strong>Gopalson Travel</strong><small>Pathankot &middot; Himachal &middot; Punjab &middot; J&amp;K</small></div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero-media">
+        <!-- TODO: no hero photo URL was supplied, so this placeholder gradient stands in for the
          original base64 photo. Swap in a real <img src="..."> here (same .hero-media img sizing
          rule above will apply) once you have a hosted URL for it. -->
-    <div class="overlay"></div>
-  </div>
-  <div class="hero-card">
-    <svg class="mountain-mark" viewBox="0 0 48 48" fill="none"><path d="M4 36L16 18l7 9 5-6 12 15H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34" cy="12" r="3.4" fill="currentColor"/></svg>
-    <h1>How was your trip with us?</h1>
-    <p>Rate your experience, tell us how it went, and add a photo or two if you'd like. It takes under a minute.</p>
-  </div>
-</div>
-
-<form id="reviewForm" novalidate>
-  <div class="field">
-    <label for="customerName">Your name</label>
-    <input type="text" id="customerName" maxlength="120" placeholder="e.g. Priya Sharma" required>
-  </div>
-
-  <div class="field">
-    <label style="text-align:center;">Your rating</label>
-    <div class="stars-picker" id="starsPicker" role="radiogroup" aria-label="Star rating"></div>
-    <div class="rating-hint" id="ratingHint">Tap a star to rate</div>
-  </div>
-
-  <div class="field">
-    <label for="reviewText">Your review <span style="font-weight:400;color:var(--muted);">(optional)</span></label>
-    <textarea id="reviewText" rows="4" maxlength="2000" placeholder="What did you enjoy? Anything we could do better?"></textarea>
-    <div class="char-count"><span id="charCount">0</span>/2000</div>
-  </div>
-
-  <div class="field">
-    <label>Photos or videos <span style="font-weight:400;color:var(--muted);">(optional, up to 6)</span></label>
-    <div class="media-actions">
-      <button type="button" class="media-btn" id="openCameraBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>
-        Take a photo/video
-      </button>
-      <button type="button" class="media-btn" id="openGalleryBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5.5-5.5a1 1 0 0 0-1.4 0L6 19"/></svg>
-        Choose from gallery
-      </button>
+        <div class="overlay"></div>
+      </div>
+      <div class="hero-card">
+        <svg class="mountain-mark" viewBox="0 0 48 48" fill="none">
+          <path d="M4 36L16 18l7 9 5-6 12 15H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+          <circle cx="34" cy="12" r="3.4" fill="currentColor" />
+        </svg>
+        <h1>How was your trip with us?</h1>
+        <p>Rate your experience, tell us how it went, and add a photo or two if you'd like. It takes under a minute.</p>
+      </div>
     </div>
-    <input type="file" id="galleryInput" accept="image/*,video/*" multiple hidden>
-    <div class="media-hint">Each file up to 100&nbsp;MB.</div>
-    <div class="media-grid" id="mediaGrid"></div>
-  </div>
 
-  <div class="upload-progress" id="uploadProgress" style="display:none;"></div>
-  <div class="status-msg" id="statusMsg"></div>
+    <form id="reviewForm" novalidate>
+      <div class="field">
+        <label for="customerName">Your name</label>
+        <input type="text" id="customerName" maxlength="120" placeholder="e.g. Priya Sharma" required>
+      </div>
 
-  <button type="submit" class="submit-btn" id="submitBtn">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-    Submit review
-  </button>
-</form>
+      <div class="field">
+        <label style="text-align:center;">Your rating</label>
+        <div class="stars-picker" id="starsPicker" role="radiogroup" aria-label="Star rating"></div>
+        <div class="rating-hint" id="ratingHint">Tap a star to rate</div>
+      </div>
 
-<section class="mine-section">
-  <h2>Your submissions on this device</h2>
-  <div class="sub">Reviews go live after a quick check by our team, usually within a day.</div>
-  <div id="mineList"></div>
-</section>
+      <div class="field">
+        <label for="reviewText">Your review <span style="font-weight:400;color:var(--muted);">(optional)</span></label>
+        <textarea id="reviewText" rows="4" maxlength="2000" placeholder="What did you enjoy? Anything we could do better?"></textarea>
+        <div class="char-count"><span id="charCount">0</span>/2000</div>
+      </div>
 
-<div class="modal" id="cameraModal" hidden>
-  <video id="camVideo" autoplay playsinline muted></video>
-  <canvas id="camCanvas"></canvas>
-  <div class="timer" id="camTimer"></div>
-  <div class="cam-error" id="camError" hidden></div>
-  <div class="modal-controls">
-    <button type="button" class="cam-btn close" id="camClose" aria-label="Close camera">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <button type="button" class="cam-btn" id="camSnap" aria-label="Take photo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg>
-    </button>
-    <button type="button" class="cam-btn rec" id="camRec" aria-label="Record video">
-      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg>
-    </button>
-  </div>
-</div>
+      <div class="field">
+        <label>Photos or videos <span style="font-weight:400;color:var(--muted);">(optional, up to 6)</span></label>
+        <div class="media-actions">
+          <button type="button" class="media-btn" id="openCameraBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+              <circle cx="12" cy="13" r="3.4" />
+            </svg>
+            Take a photo/video
+          </button>
+          <button type="button" class="media-btn" id="openGalleryBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="8.5" cy="9.5" r="1.6" />
+              <path d="M21 16l-5.5-5.5a1 1 0 0 0-1.4 0L6 19" />
+            </svg>
+            Choose from gallery
+          </button>
+        </div>
+        <input type="file" id="galleryInput" accept="image/*,video/*" multiple hidden>
+        <div class="media-hint">Each file up to 100&nbsp;MB.</div>
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
 
-<footer class="pg">
-  <div class="wrap" style="padding:0;justify-content:center;">
-    Gopalson Travel &middot; <a href="tel:+919779431237">+91 97794 31237</a>
-  </div>
-</footer>
+      <div class="upload-progress" id="uploadProgress" style="display:none;"></div>
+      <div class="status-msg" id="statusMsg"></div>
 
-<script>
-(function(){
-"use strict";
-var SUPABASE_URL = "https://znqxbgowwnkbrenfoemr.supabase.co";
-var ANON_KEY = "sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ";
-var EDGE_FN = SUPABASE_URL + "/functions/v1/reviews-media";
-var R2_PUBLIC_URL = "https://pub-2ee027ccc4b045d396fad1729d0650a9.r2.dev";
-var MAX_MEDIA = 6, MAX_BYTES = 100*1024*1024, WA_NUMBER = "919779431237";
-var LS_KEY = "gt_my_reviews";
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13" />
+          <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+        Submit review
+      </button>
+    </form>
 
-var STAR_OUTLINE = '<path class="star-outline" d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.6l-5.9 3.3 1.3-6.7-5-4.6 6.7-.8L12 2.6z"/>';
-var STAR_FILL = '<path class="star-fill" d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.6l-5.9 3.3 1.3-6.7-5-4.6 6.7-.8L12 2.6z"/>';
+    <section class="mine-section">
+      <h2>Your submissions on this device</h2>
+      <div class="sub">Reviews go live after a quick check by our team, usually within a day.</div>
+      <div id="mineList"></div>
+    </section>
 
-function restHeaders(extra){
-  var h = {"apikey":ANON_KEY,"Authorization":"Bearer "+ANON_KEY,"Content-Type":"application/json"};
-  for (var k in extra) h[k]=extra[k];
-  return h;
-}
-function escapeHtml(s){
-  return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
-}
-function starSvg(filled){
-  return '<svg viewBox="0 0 24 24">'+STAR_OUTLINE+(filled?STAR_FILL:'')+'</svg>';
-}
+    <div class="modal" id="cameraModal" hidden>
+      <video id="camVideo" autoplay playsinline muted></video>
+      <canvas id="camCanvas"></canvas>
+      <div class="timer" id="camTimer"></div>
+      <div class="cam-error" id="camError" hidden></div>
+      <div class="modal-controls">
+        <button type="button" class="cam-btn close" id="camClose" aria-label="Close camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <button type="button" class="cam-btn" id="camSnap" aria-label="Take photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+            <circle cx="12" cy="13" r="3.4" />
+          </svg>
+        </button>
+        <button type="button" class="cam-btn rec" id="camRec" aria-label="Record video">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="7" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
-/* ---------- analytics (background, best-effort) ---------- */
-(function(){
-  try{
-    if(!(window.crypto && crypto.randomUUID)) return;
-    var id = crypto.randomUUID();
-    var ua = navigator.userAgent||"";
-    var device = /iPad|Tablet/i.test(ua)?"tablet":/Mobi|Android|iPhone/i.test(ua)?"mobile":/Macintosh|Windows NT|X11/i.test(ua)?"desktop":"other";
-    var ref="direct";
-    try{ if(document.referrer){ var h=new URL(document.referrer).hostname; ref=/google\.|bing\.|yahoo\.|duckduckgo\./i.test(h)?"search":"other"; } }catch(e){}
-    fetch(SUPABASE_URL+"/rest/v1/analytics_events",{method:"POST",headers:restHeaders({"Prefer":"return=minimal"}),keepalive:true,
-      body:JSON.stringify({id:id,event_type:"pageview",page_path:(location.pathname||"/").slice(0,300),device_type:device,referrer_type:ref})}).catch(function(){});
-    var start=Date.now(), sent=false;
-    function fin(){
-      if(sent) return; sent=true;
-      var secs=Math.min(21600,Math.max(0,Math.round((Date.now()-start)/1000)));
-      /* anon has no SELECT grant on analytics_events (only authenticated/is_admin does),
-         and a PATCH filtered by ?id=eq. needs SELECT on the id column to evaluate the
-         WHERE clause — so the old direct PATCH always failed with permission denied.
-         Call the fill_pageview_duration() RPC instead, which runs SECURITY DEFINER. */
-      fetch(SUPABASE_URL+"/rest/v1/rpc/fill_pageview_duration",{method:"POST",headers:restHeaders({"Prefer":"return=minimal"}),keepalive:true,
-        body:JSON.stringify({p_id:id,p_duration:secs})}).catch(function(){});
-    }
-    document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") fin(); });
-    window.addEventListener("pagehide",fin);
-  }catch(e){}
-})();
+    <footer class="pg">
+      <div class="wrap" style="padding:0;justify-content:center;">
+        Gopalson Travel &middot; <a href="tel:+919779431237">+91 97794 31237</a>
+      </div>
+    </footer>
 
-/* ---------- star rating ---------- */
-var rating = 0;
-var starsPicker = document.getElementById("starsPicker");
-var ratingHint = document.getElementById("ratingHint");
-var hints = {1:"Poor",2:"Fair",3:"Good",4:"Very good",5:"Excellent"};
-for (var s=1; s<=5; s++){
-  var b = document.createElement("button");
-  b.type = "button"; b.dataset.val = s; b.setAttribute("aria-label", s+" star"+(s>1?"s":""));
-  b.innerHTML = starSvg(false);
-  starsPicker.appendChild(b);
-}
-function paintStars(upTo){
-  Array.prototype.forEach.call(starsPicker.children,function(btn){
-    var v = Number(btn.dataset.val);
-    btn.classList.toggle("filled", v<=upTo);
-  });
-}
-starsPicker.addEventListener("click",function(e){
-  var btn = e.target.closest("button"); if(!btn) return;
-  rating = Number(btn.dataset.val);
-  paintStars(rating);
-  ratingHint.textContent = hints[rating] || "";
-});
-starsPicker.addEventListener("mouseover",function(e){
-  var btn = e.target.closest("button"); if(!btn) return;
-  paintStars(Number(btn.dataset.val));
-});
-starsPicker.addEventListener("mouseleave",function(){ paintStars(rating); });
+    <script>
+      (function() {
+        "use strict";
+        var SUPABASE_URL = "https://znqxbgowwnkbrenfoemr.supabase.co";
+        var ANON_KEY = "sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ";
+        var EDGE_FN = SUPABASE_URL + "/functions/v1/reviews-media";
+        var R2_PUBLIC_URL = "https://media.gopalsontravel.com";
+        var MAX_MEDIA = 6,
+          MAX_BYTES = 100 * 1024 * 1024,
+          WA_NUMBER = "919779431237";
+        var LS_KEY = "gt_my_reviews";
+        var STAR_OUTLINE = '<path class="star-outline" d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.6l-5.9 3.3 1.3-6.7-5-4.6 6.7-.8L12 2.6z"/>';
+        var STAR_FILL = '<path class="star-fill" d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.6l-5.9 3.3 1.3-6.7-5-4.6 6.7-.8L12 2.6z"/>';
 
-/* ---------- review text counter ---------- */
-var reviewText = document.getElementById("reviewText");
-var charCount = document.getElementById("charCount");
-reviewText.addEventListener("input",function(){ charCount.textContent = reviewText.value.length; });
+        function restHeaders(extra) {
+          var h = {
+            "apikey": ANON_KEY,
+            "Authorization": "Bearer " + ANON_KEY,
+            "Content-Type": "application/json"
+          };
+          for (var k in extra) h[k] = extra[k];
+          return h;
+        }
 
-/* ---------- pending media ---------- */
-var pendingMedia = [];
-var mediaGrid = document.getElementById("mediaGrid");
+        function escapeHtml(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;"
+            } [c];
+          });
+        }
 
-function renderMediaGrid(){
-  mediaGrid.innerHTML = "";
-  pendingMedia.forEach(function(item,idx){
-    var thumb = document.createElement("div"); thumb.className="media-thumb";
-    if(item.kind==="video"){
-      var v=document.createElement("video"); v.src=item.previewUrl; v.muted=true; v.playsInline=true; thumb.appendChild(v);
-    } else {
-      var img=document.createElement("img"); img.src=item.previewUrl; thumb.appendChild(img);
-    }
-    var badge=document.createElement("span"); badge.className="kind-badge"; badge.textContent=item.kind==="video"?"Video":"Photo"; thumb.appendChild(badge);
-    var rm=document.createElement("button"); rm.type="button"; rm.className="remove"; rm.setAttribute("aria-label","Remove");
-    rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
-    rm.addEventListener("click",function(){ URL.revokeObjectURL(item.previewUrl); pendingMedia.splice(idx,1); renderMediaGrid(); });
-    thumb.appendChild(rm);
-    mediaGrid.appendChild(thumb);
-  });
-  var full = pendingMedia.length >= MAX_MEDIA;
-  document.getElementById("openCameraBtn").disabled = full;
-  document.getElementById("openGalleryBtn").disabled = full;
-}
+        function starSvg(filled) {
+          return '<svg viewBox="0 0 24 24">' + STAR_OUTLINE + (filled ? STAR_FILL : '') + '</svg>';
+        }
+        /* ---------- analytics (background, best-effort) ---------- */
+        (function() {
+          try {
+            if (!(window.crypto && crypto.randomUUID)) return;
+            var id = crypto.randomUUID();
+            var ua = navigator.userAgent || "";
+            var device = /iPad|Tablet/i.test(ua) ? "tablet" : /Mobi|Android|iPhone/i.test(ua) ? "mobile" : /Macintosh|Windows NT|X11/i.test(ua) ? "desktop" : "other";
+            var ref = "direct";
+            try {
+              if (document.referrer) {
+                var h = new URL(document.referrer).hostname;
+                ref = /google\.|bing\.|yahoo\.|duckduckgo\./i.test(h) ? "search" : "other";
+              }
+            } catch (e) {}
+            fetch(SUPABASE_URL + "/rest/v1/analytics_events", {
+              method: "POST",
+              headers: restHeaders({
+                "Prefer": "return=minimal"
+              }),
+              keepalive: true,
+              body: JSON.stringify({
+                id: id,
+                event_type: "pageview",
+                page_path: (location.pathname || "/").slice(0, 300),
+                device_type: device,
+                referrer_type: ref
+              })
+            }).catch(function() {});
+            var start = Date.now(),
+              sent = false;
 
-function addMediaFile(file){
-  if(pendingMedia.length >= MAX_MEDIA) return "You can attach up to "+MAX_MEDIA+" files.";
-  if(file.size > MAX_BYTES) return "\""+file.name+"\" is over 100 MB.";
-  var isImg = /^image\//.test(file.type), isVid = /^video\//.test(file.type);
-  if(!isImg && !isVid) return "Only photos and videos are accepted.";
-  pendingMedia.push({ blob:file, mime:file.type, kind:isVid?"video":"photo", previewUrl:URL.createObjectURL(file) });
-  return null;
-}
+            function fin() {
+              if (sent) return;
+              sent = true;
+              var secs = Math.min(21600, Math.max(0, Math.round((Date.now() - start) / 1000)));
+              /* anon has no SELECT grant on analytics_events (only authenticated/is_admin does),
+                 and a PATCH filtered by ?id=eq. needs SELECT on the id column to evaluate the
+                 WHERE clause — so the old direct PATCH always failed with permission denied.
+                 Call the fill_pageview_duration() RPC instead, which runs SECURITY DEFINER. */
+              fetch(SUPABASE_URL + "/rest/v1/rpc/fill_pageview_duration", {
+                method: "POST",
+                headers: restHeaders({
+                  "Prefer": "return=minimal"
+                }),
+                keepalive: true,
+                body: JSON.stringify({
+                  p_id: id,
+                  p_duration: secs
+                })
+              }).catch(function() {});
+            }
+            document.addEventListener("visibilitychange", function() {
+              if (document.visibilityState === "hidden") fin();
+            });
+            window.addEventListener("pagehide", fin);
+          } catch (e) {}
+        })();
+        /* ---------- star rating ---------- */
+        var rating = 0;
+        var starsPicker = document.getElementById("starsPicker");
+        var ratingHint = document.getElementById("ratingHint");
+        var hints = {
+          1: "Poor",
+          2: "Fair",
+          3: "Good",
+          4: "Very good",
+          5: "Excellent"
+        };
+        for (var s = 1; s <= 5; s++) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.dataset.val = s;
+          b.setAttribute("aria-label", s + " star" + (s > 1 ? "s" : ""));
+          b.innerHTML = starSvg(false);
+          starsPicker.appendChild(b);
+        }
 
-document.getElementById("galleryInput").addEventListener("change",function(e){
-  var errs=[];
-  Array.prototype.forEach.call(e.target.files,function(f){ var err=addMediaFile(f); if(err) errs.push(err); });
-  renderMediaGrid();
-  e.target.value="";
-  if(errs.length) showStatus(errs[0],"err");
-});
-document.getElementById("openGalleryBtn").addEventListener("click",function(){ document.getElementById("galleryInput").click(); });
+        function paintStars(upTo) {
+          Array.prototype.forEach.call(starsPicker.children, function(btn) {
+            var v = Number(btn.dataset.val);
+            btn.classList.toggle("filled", v <= upTo);
+          });
+        }
+        starsPicker.addEventListener("click", function(e) {
+          var btn = e.target.closest("button");
+          if (!btn) return;
+          rating = Number(btn.dataset.val);
+          paintStars(rating);
+          ratingHint.textContent = hints[rating] || "";
+        });
+        starsPicker.addEventListener("mouseover", function(e) {
+          var btn = e.target.closest("button");
+          if (!btn) return;
+          paintStars(Number(btn.dataset.val));
+        });
+        starsPicker.addEventListener("mouseleave", function() {
+          paintStars(rating);
+        });
+        /* ---------- review text counter ---------- */
+        var reviewText = document.getElementById("reviewText");
+        var charCount = document.getElementById("charCount");
+        reviewText.addEventListener("input", function() {
+          charCount.textContent = reviewText.value.length;
+        });
+        /* ---------- pending media ---------- */
+        var pendingMedia = [];
+        var mediaGrid = document.getElementById("mediaGrid");
 
-/* ---------- camera widget ---------- */
-var camModal=document.getElementById("cameraModal"), camVideo=document.getElementById("camVideo"),
-    camCanvas=document.getElementById("camCanvas"), camError=document.getElementById("camError"),
-    camTimer=document.getElementById("camTimer"), camStream=null, mediaRecorder=null, recChunks=[],
-    recTimerInterval=null, recSeconds=0;
+        function renderMediaGrid() {
+          mediaGrid.innerHTML = "";
+          pendingMedia.forEach(function(item, idx) {
+            var thumb = document.createElement("div");
+            thumb.className = "media-thumb";
+            if (item.kind === "video") {
+              var v = document.createElement("video");
+              v.src = item.previewUrl;
+              v.muted = true;
+              v.playsInline = true;
+              thumb.appendChild(v);
+            } else {
+              var img = document.createElement("img");
+              img.src = item.previewUrl;
+              thumb.appendChild(img);
+            }
+            var badge = document.createElement("span");
+            badge.className = "kind-badge";
+            badge.textContent = item.kind === "video" ? "Video" : "Photo";
+            thumb.appendChild(badge);
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "remove";
+            rm.setAttribute("aria-label", "Remove");
+            rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+            rm.addEventListener("click", function() {
+              URL.revokeObjectURL(item.previewUrl);
+              pendingMedia.splice(idx, 1);
+              renderMediaGrid();
+            });
+            thumb.appendChild(rm);
+            mediaGrid.appendChild(thumb);
+          });
+          var full = pendingMedia.length >= MAX_MEDIA;
+          document.getElementById("openCameraBtn").disabled = full;
+          document.getElementById("openGalleryBtn").disabled = full;
+        }
 
-document.getElementById("openCameraBtn").addEventListener("click", openCamera);
-document.getElementById("camClose").addEventListener("click", closeCamera);
-document.getElementById("camSnap").addEventListener("click", snapPhoto);
-document.getElementById("camRec").addEventListener("click", toggleRecord);
+        function addMediaFile(file) {
+          if (pendingMedia.length >= MAX_MEDIA) return "You can attach up to " + MAX_MEDIA + " files.";
+          if (file.size > MAX_BYTES) return "\"" + file.name + "\" is over 100 MB.";
+          var isImg = /^image\//.test(file.type),
+            isVid = /^video\//.test(file.type);
+          if (!isImg && !isVid) return "Only photos and videos are accepted.";
+          pendingMedia.push({
+            blob: file,
+            mime: file.type,
+            kind: isVid ? "video" : "photo",
+            previewUrl: URL.createObjectURL(file)
+          });
+          return null;
+        }
+        document.getElementById("galleryInput").addEventListener("change", function(e) {
+          var errs = [];
+          Array.prototype.forEach.call(e.target.files, function(f) {
+            var err = addMediaFile(f);
+            if (err) errs.push(err);
+          });
+          renderMediaGrid();
+          e.target.value = "";
+          if (errs.length) showStatus(errs[0], "err");
+        });
+        document.getElementById("openGalleryBtn").addEventListener("click", function() {
+          document.getElementById("galleryInput").click();
+        });
+        /* ---------- camera widget ---------- */
+        var camModal = document.getElementById("cameraModal"),
+          camVideo = document.getElementById("camVideo"),
+          camCanvas = document.getElementById("camCanvas"),
+          camError = document.getElementById("camError"),
+          camTimer = document.getElementById("camTimer"),
+          camStream = null,
+          mediaRecorder = null,
+          recChunks = [],
+          recTimerInterval = null,
+          recSeconds = 0;
+        document.getElementById("openCameraBtn").addEventListener("click", openCamera);
+        document.getElementById("camClose").addEventListener("click", closeCamera);
+        document.getElementById("camSnap").addEventListener("click", snapPhoto);
+        document.getElementById("camRec").addEventListener("click", toggleRecord);
+        async function openCamera() {
+          camModal.hidden = false;
+          camError.hidden = true;
+          camVideo.hidden = false;
+          try {
+            camStream = await navigator.mediaDevices.getUserMedia({
+              video: {
+                facingMode: "environment"
+              },
+              audio: true
+            });
+            camVideo.srcObject = camStream;
+          } catch (err) {
+            camVideo.hidden = true;
+            camError.hidden = false;
+            camError.textContent = "Couldn't access your camera (" + (err && err.message ? err.message : "permission denied") + "). Please use \"Choose from gallery\" instead.";
+          }
+        }
 
-async function openCamera(){
-  camModal.hidden = false;
-  camError.hidden = true;
-  camVideo.hidden = false;
-  try{
-    camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" }, audio:true });
-    camVideo.srcObject = camStream;
-  }catch(err){
-    camVideo.hidden = true;
-    camError.hidden = false;
-    camError.textContent = "Couldn't access your camera (" + (err && err.message ? err.message : "permission denied") + "). Please use \"Choose from gallery\" instead.";
-  }
-}
-function closeCamera(){
-  if(mediaRecorder && mediaRecorder.state==="recording") mediaRecorder.stop();
-  if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream=null; }
-  clearInterval(recTimerInterval); camTimer.textContent="";
-  camModal.hidden = true;
-}
-function snapPhoto(){
-  if(!camStream) return;
-  var w=camVideo.videoWidth, h=camVideo.videoHeight;
-  if(!w||!h) return;
-  camCanvas.width=w; camCanvas.height=h;
-  camCanvas.getContext("2d").drawImage(camVideo,0,0,w,h);
-  camCanvas.toBlob(function(blob){
-    if(!blob) return;
-    var file = new File([blob], "photo-"+Date.now()+".jpg", { type:"image/jpeg" });
-    var err = addMediaFile(file);
-    renderMediaGrid();
-    if(err) showStatus(err,"err"); else closeCamera();
-  }, "image/jpeg", 0.92);
-}
-function toggleRecord(){
-  if(!camStream) return;
-  if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
-  recChunks = [];
-  var mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus") ? "video/webm;codecs=vp8,opus" : "video/webm";
-  try{ mediaRecorder = new MediaRecorder(camStream, { mimeType: mime }); }
-  catch(e){ showStatus("Video recording isn't supported on this device.","err"); return; }
-  mediaRecorder.ondataavailable = function(e){ if(e.data && e.data.size>0) recChunks.push(e.data); };
-  mediaRecorder.onstop = function(){
-    clearInterval(recTimerInterval); camTimer.textContent="";
-    var blob = new Blob(recChunks, { type:"video/webm" });
-    var file = new File([blob], "video-"+Date.now()+".webm", { type:"video/webm" });
-    var err = addMediaFile(file);
-    renderMediaGrid();
-    if(err) showStatus(err,"err"); else closeCamera();
-  };
-  mediaRecorder.start();
-  recSeconds = 0;
-  camTimer.textContent = "Recording... 0:00";
-  recTimerInterval = setInterval(function(){
-    recSeconds++;
-    var m=Math.floor(recSeconds/60), s=String(recSeconds%60).padStart(2,"0");
-    camTimer.textContent = "Recording... "+m+":"+s;
-    if(recSeconds >= 30) mediaRecorder.stop();
-  },1000);
-}
+        function closeCamera() {
+          if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
+          if (camStream) {
+            camStream.getTracks().forEach(function(t) {
+              t.stop();
+            });
+            camStream = null;
+          }
+          clearInterval(recTimerInterval);
+          camTimer.textContent = "";
+          camModal.hidden = true;
+        }
 
-/* ---------- submit flow ---------- */
-var form = document.getElementById("reviewForm");
-var submitBtn = document.getElementById("submitBtn");
-var statusMsg = document.getElementById("statusMsg");
-var uploadProgress = document.getElementById("uploadProgress");
+        function snapPhoto() {
+          if (!camStream) return;
+          var w = camVideo.videoWidth,
+            h = camVideo.videoHeight;
+          if (!w || !h) return;
+          camCanvas.width = w;
+          camCanvas.height = h;
+          camCanvas.getContext("2d").drawImage(camVideo, 0, 0, w, h);
+          camCanvas.toBlob(function(blob) {
+            if (!blob) return;
+            var file = new File([blob], "photo-" + Date.now() + ".jpg", {
+              type: "image/jpeg"
+            });
+            var err = addMediaFile(file);
+            renderMediaGrid();
+            if (err) showStatus(err, "err");
+            else closeCamera();
+          }, "image/jpeg", 0.92);
+        }
 
-function showStatus(msg, kind){
-  statusMsg.textContent = msg;
-  statusMsg.className = "status-msg show " + (kind||"");
-}
-function clearStatus(){ statusMsg.className="status-msg"; statusMsg.textContent=""; }
+        function toggleRecord() {
+          if (!camStream) return;
+          if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+            return;
+          }
+          recChunks = [];
+          var mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus") ? "video/webm;codecs=vp8,opus" : "video/webm";
+          try {
+            mediaRecorder = new MediaRecorder(camStream, {
+              mimeType: mime
+            });
+          } catch (e) {
+            showStatus("Video recording isn't supported on this device.", "err");
+            return;
+          }
+          mediaRecorder.ondataavailable = function(e) {
+            if (e.data && e.data.size > 0) recChunks.push(e.data);
+          };
+          mediaRecorder.onstop = function() {
+            clearInterval(recTimerInterval);
+            camTimer.textContent = "";
+            var blob = new Blob(recChunks, {
+              type: "video/webm"
+            });
+            var file = new File([blob], "video-" + Date.now() + ".webm", {
+              type: "video/webm"
+            });
+            var err = addMediaFile(file);
+            renderMediaGrid();
+            if (err) showStatus(err, "err");
+            else closeCamera();
+          };
+          mediaRecorder.start();
+          recSeconds = 0;
+          camTimer.textContent = "Recording... 0:00";
+          recTimerInterval = setInterval(function() {
+            recSeconds++;
+            var m = Math.floor(recSeconds / 60),
+              s = String(recSeconds % 60).padStart(2, "0");
+            camTimer.textContent = "Recording... " + m + ":" + s;
+            if (recSeconds >= 30) mediaRecorder.stop();
+          }, 1000);
+        }
+        /* ---------- submit flow ---------- */
+        var form = document.getElementById("reviewForm");
+        var submitBtn = document.getElementById("submitBtn");
+        var statusMsg = document.getElementById("statusMsg");
+        var uploadProgress = document.getElementById("uploadProgress");
 
-async function edgeCall(action, payload){
-  var res = await fetch(EDGE_FN, { method:"POST", headers:{ "Content-Type":"application/json", "apikey":ANON_KEY },
-    body: JSON.stringify(Object.assign({action:action}, payload)) });
-  var data = await res.json().catch(function(){ return {}; });
-  if(!res.ok) throw new Error(data.error || "Request failed");
-  return data;
-}
+        function showStatus(msg, kind) {
+          statusMsg.textContent = msg;
+          statusMsg.className = "status-msg show " + (kind || "");
+        }
 
-async function uploadOneMedia(reviewId, item, progressEl){
-  progressEl.textContent = (item.kind==="video"?"Video":"Photo") + " — getting upload link...";
-  var urlData = await edgeCall("create-upload-url", { review_id: reviewId, content_type: item.mime, file_size: item.blob.size });
-  progressEl.textContent = (item.kind==="video"?"Video":"Photo") + " — uploading...";
-  var putRes = await fetch(urlData.upload_url, { method:"PUT", headers: urlData.required_headers, body: item.blob });
-  if(!putRes.ok) throw new Error("Upload to storage failed");
-  progressEl.textContent = (item.kind==="video"?"Video":"Photo") + " — confirming...";
-  await edgeCall("confirm-upload", { review_id: reviewId, key: urlData.key });
-  progressEl.textContent = (item.kind==="video"?"Video":"Photo") + " — done";
-  return urlData.key;
-}
+        function clearStatus() {
+          statusMsg.className = "status-msg";
+          statusMsg.textContent = "";
+        }
+        async function edgeCall(action, payload) {
+          var res = await fetch(EDGE_FN, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": ANON_KEY
+            },
+            body: JSON.stringify(Object.assign({
+              action: action
+            }, payload))
+          });
+          var data = await res.json().catch(function() {
+            return {};
+          });
+          if (!res.ok) throw new Error(data.error || "Request failed");
+          return data;
+        }
+        async function uploadOneMedia(reviewId, item, progressEl) {
+          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — getting upload link...";
+          var urlData = await edgeCall("create-upload-url", {
+            review_id: reviewId,
+            content_type: item.mime,
+            file_size: item.blob.size
+          });
+          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — uploading...";
+          var putRes = await fetch(urlData.upload_url, {
+            method: "PUT",
+            headers: urlData.required_headers,
+            body: item.blob
+          });
+          if (!putRes.ok) throw new Error("Upload to storage failed");
+          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — confirming...";
+          await edgeCall("confirm-upload", {
+            review_id: reviewId,
+            key: urlData.key
+          });
+          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — done";
+          return urlData.key;
+        }
 
-function saveLocalReview(entry){
-  var list = [];
-  try{ list = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){}
-  list.unshift(entry);
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
-}
+        function saveLocalReview(entry) {
+          var list = [];
+          try {
+            list = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+          } catch (e) {}
+          list.unshift(entry);
+          try {
+            localStorage.setItem(LS_KEY, JSON.stringify(list));
+          } catch (e) {}
+        }
+        form.addEventListener("submit", async function(e) {
+          e.preventDefault();
+          clearStatus();
+          var name = document.getElementById("customerName").value.trim();
+          var text = reviewText.value.trim();
+          if (!name) {
+            showStatus("Please enter your name.", "err");
+            return;
+          }
+          if (!rating) {
+            showStatus("Please tap a star to rate your trip.", "err");
+            return;
+          }
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting...";
+          uploadProgress.style.display = pendingMedia.length ? "flex" : "none";
+          uploadProgress.innerHTML = "";
+          try {
+            /* anon can only SELECT approved reviews (reviews_public_select), and a brand-new
+               review is always inserted as status='pending' — RLS applies that same SELECT
+               policy to an INSERT's RETURNING, so "Prefer: return=representation" always came
+               back with zero rows for a fresh submission (even though the insert itself had
+               succeeded). That made every submission show an error and skip media upload.
+               Generate the id client-side instead, send return=minimal, and skip RETURNING. */
+            var reviewId = crypto.randomUUID();
+            var insertRes = await fetch(SUPABASE_URL + "/rest/v1/reviews", {
+              method: "POST",
+              headers: restHeaders({
+                "Prefer": "return=minimal"
+              }),
+              body: JSON.stringify({
+                id: reviewId,
+                customer_name: name,
+                rating: rating,
+                review_text: text || null
+              })
+            });
+            if (!insertRes.ok) throw new Error("Could not save your review. Please try again.");
+            var uploadedKeys = [];
+            var failedCount = 0;
+            for (var i = 0; i < pendingMedia.length; i++) {
+              var row = document.createElement("div");
+              row.className = "row";
+              uploadProgress.appendChild(row);
+              try {
+                var key = await uploadOneMedia(reviewId, pendingMedia[i], row);
+                uploadedKeys.push({
+                  key: key,
+                  type: pendingMedia[i].kind
+                });
+              } catch (err) {
+                failedCount++;
+                row.textContent = (pendingMedia[i].kind === "video" ? "Video" : "Photo") + " — couldn't upload, skipped";
+              }
+            }
+            saveLocalReview({
+              id: reviewId,
+              name: name,
+              rating: rating,
+              text: text,
+              media: uploadedKeys,
+              submitted_at: new Date().toISOString()
+            });
+            form.reset();
+            pendingMedia.forEach(function(m) {
+              URL.revokeObjectURL(m.previewUrl);
+            });
+            pendingMedia = [];
+            renderMediaGrid();
+            rating = 0;
+            paintStars(0);
+            ratingHint.textContent = "Tap a star to rate";
+            charCount.textContent = "0";
+            showStatus(failedCount ? "Thanks! Your review was submitted, though " + failedCount + " file(s) couldn't upload." : "Thank you! Your review is submitted and will appear here once it's checked by our team.", "ok");
+            renderMine();
+          } catch (err) {
+            showStatus(err.message || "Something went wrong. Please try again.", "err");
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Submit review';
+            setTimeout(function() {
+              uploadProgress.style.display = "none";
+              uploadProgress.innerHTML = "";
+            }, 4000);
+          }
+        });
+        /* ---------- "your submissions" (local device only) ---------- */
+        function starsStatic(n) {
+          n = Math.max(0, Math.min(5, Math.round(n)));
+          var html = "";
+          for (var i = 1; i <= 5; i++) html += starSvg(i <= n);
+          return html;
+        }
 
-form.addEventListener("submit", async function(e){
-  e.preventDefault();
-  clearStatus();
-  var name = document.getElementById("customerName").value.trim();
-  var text = reviewText.value.trim();
-  if(!name){ showStatus("Please enter your name.","err"); return; }
-  if(!rating){ showStatus("Please tap a star to rate your trip.","err"); return; }
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting...";
-  uploadProgress.style.display = pendingMedia.length ? "flex" : "none";
-  uploadProgress.innerHTML = "";
-
-  try{
-    /* anon can only SELECT approved reviews (reviews_public_select), and a brand-new
-       review is always inserted as status='pending' — RLS applies that same SELECT
-       policy to an INSERT's RETURNING, so "Prefer: return=representation" always came
-       back with zero rows for a fresh submission (even though the insert itself had
-       succeeded). That made every submission show an error and skip media upload.
-       Generate the id client-side instead, send return=minimal, and skip RETURNING. */
-    var reviewId = crypto.randomUUID();
-    var insertRes = await fetch(SUPABASE_URL + "/rest/v1/reviews", {
-      method:"POST",
-      headers: restHeaders({ "Prefer":"return=minimal" }),
-      body: JSON.stringify({ id: reviewId, customer_name:name, rating:rating, review_text: text || null })
-    });
-    if(!insertRes.ok) throw new Error("Could not save your review. Please try again.");
-
-    var uploadedKeys = [];
-    var failedCount = 0;
-    for (var i=0; i<pendingMedia.length; i++){
-      var row = document.createElement("div"); row.className="row";
-      uploadProgress.appendChild(row);
-      try{
-        var key = await uploadOneMedia(reviewId, pendingMedia[i], row);
-        uploadedKeys.push({ key:key, type:pendingMedia[i].kind });
-      }catch(err){
-        failedCount++;
-        row.textContent = (pendingMedia[i].kind==="video"?"Video":"Photo") + " — couldn't upload, skipped";
-      }
-    }
-
-    saveLocalReview({
-      id: reviewId, name: name, rating: rating, text: text,
-      media: uploadedKeys, submitted_at: new Date().toISOString()
-    });
-
-    form.reset();
-    pendingMedia.forEach(function(m){ URL.revokeObjectURL(m.previewUrl); });
-    pendingMedia = [];
-    renderMediaGrid();
-    rating = 0;
-    paintStars(0);
-    ratingHint.textContent = "Tap a star to rate";
-    charCount.textContent = "0";
-
-    showStatus(failedCount ? "Thanks! Your review was submitted, though "+failedCount+" file(s) couldn't upload." : "Thank you! Your review is submitted and will appear here once it's checked by our team.", "ok");
-    renderMine();
-  }catch(err){
-    showStatus(err.message || "Something went wrong. Please try again.", "err");
-  }finally{
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Submit review';
-    setTimeout(function(){ uploadProgress.style.display="none"; uploadProgress.innerHTML=""; }, 4000);
-  }
-});
-
-/* ---------- "your submissions" (local device only) ---------- */
-function starsStatic(n){
-  n = Math.max(0, Math.min(5, Math.round(n)));
-  var html = "";
-  for (var i=1;i<=5;i++) html += starSvg(i<=n);
-  return html;
-}
-function renderMine(){
-  var el = document.getElementById("mineList");
-  var list = [];
-  try{ list = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){}
-  if(!list.length){ el.innerHTML = '<p class="empty-mine">Reviews you submit from this device will show up here.</p>'; return; }
-  el.innerHTML = "";
-  list.forEach(function(r){
-    var card = document.createElement("div"); card.className = "mine-card";
-    var thumbs = (r.media||[]).map(function(m){
-      var url = R2_PUBLIC_URL + "/" + m.key;
-      return m.type==="video"
-        ? '<video src="'+escapeHtml(url)+'" muted playsinline></video>'
-        : '<img src="'+escapeHtml(url)+'" alt="Your photo" loading="lazy">';
-    }).join("");
-    var waText = encodeURIComponent("Hi Gopalson Travel, I'd like to edit or remove my review (ID: "+r.id+", name: "+r.name+"). Could you help?");
-    card.innerHTML =
-      '<div class="top-row"><span class="stars-static">'+starsStatic(r.rating)+'</span><span class="badge">Pending approval</span></div>' +
-      (r.text ? '<p class="text">'+escapeHtml(r.text)+'</p>' : '') +
-      (thumbs ? '<div class="thumbs">'+thumbs+'</div>' : '') +
-      '<div class="actions">' +
-        '<a href="https://wa.me/'+WA_NUMBER+'?text='+waText+'" target="_blank" rel="noopener">Request edit or removal</a>' +
-        '<button type="button" data-remove-local="'+escapeHtml(r.id)+'">Remove from this list</button>' +
-      '</div>';
-    el.appendChild(card);
-  });
-  el.querySelectorAll("[data-remove-local]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var id = btn.getAttribute("data-remove-local");
-      var list = [];
-      try{ list = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){}
-      list = list.filter(function(r){ return r.id !== id; });
-      try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
-      renderMine();
-    });
-  });
-}
-paintStars(0);
-renderMine();
-})();
-</script>
-</body>
+        function renderMine() {
+          var el = document.getElementById("mineList");
+          var list = [];
+          try {
+            list = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+          } catch (e) {}
+          if (!list.length) {
+            el.innerHTML = '<p class="empty-mine">Reviews you submit from this device will show up here.</p>';
+            return;
+          }
+          el.innerHTML = "";
+          list.forEach(function(r) {
+            var card = document.createElement("div");
+            card.className = "mine-card";
+            var thumbs = (r.media || []).map(function(m) {
+              var url = R2_PUBLIC_URL + "/" + m.key;
+              return m.type === "video" ?
+                '<video src="' + escapeHtml(url) + '" muted playsinline></video>' :
+                '<img src="' + escapeHtml(url) + '" alt="Your photo" loading="lazy">';
+            }).join("");
+            var waText = encodeURIComponent("Hi Gopalson Travel, I'd like to edit or remove my review (ID: " + r.id + ", name: " + r.name + "). Could you help?");
+            card.innerHTML =
+              '<div class="top-row"><span class="stars-static">' + starsStatic(r.rating) + '</span><span class="badge">Pending approval</span></div>' +
+              (r.text ? '<p class="text">' + escapeHtml(r.text) + '</p>' : '') +
+              (thumbs ? '<div class="thumbs">' + thumbs + '</div>' : '') +
+              '<div class="actions">' +
+              '<a href="https://wa.me/' + WA_NUMBER + '?text=' + waText + '" target="_blank" rel="noopener">Request edit or removal</a>' +
+              '<button type="button" data-remove-local="' + escapeHtml(r.id) + '">Remove from this list</button>' +
+              '</div>';
+            el.appendChild(card);
+          });
+          el.querySelectorAll("[data-remove-local]").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+              var id = btn.getAttribute("data-remove-local");
+              var list = [];
+              try {
+                list = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+              } catch (e) {}
+              list = list.filter(function(r) {
+                return r.id !== id;
+              });
+              try {
+                localStorage.setItem(LS_KEY, JSON.stringify(list));
+              } catch (e) {}
+              renderMine();
+            });
+          });
+        }
+        paintStars(0);
+        renderMine();
+      })();
+    </script>
+  </body>
 </html>

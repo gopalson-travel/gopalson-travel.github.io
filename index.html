@@ -22,6 +22,18 @@
     <link rel="icon" type="image/png" href="https://gopalsontravel.com/images/og.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- ===== Image optimization: preconnect + preload (additive) =====
+         media.gopalsontravel.com now serves every R2-hosted image on this
+         page (see the "IMAGE OPTIMIZATION" comment below body for details).
+         Preconnecting lets the browser open that connection early, and
+         preloading the hero image (the page's largest, above-the-fold
+         image) lets it start downloading before the parser reaches the
+         <img> tag, which helps the page's Largest Contentful Paint. The
+         preload URL is intentionally identical to the hero <img> src below
+         so the browser reuses the same fetch instead of requesting it twice. -->
+    <link rel="preconnect" href="https://media.gopalsontravel.com">
+    <link rel="dns-prefetch" href="https://media.gopalsontravel.com">
+    <link rel="preload" as="image" fetchpriority="high" href="https://media.gopalsontravel.com/cdn-cgi/image/width=1920,quality=90,format=auto/assets/hero.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <script type="application/ld+json">
@@ -1832,10 +1844,52 @@
   </head>
   <body>
 
+    <!-- =====================================================================
+         IMAGE OPTIMIZATION (Cloudflare "Transformations" + R2) — read me
+         =====================================================================
+         Images served from the R2 bucket (via the custom domain
+         media.gopalsontravel.com) are requested through Cloudflare's free
+         Transformations feature using the "/cdn-cgi/image/<options>/" URL
+         prefix, e.g.:
+
+           https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/example.png
+
+         This requires "Transformations" to be turned on for the zone that
+         media.gopalsontravel.com belongs to, under the Cloudflare dashboard:
+         Images > Transformations > select the zone > "Enable for zone".
+         Cloudflare's free plan includes 5,000 unique transformations per
+         month; Cloudflare caches every transformed result at the edge, so
+         repeated requests for the same transform don't use up the quota
+         again — only genuinely new width/quality/file combinations do.
+
+         HOW TO WORK WITH THIS GOING FORWARD:
+         - Add a new image: upload it to the R2 bucket under /assets/, then
+           reference it the same way as the examples below, picking a
+           sensible width for where it will be displayed (no need to exceed
+           roughly 2x the image's visible CSS size).
+         - Change an image's source: edit the filename that follows
+           "/assets/" (and update the plain fallback URL right after it to
+           match).
+         - Disable optimization for one image: delete everything from
+           "/cdn-cgi/image/" up to (but not including) "/assets/" from its
+           src, leaving a plain "https://media.gopalsontravel.com/assets/<file>"
+           URL — Cloudflare will then just proxy/cache the original file.
+         - Automatic fallback: every optimized <img> below has an onerror
+           handler that swaps to the plain, non-transformed R2 image
+           (original quality) if the Cloudflare transform ever fails for any
+           reason (misconfiguration, monthly transformation limit reached,
+           etc.), so an image never breaks for a visitor.
+         - The customer review photos further down this page are optimized
+           the same way, but via JS (see CF_IMAGE_OPTIMIZATION_ENABLED near
+           the reviews script below) since that list of images grows on its
+           own as new reviews come in. Set that flag to false there to serve
+           review photos unoptimized instead.
+    ===================================================================== -->
+
     <header id="siteHeader">
       <div class="container nav-inner">
         <a href="#home" class="brand">
-          <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel">
+          <img src="https://media.gopalsontravel.com/cdn-cgi/image/width=300,quality=100,format=auto/assets/logo.png" alt="Gopalson Travel" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/logo.png';">
         </a>
         <nav class="nav-links" id="navLinks">
           <a href="#home"><i class="fa-solid fa-house nav-link-icon"></i>Home</a>
@@ -1871,7 +1925,7 @@
 
     <section class="hero" id="home">
       <div class="hero-media">
-        <img src="images/hero.png" alt="Scenic Himalayan mountain road">
+        <img src="https://media.gopalsontravel.com/cdn-cgi/image/width=1920,quality=90,format=auto/assets/hero.png" alt="Scenic Himalayan mountain road" fetchpriority="high" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/hero.png';">
         <div class="hero-overlay"></div>
       </div>
       <div class="container hero-content reveal visible">
@@ -1895,7 +1949,7 @@
     <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-media reveal">
-          <img src="https://gopalsontravel.com/images/pathankot-new.png" alt="Snow-capped Himalayan mountain range on the Gopalson Travel route">
+          <img src="https://media.gopalsontravel.com/cdn-cgi/image/width=1200,quality=82,format=auto/assets/pathankot-new.png" alt="Snow-capped Himalayan mountain range on the Gopalson Travel route" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/pathankot-new.png';">
           <div class="about-badge"><strong>28</strong><span>Years in Pathankot</span></div>
         </div>
         <div class="about-text reveal">
@@ -1910,7 +1964,7 @@
             <li><i class="fa-solid fa-circle-check"></i> Family &amp; group travel experts</li>
           </ul>
           <div class="owner-spotlight">
-            <img src="https://gopalsontravel.com/images/ritik-thakur.png" alt="Ritik Thakur, Owner of Gopalson Travel">
+            <img src="https://media.gopalsontravel.com/cdn-cgi/image/width=360,quality=100,format=auto/assets/ritik-thakur.png" alt="Ritik Thakur, Owner of Gopalson Travel" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/ritik-thakur.png';">
             <div>
               <span class="role">Owner &amp; Trip Advisor</span>
               <h4>Ritik Thakur</h4>
@@ -1937,49 +1991,49 @@
 
         <div class="dest-group active" data-region="himachal" id="group-himachal">
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://gopalsontravel.com/images/dalhousie.png" alt="Dalhousie hill station, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/dalhousie.png" alt="Dalhousie hill station, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/dalhousie.png';"></div>
             <div class="body">
               <h3>Dalhousie</h3>
               <p>A colonial-era hill town of pine-covered ridges, church spires and cool mountain air.</p>
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://gopalsontravel.com/images/khajjiar.png" alt="Khajjiar meadow, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/khajjiar.png" alt="Khajjiar meadow, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/khajjiar.png';"></div>
             <div class="body">
               <h3>Khajjiar</h3>
               <p>Rolling green meadows ringed by deodar forest — often called the "Mini Switzerland of India".</p>
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://gopalsontravel.com/images/dharamshala.png" alt="Dharamshala and McLeod Ganj, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/dharamshala.png" alt="Dharamshala and McLeod Ganj, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/dharamshala.png';"></div>
             <div class="body">
               <h3>Dharamshala</h3>
               <p>Prayer flags, Tibetan culture and sweeping views of the Dhauladhar range.</p>
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://images.unsplash.com/photo-1628699543232-dc241b48a4b3?auto=format&fit=crop&w=600&q=75" alt="Kullu valley, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/kullu.png" alt="Kullu Valley, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/kullu.png';"></div>
             <div class="body">
               <h3>Kullu</h3>
               <p>Gateway to the Valley of Gods, famed for orchards, rivers and riverside camping.</p>
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://images.unsplash.com/photo-1652501834567-937de29c4533?auto=format&fit=crop&w=600&q=75" alt="Sach Pass, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/sach-pass.png" alt="Sach Pass, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/sach-pass.png';"></div>
             <div class="body">
               <h3>Sach Pass</h3>
               <p>A thrilling high-altitude pass connecting Chamba and Pangi — for the adventurous traveller.</p>
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://images.unsplash.com/photo-1521354719423-661a3204204f?auto=format&fit=crop&w=600&q=75" alt="Chamba town, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/chamba.png" alt="Chamba Town, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/chamba.png';"></div>
             <div class="body">
               <h3>Chamba</h3>
               <p>Ancient temples and palaces set along the Ravi river in a quiet Himalayan valley.</p>
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Himachal</span><img src="https://images.unsplash.com/photo-1503265192943-9d7eea6fc77a?auto=format&fit=crop&w=600&q=75" alt="Bharmour, Himachal Pradesh" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Himachal</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/bharmour.png" alt="Bharmour, Himachal Pradesh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/bharmour.png';"></div>
             <div class="body">
               <h3>Bharmour</h3>
               <p>Home of the ancient Chaurasi temple complex, cradled in the high Himalayas.</p>
@@ -2038,7 +2092,7 @@
             </div>
           </article>
           <article class="card dest-card reveal">
-            <div class="media"><span class="region-pill">Punjab</span><img src="https://gopalsontravel.com/images/jalandhar.png" alt="Jalandhar, Punjab" loading="lazy"></div>
+            <div class="media"><span class="region-pill">Punjab</span><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=600,quality=85,format=auto/assets/jalandhar.png" alt="Jalandhar, Punjab" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/jalandhar.png';"></div>
             <div class="body">
               <h3>Jalandhar</h3>
               <p>A major Punjab hub, convenient for business travel, shopping and sports goods markets.</p>
@@ -2095,7 +2149,7 @@
         </div>
         <div class="fleet-grid">
           <article class="card fleet-card reveal">
-            <div class="media"><img src="https://gopalsontravel.com/images/swift-dzire.png" alt="Maruti Suzuki Swift Dzire taxi" loading="lazy"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 5 Seater</span></div>
+            <div class="media"><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=640,quality=80,format=auto/assets/swift-dzire.png" alt="Maruti Suzuki Swift Dzire taxi" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/swift-dzire.png';"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 5 Seater</span></div>
             <div class="body">
               <h3>Maruti Suzuki Swift Dzire</h3>
               <p class="tagline">Compact, fuel-efficient sedan — ideal for city trips &amp; short outstation runs.</p>
@@ -2105,7 +2159,7 @@
             </div>
           </article>
           <article class="card fleet-card reveal">
-            <div class="media"><img src="https://gopalsontravel.com/images/honda-amaze.png" alt="Honda Amaze taxi" loading="lazy"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 5 Seater</span></div>
+            <div class="media"><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=640,quality=80,format=auto/assets/honda-amaze.png" alt="Honda Amaze taxi" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/honda-amaze.png';"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 5 Seater</span></div>
             <div class="body">
               <h3>Honda Amaze</h3>
               <p class="tagline">Smooth, comfortable ride with extra legroom — great for couples &amp; small families.</p>
@@ -2115,7 +2169,7 @@
             </div>
           </article>
           <article class="card fleet-card reveal">
-            <div class="media"><img src="https://gopalsontravel.com/images/maruti-ertiga.png" alt="Maruti Suzuki Ertiga taxi" loading="lazy"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 7 Seater</span></div>
+            <div class="media"><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=640,quality=80,format=auto/assets/maruti-ertiga.png" alt="Maruti Suzuki Ertiga taxi" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/maruti-ertiga.png';"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 7 Seater</span></div>
             <div class="body">
               <h3>Maruti Suzuki Ertiga</h3>
               <p class="tagline">Spacious MPV with ample luggage room — perfect for family holidays.</p>
@@ -2125,7 +2179,7 @@
             </div>
           </article>
           <article class="card fleet-card reveal">
-            <div class="media"><img src="https://gopalsontravel.com/images/toyota-innova.png" alt="Toyota Innova taxi on a mountain road" loading="lazy"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 7 Seater</span></div>
+            <div class="media"><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=640,quality=80,format=auto/assets/toyota-innova.png" alt="Toyota Innova taxi on a mountain road" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/toyota-innova.png';"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 7 Seater</span></div>
             <div class="body">
               <h3>Toyota Innova</h3>
               <p class="tagline">Our most popular pick for hill routes — rugged, roomy and reliable.</p>
@@ -2135,7 +2189,7 @@
             </div>
           </article>
           <article class="card fleet-card reveal">
-            <div class="media"><img src="https://gopalsontravel.com/images/force-traveller.png" alt="Force Traveller tempo traveller van" loading="lazy"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 12-17 Seater</span></div>
+            <div class="media"><img src="https://media.gopalsontravel.com/cdn-cgi/image/width=640,quality=80,format=auto/assets/force-traveller.png" alt="Force Traveller tempo traveller van" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/force-traveller.png';"><span class="seat-badge"><i class="fa-solid fa-user-group"></i> 12-17 Seater</span></div>
             <div class="body">
               <h3>Force Traveller</h3>
               <p class="tagline">12, 14 &amp; 17-seater options for large families, groups and tour parties.</p>
@@ -2309,7 +2363,7 @@
           <div class="contact-card reveal">
             <h3>Contact Details</h3>
             <div class="contact-row">
-              <img src="https://gopalsontravel.com/images/ritik-thakur.png" alt="Ritik Thakur" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+              <img src="https://media.gopalsontravel.com/cdn-cgi/image/width=120,quality=85,format=auto/assets/ritik-thakur.png" alt="Ritik Thakur" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/ritik-thakur.png';">
               <div>
                 <h4>Owner</h4>
                 <p>Ritik Thakur</p>
@@ -2353,7 +2407,7 @@
         <div class="footer-grid">
           <div>
             <div class="footer-brand">
-              <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel logo">
+              <img src="https://media.gopalsontravel.com/cdn-cgi/image/width=300,quality=100,format=auto/assets/logo.png" alt="Gopalson Travel logo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://media.gopalsontravel.com/assets/logo.png';">
               <span>Gopalson Travel</span>
             </div>
             <p style="font-size:.88rem;max-width:300px;">Reliable taxi rentals and tourist transportation from Pathankot, serving Punjab, Himachal Pradesh and Jammu &amp; Kashmir for 28 years.</p>
@@ -2664,6 +2718,31 @@
           var SUPABASE_URL = 'https://znqxbgowwnkbrenfoemr.supabase.co';
           var SUPABASE_ANON_KEY = 'sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ';
           var R2_PUBLIC_URL = 'https://media.gopalsontravel.com';
+          // ===== Image optimization config (additive) =====
+          // Master toggle: set to false to serve original, non-transformed R2
+          // images for review media (static images elsewhere on the page have
+          // their own fallback handling and aren't affected by this flag).
+          // Useful if Cloudflare Transformations is disabled, misconfigured,
+          // or the monthly transformation allowance has been used up.
+          var CF_IMAGE_OPTIMIZATION_ENABLED = true;
+          // Host that has Cloudflare "Transformations" (Transform via URL)
+          // turned on. Must match the R2 custom domain above. Only URLs on
+          // this host are ever transformed.
+          var CF_IMAGE_HOST = 'media.gopalsontravel.com';
+          // Builds a Cloudflare "/cdn-cgi/image/" transform URL from a plain R2
+          // URL. Falls back to the original URL untouched if optimization is
+          // disabled, the URL isn't on CF_IMAGE_HOST, or anything unexpected
+          // happens while parsing it.
+          function cfTransform(url, params) {
+            if (!CF_IMAGE_OPTIMIZATION_ENABLED) return url;
+            try {
+              var u = new URL(url);
+              if (u.hostname !== CF_IMAGE_HOST) return url;
+              return u.protocol + '//' + u.hostname + '/cdn-cgi/image/' + params + u.pathname;
+            } catch (e) {
+              return url;
+            }
+          }
           var carouselEl = document.getElementById('reviewsCarousel');
           var loadingEl = document.getElementById('reviewsLoading');
           var emptyEl = document.getElementById('reviewsEmpty');
@@ -2701,22 +2780,37 @@
           function mediaUrl(objectKey) {
             return R2_PUBLIC_URL + '/' + objectKey;
           }
+          // Small, optimized version for the thumbnail strip.
+          function mediaThumbUrl(objectKey) {
+            return cfTransform(mediaUrl(objectKey), 'width=160,quality=85,format=auto');
+          }
+          // Larger, still-optimized version for the full-size lightbox view,
+          // so enlarged photos stay visually sharp.
+          function mediaFullUrl(objectKey) {
+            return cfTransform(mediaUrl(objectKey), 'width=1600,quality=100,format=auto');
+          }
           // Updated (additive edit): thumbnails are now buttons carrying data
           // attributes so the lightbox script can read the full-size source and a
-          // play indicator is shown on video thumbnails.
+          // play indicator is shown on video thumbnails. Images are requested
+          // through Cloudflare's transform (small for the thumbnail, larger for
+          // the lightbox); videos aren't image-transformable so they're left as
+          // plain R2 URLs.
           function renderMediaStrip(mediaItems) {
             if (!mediaItems || !mediaItems.length) return '';
             var html = '<div class="review-media-strip">';
             mediaItems.forEach(function(m) {
-              var url = mediaUrl(m.object_key);
               if (m.media_type === 'video') {
-                html += '<button type="button" class="media-thumb" data-media-type="video" data-media-src="' + escapeHtml(url) + '" aria-label="Play customer video">' +
-                  '<video src="' + escapeHtml(url) + '" muted playsinline preload="metadata"></video>' +
+                var videoUrl = mediaUrl(m.object_key);
+                html += '<button type="button" class="media-thumb" data-media-type="video" data-media-src="' + escapeHtml(videoUrl) + '" aria-label="Play customer video">' +
+                  '<video src="' + escapeHtml(videoUrl) + '" muted playsinline preload="metadata"></video>' +
                   '<span class="thumb-play"><i class="fa-solid fa-play"></i></span>' +
                   '</button>';
               } else {
-                html += '<button type="button" class="media-thumb" data-media-type="image" data-media-src="' + escapeHtml(url) + '" aria-label="View customer photo">' +
-                  '<img src="' + escapeHtml(url) + '" alt="Customer photo" loading="lazy">' +
+                var thumbUrl = mediaThumbUrl(m.object_key);
+                var fullUrl = mediaFullUrl(m.object_key);
+                var originalUrl = mediaUrl(m.object_key);
+                html += '<button type="button" class="media-thumb" data-media-type="image" data-media-src="' + escapeHtml(fullUrl) + '" data-media-fallback="' + escapeHtml(originalUrl) + '" aria-label="View customer photo">' +
+                  '<img src="' + escapeHtml(thumbUrl) + '" alt="Customer photo" loading="lazy" onerror="this.onerror=null;this.src=\'' + escapeHtml(originalUrl) + '\';">' +
                   '</button>';
               }
             });
@@ -2858,6 +2952,15 @@
               el = document.createElement('img');
               el.src = item.src;
               el.alt = 'Customer media';
+              // Additive: if the optimized full-size image fails to load
+              // (transform error, quota limit, etc.), fall back to the
+              // original, non-transformed R2 image so the photo still shows.
+              if (item.fallback) {
+                el.onerror = function() {
+                  el.onerror = null;
+                  el.src = item.fallback;
+                };
+              }
             }
             stage.appendChild(el);
             var multi = currentItems.length > 1;
@@ -2918,7 +3021,8 @@
             var items = thumbs.map(function(t) {
               return {
                 type: t.getAttribute('data-media-type'),
-                src: t.getAttribute('data-media-src')
+                src: t.getAttribute('data-media-src'),
+                fallback: t.getAttribute('data-media-fallback')
               };
             });
             var idx = thumbs.indexOf(thumb);

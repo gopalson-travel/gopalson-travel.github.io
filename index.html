@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Gopalson Travel | Taxi Service in Pathankot, Himachal & Kashmir</title>
-    <meta name="description" content="Book reliable taxi services from Pathankot to Dalhousie, Dharamshala, Manali and Jammu & Kashmir. Explore Himachal and Kashmir with Gopalson Travel."> 
+    <title>Gopalson Travel | Taxi Service in Pathankot, Himachal & Kashmir</title>
+    <meta name="description" content="Book reliable taxi services from Pathankot to Dalhousie, Dharamshala, Manali and Jammu & Kashmir. Explore Himachal and Kashmir with Gopalson Travel.">
     <meta name="keywords" content="taxi service in Pathankot, Himachal Pradesh taxi service, Punjab to Himachal taxi, Jammu Kashmir tour taxi, Dalhousie taxi service, Manali taxi service, Dharamshala taxi service, Kashmir tour packages, outstation taxi service">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/favicon-32.png">
@@ -1143,8 +1143,11 @@
           flex-direction: column;
           justify-content: flex-start;
           align-items: flex-start;
-          gap: 26px;
-          padding: 110px 32px;
+          gap: 22px;
+          padding: 110px 32px 100px;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          overscroll-behavior: contain;
           transition: .35s ease;
           box-shadow: -10px 0 40px rgba(0, 0, 0, .12);
         }
@@ -1431,8 +1434,39 @@
         opacity: .9;
       }
 
+      .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 2px;
+      }
+
       .nav-links a .nav-link-icon {
-        margin-right: 6px;
+        font-size: .9em;
+        width: 1.1em;
+        text-align: center;
+        color: var(--orange);
+        transition: transform .3s ease, color .3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--orange) !important;
+      }
+
+      header.scrolled .nav-links a:hover {
+        color: var(--orange-dark) !important;
+      }
+
+      .nav-links a:hover .nav-link-icon {
+        transform: translateY(-2px) scale(1.12);
+      }
+
+      .nav-links a::after {
+        left: 2px;
+      }
+
+      .nav-links a:hover::after {
+        width: calc(100% - 4px);
       }
 
       /* ===== REVIEWS CTA BUTTON (additive) ===== */
@@ -1665,6 +1699,135 @@
           right: 8px;
         }
       }
+
+      /* ===== EXPLORE NESTED DROPDOWN (additive) ===== */
+      .nav-item.has-dropdown {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .nav-dropdown-toggle {
+        cursor: pointer;
+      }
+
+      .nav-dropdown-caret {
+        font-size: .7em;
+        margin-left: 2px;
+        transition: transform .25s ease;
+      }
+
+      .nav-item.has-dropdown.open .nav-dropdown-caret {
+        transform: rotate(180deg);
+      }
+
+      .nav-dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 14px;
+        background: #fff;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-lg);
+        padding: 10px;
+        min-width: 200px;
+        z-index: 1200;
+      }
+
+      .nav-item.has-dropdown.open .nav-dropdown {
+        display: block;
+      }
+
+      .nav-dropdown a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--navy) !important;
+        font-size: .9rem;
+        padding: 9px 12px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+
+      .nav-dropdown a:hover {
+        background: #f1f9f8;
+        color: var(--teal-dark) !important;
+      }
+
+      .nav-dropdown a::after {
+        display: none;
+      }
+
+      @media (max-width:760px) {
+        .nav-item.has-dropdown {
+          flex-direction: column;
+          align-items: flex-start;
+          width: 100%;
+        }
+
+        .nav-dropdown {
+          display: none;
+          position: static;
+          box-shadow: none;
+          margin-top: 10px;
+          padding: 0 0 0 14px;
+          min-width: 0;
+          width: 100%;
+        }
+
+        .nav-item.has-dropdown.open .nav-dropdown {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+      }
+
+      /* ===== INSTAGRAM LINKS (additive) ===== */
+      .btn-instagram-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 1.15rem;
+        color: #fff;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        box-shadow: 0 8px 18px -6px rgba(214, 36, 159, .55);
+        transition: transform .25s ease, box-shadow .25s ease;
+      }
+
+      .btn-instagram-icon:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 12px 24px -6px rgba(214, 36, 159, .65);
+      }
+
+      @media (max-width:760px) {
+        .btn-instagram-icon {
+          display: none;
+          /* it's already in the mobile nav-links list instead */
+        }
+      }
+
+      .footer-instagram-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+
+      .footer-instagram-link i {
+        font-size: 1.05rem;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .footer-instagram-link:hover {
+        color: var(--orange);
+      }
     </style>
   </head>
   <body>
@@ -1675,16 +1838,29 @@
           <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel">
         </a>
         <nav class="nav-links" id="navLinks">
-          <a href="#home">Home</a>
-          <a href="#destinations">Destinations</a>
-          <a href="#fleet">Our Vehicles</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
+          <a href="#home"><i class="fa-solid fa-house nav-link-icon"></i>Home</a>
+          <a href="#destinations"><i class="fa-solid fa-map-location-dot nav-link-icon"></i>Destinations</a>
+
+          <div class="nav-item has-dropdown" id="exploreNavItem">
+            <a href="#" class="nav-dropdown-toggle" id="exploreToggle" aria-haspopup="true" aria-expanded="false">
+              <i class="fa-solid fa-compass nav-link-icon"></i>Explore
+              <i class="fa-solid fa-chevron-down nav-dropdown-caret"></i>
+            </a>
+            <div class="nav-dropdown" id="exploreDropdown"></div>
+          </div>
+
+          <a href="#fleet"><i class="fa-solid fa-car nav-link-icon"></i>Our Vehicles</a>
+          <a href="#reviews"><i class="fa-solid fa-star nav-link-icon"></i>Reviews</a>
+          <a href="#about"><i class="fa-solid fa-circle-info nav-link-icon"></i>About Us</a>
+          <a href="#contact"><i class="fa-solid fa-envelope nav-link-icon"></i>Contact</a>
           <a href="https://gopalsontravel.com/share-your-experience/" target="_blank" rel="noopener"><i class="fa-solid fa-comment-dots nav-link-icon"></i>Share Feedback</a>
+          <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" class="nav-link-instagram"><i class="fa-brands fa-instagram nav-link-icon"></i>Instagram</a>
           <a href="https://gopalsontravel.com/admin/" target="_blank" rel="noopener" class="nav-link-admin"><i class="fa-solid fa-user-shield nav-link-icon"></i>Admin Panel</a>
         </nav>
         <div class="nav-cta">
+          <a class="btn-instagram-icon" href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
           <a class="btn btn-wa btn-sm" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener">
             <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
           </a>
@@ -2207,6 +2383,11 @@
               <li><a href="tel:+919779431237">+91 97794 31237</a></li>
               <li><a href="tel:+919417806132">+91 94178 06132</a></li>
               <li><a href="https://wa.me/919779431237" target="_blank" rel="noopener">WhatsApp Us</a></li>
+              <li>
+                <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" class="footer-instagram-link">
+                  <i class="fa-brands fa-instagram"></i> Follow us on Instagram
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -2249,7 +2430,7 @@
         hamburger.classList.toggle('active');
         navLinks.classList.toggle('open');
       });
-      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.querySelectorAll('a:not(.nav-dropdown-toggle)').forEach(a => a.addEventListener('click', () => {
         hamburger.classList.remove('active');
         navLinks.classList.remove('open');
       }));
@@ -2404,7 +2585,8 @@
               body: body ? JSON.stringify(body) : undefined,
               keepalive: true
             }).catch(function() {
-              /* never let analytics break the page */ });
+              /* never let analytics break the page */
+            });
           }
           // --- Pageview event ---------------------------------------------------
           var pageviewId = null;
@@ -2441,7 +2623,8 @@
                 keepalive: true
               }).catch(function() {});
             } catch (e) {
-              /* ignore */ }
+              /* ignore */
+            }
           }
           document.addEventListener('visibilitychange', function() {
             if (document.visibilityState === 'hidden') sendDuration();
@@ -2744,6 +2927,56 @@
         } catch (err) {
           // The lightbox must never break the rest of the page.
         }
+      })();
+    </script>
+    <script>
+      // Global, editable destinations list — add/remove/edit entries here freely.
+      window.EXPLORE_DESTINATIONS = [{
+          name: "Pathankot",
+          url: "https://gopalsontravel.com/blog/pathankot"
+        },
+        {
+          name: "Amritsar",
+          url: "https://gopalsontravel.com/blog/amritsar"
+        },
+        {
+          name: "Dalhousie",
+          url: "https://gopalsontravel.com/blog/dalhousie"
+        },
+        {
+          name: "Manali",
+          url: "https://gopalsontravel.com/blog/manali"
+        }
+      ];
+      (function() {
+        var dropdown = document.getElementById('exploreDropdown');
+        var navItem = document.getElementById('exploreNavItem');
+        var toggle = document.getElementById('exploreToggle');
+        if (!dropdown || !navItem || !toggle) return;
+
+        function renderDestinations() {
+          dropdown.innerHTML = '';
+          (window.EXPLORE_DESTINATIONS || []).forEach(function(dest) {
+            var a = document.createElement('a');
+            a.href = dest.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.innerHTML = '<i class="fa-solid fa-location-dot"></i>' + dest.name;
+            dropdown.appendChild(a);
+          });
+        }
+        renderDestinations();
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          navItem.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', navItem.classList.contains('open'));
+        });
+        document.addEventListener('click', function(e) {
+          if (!navItem.contains(e.target)) {
+            navItem.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
       })();
     </script>
   </body>

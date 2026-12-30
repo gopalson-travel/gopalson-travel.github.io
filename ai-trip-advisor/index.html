@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Advisor | Gopalson Travel</title>
+    <meta name="description" content="Chat with Gopalson Travel's AI Trip Advisor to plan your trip across Punjab, Himachal Pradesh &amp; Jammu and Kashmir &mdash; itineraries, vehicle suggestions and route advice, instantly.">
+    <meta name="keywords" content="Gopalson Travel AI trip advisor, Pathankot taxi chatbot, plan trip Himachal Kashmir, AI itinerary planner Punjab, Gopalson Travel chat">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/favicon-180.png">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gopalsontravel.com/ai-trip-advisor/">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Trip Advisor | Gopalson Travel">
+    <meta property="og:description" content="Plan your next Punjab, Himachal Pradesh or Jammu &amp; Kashmir trip in minutes &mdash; chat with Gopalson Travel's AI Trip Advisor for itineraries, vehicle picks and routes.">
+    <meta property="og:image" content="https://gopalsontravel.com/images/og.jpg">
+    <meta property="og:url" content="https://gopalsontravel.com/ai-trip-advisor/">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Gopalson Travel AI Trip Advisor",
+        "serviceType": "AI travel planning assistant",
+        "url": "https://gopalsontravel.com/ai-trip-advisor/",
+        "provider": {
+          "@type": "Organization",
+          "name": "Gopalson Travel",
+          "foundingDate": "1998",
+          "areaServed": ["Punjab", "Himachal Pradesh", "Jammu and Kashmir"],
+          "logo": "https://gopalsontravel.com/images/logo.png",
+          "telephone": "+919779431237"
+        },
+        "description": "Chat-based AI assistant that helps travellers plan itineraries, pick vehicles and get route advice for trips across Punjab, Himachal Pradesh and Jammu & Kashmir, on behalf of Gopalson Travel."
+      }
+    </script>
+    <style>
+      :root {
+        --teal: #0d9488;
+        --teal-dark: #0f766e;
+        --orange: #f97316;
+        --orange-dark: #ea580c;
+        --navy: #0f2238;
+        --ink: #1f2937;
+        --muted: #5b6b7b;
+        --bg: #fbfaf7;
+        --card: #ffffff;
+        --border: #eceeef;
+        --radius: 18px;
+        --radius-sm: 10px;
+        --shadow: 0 10px 30px -12px rgba(15, 34, 56, .18);
+        --shadow-lg: 0 25px 60px -20px rgba(15, 34, 56, .35);
+        --container: 1200px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+      body { font-family: 'Inter', sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; color: var(--ink); background: var(--bg); overflow-x: hidden; max-width: 100%; width: 100%; line-height: 1.6; }
+      section, .container { max-width: 100%; }
+      h1, h2, h3, h4, .logo-text { font-family: 'Poppins', sans-serif; }
+      img { max-width: 100%; display: block; }
+      a { text-decoration: none; color: inherit; }
+      ul { list-style: none; }
+      .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+      .section { padding: 96px 0; }
+      .section.tight { padding: 72px 0; }
+
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--teal-dark); font-weight: 600; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+      .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--orange); display: inline-block; }
+
+      .section-head { max-width: 680px; margin-bottom: 56px; }
+      .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+      .section-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 14px; }
+      .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 30px; border-radius: 999px; font-weight: 600; font-size: .98rem; border: 2px solid transparent; cursor: pointer; transition: .25s ease; white-space: nowrap; }
+      .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 14px 28px -10px rgba(249, 115, 22, .55); }
+      .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+      .btn-outline { background: rgba(255, 255, 255, .08); border-color: #fff; color: #fff; backdrop-filter: blur(6px); }
+      .btn-outline:hover { background: #fff; color: var(--navy); }
+      .btn-wa { background: #25D366; color: #fff; }
+      .btn-wa:hover { background: #1ebd59; transform: translateY(-2px); }
+      .btn-sm { padding: 10px 18px; font-size: .85rem; }
+
+      /* NAV */
+      header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: .3s ease; padding: 18px 0; }
+      header.scrolled { background: #fff; box-shadow: 0 6px 24px -10px rgba(15, 34, 56, .18); padding: 10px 0; }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand img { height: 60px; width: auto; }
+      .nav-links { display: flex; align-items: center; gap: 34px; }
+      .nav-links a { color: #fff; font-weight: 500; font-size: .96rem; position: relative; transition: .3s; display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; }
+      header.scrolled .nav-links a { color: var(--ink); }
+      .nav-links a::after { content: ""; position: absolute; left: 2px; bottom: -6px; width: 0; height: 2px; background: var(--orange); transition: .3s; }
+      .nav-links a:hover::after { width: calc(100% - 4px); }
+      .nav-links a:hover { color: var(--orange) !important; }
+      header.scrolled .nav-links a:hover { color: var(--orange-dark) !important; }
+      .nav-links a.active { color: var(--orange) !important; }
+      header.scrolled .nav-links a.active { color: var(--orange-dark) !important; }
+      .nav-links a .nav-link-icon { font-size: .9em; width: 1.1em; text-align: center; color: var(--orange); transition: transform .3s ease; }
+      .nav-cta { display: flex; align-items: center; gap: 14px; }
+      .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1100; background: none; border: none; }
+      .hamburger span { width: 26px; height: 2.5px; background: #fff; border-radius: 2px; transition: .3s; }
+      header.scrolled .hamburger span { background: var(--navy); }
+      .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+      .nav-links.open ~ .nav-cta .hamburger span { background: var(--navy); }
+      .btn-instagram-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; font-size: 1.15rem; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); box-shadow: 0 8px 18px -6px rgba(214, 36, 159, .55); }
+
+      /* HERO */
+      .hero { position: relative; min-height: 48vh; display: flex; align-items: flex-end; overflow: hidden; background: linear-gradient(125deg, var(--teal) 0%, var(--navy) 60%, var(--orange-dark) 130%); }
+      .hero-blob { position: absolute; inset: 0; opacity: .25; pointer-events: none; }
+      .hero-content { position: relative; z-index: 2; max-width: 760px; color: #fff; padding: 150px 20px 60px; }
+      .hero-content .eyebrow { color: #ffd9b0; }
+      .hero-content .eyebrow::before { background: #ffd9b0; }
+      .hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; line-height: 1.16; margin-bottom: 16px; text-shadow: 0 4px 24px rgba(0, 0, 0, .2); }
+      .hero h1 span { color: #ffb673; }
+      .hero p { font-size: 1.08rem; color: #e7edf3; max-width: 600px; margin-bottom: 0; }
+
+      /* CHAT SECTION */
+      .chat-wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; margin-top: -58px; position: relative; z-index: 3; align-items: start; }
+
+      .chat-card { background: #fff; border-radius: 24px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); display: flex; flex-direction: column; height: 620px; overflow: hidden; }
+
+      .chat-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px; background: var(--navy); color: #fff; flex-shrink: 0; }
+      .chat-head .bot-avatar { width: 42px; height: 42px; flex-shrink: 0; }
+      .chat-head .who { flex: 1; min-width: 0; }
+      .chat-head .who strong { display: block; font-family: 'Poppins', sans-serif; font-size: .98rem; }
+      .chat-head .who span { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: #9fe6dc; }
+      .chat-head .who span .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.25); animation: dotpulse 1.8s infinite; }
+      .chat-head .clear-btn { background: rgba(255,255,255,.1); border: none; color: #cfe9e5; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: .85rem; transition: .2s; }
+      .chat-head .clear-btn:hover { background: rgba(255,255,255,.2); color: #fff; }
+      .chat-close-btn { display: none; background: rgba(255,255,255,.1); border: none; color: #cfe9e5; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: .9rem; transition: .2s; align-items: center; justify-content: center; }
+      .chat-close-btn:hover { background: rgba(255,255,255,.2); color: #fff; }
+      .chat-launcher { display: none; }
+      @keyframes dotpulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+      .chat-log { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #fcfcfb; }
+      .chat-log::-webkit-scrollbar { width: 7px; }
+      .chat-log::-webkit-scrollbar-thumb { background: #dfe3e6; border-radius: 10px; }
+
+      .msg-row { display: flex; gap: 10px; align-items: flex-end; max-width: 88%; }
+      .msg-row.bot { align-self: flex-start; }
+      .msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
+      .msg-ava { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .82rem; color: #fff; }
+      .msg-row.bot .msg-ava { background: var(--teal); }
+      .msg-row.user .msg-ava { background: var(--navy); }
+      .bubble { padding: 12px 16px; border-radius: 16px; font-size: .92rem; line-height: 1.55; box-shadow: 0 4px 14px -8px rgba(15,34,56,.2); }
+      .msg-row.bot .bubble { background: #fff; border: 1px solid var(--border); color: var(--ink); border-bottom-left-radius: 4px; }
+      .msg-row.user .bubble { background: var(--orange); color: #fff; border-bottom-right-radius: 4px; }
+      .bubble p { margin: 0 0 8px; }
+      .bubble p:last-child { margin-bottom: 0; }
+      .bubble ul { margin: 6px 0 8px 2px; }
+      .bubble li { position: relative; padding-left: 16px; margin-bottom: 5px; }
+      .bubble li::before { content: "\2022"; position: absolute; left: 0; color: var(--orange); }
+      .msg-row.user .bubble li::before { color: #ffe3cc; }
+      .bubble a { color: var(--teal-dark); font-weight: 600; text-decoration: underline; }
+      .msg-row.user .bubble a { color: #fff; }
+      .bubble strong { color: var(--navy); }
+      .msg-row.user .bubble strong { color: #fff; }
+
+      .typing-row .bubble { display: flex; gap: 5px; padding: 15px 18px; }
+      .typing-row .bubble span { width: 7px; height: 7px; border-radius: 50%; background: #9aa7b2; display: inline-block; animation: bounce 1.2s infinite; }
+      .typing-row .bubble span:nth-child(2) { animation-delay: .15s; }
+      .typing-row .bubble span:nth-child(3) { animation-delay: .3s; }
+      @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+      .cursor-blink { display: inline-block; width: 2px; height: 1em; background: var(--teal-dark); vertical-align: -2px; margin-left: 1px; animation: blink 1s step-end infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .chips-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 22px 16px; flex-shrink: 0; }
+      .chip { border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: .8rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: .2s; white-space: nowrap; }
+      .chip:hover { background: #f1f9f8; border-color: var(--teal); color: var(--teal-dark); }
+
+      .chat-input-bar { display: flex; gap: 10px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--border); background: #fff; flex-shrink: 0; }
+      .chat-input-bar textarea { flex: 1; resize: none; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-family: 'Inter', sans-serif; font-size: .92rem; max-height: 90px; outline: none; transition: .2s; }
+      .chat-input-bar textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.12); }
+      .send-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--orange); border: none; color: #fff; font-size: 1.05rem; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: .2s; }
+      .send-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+      .send-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+      .input-note { font-size: .74rem; color: var(--muted); text-align: center; padding: 0 20px 14px; }
+
+      .turn-meter { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .72rem; color: var(--muted); padding: 0 20px 10px; flex-shrink: 0; }
+      .turn-meter .meter-track { width: 70px; height: 5px; border-radius: 4px; background: var(--border); overflow: hidden; }
+      .turn-meter .meter-fill { height: 100%; background: var(--teal); border-radius: 4px; transition: width .3s ease, background .3s ease; }
+      .turn-meter.near-limit .meter-fill { background: var(--orange); }
+      .turn-meter.near-limit span.meter-label { color: var(--orange-dark); font-weight: 600; }
+
+      .limit-banner { display: none; flex-direction: column; align-items: center; gap: 12px; padding: 22px 24px 26px; text-align: center; border-top: 1px solid var(--border); background: #fff8f1; flex-shrink: 0; }
+      .limit-banner.visible { display: flex; }
+      .limit-banner i.cap-icon { width: 46px; height: 46px; border-radius: 50%; background: #ffe9d4; color: var(--orange-dark); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+      .limit-banner h5 { font-family: 'Poppins', sans-serif; font-size: .96rem; color: var(--navy); }
+      .limit-banner p { font-size: .84rem; color: var(--muted); max-width: 380px; }
+
+      /* SIDE RAIL */
+      .side-rail { display: flex; flex-direction: column; gap: 18px; }
+      .rail-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+      .rail-card h4 { font-size: .98rem; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+      .rail-card h4 i { color: var(--orange); }
+      .rail-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: .86rem; color: var(--muted); }
+      .rail-list li:last-child { border-bottom: none; }
+      .rail-list li i { color: var(--teal); width: 18px; text-align: center; }
+      .rail-card.contact { background: var(--navy); color: #fff; border: none; }
+      .rail-card.contact h4 { color: #fff; }
+      .rail-card.contact p { font-size: .85rem; color: #c7d1db; margin-bottom: 14px; }
+      .rail-card.contact .btn { width: 100%; margin-bottom: 10px; }
+
+      /* WHY SECTION (reused pattern) */
+      .why-wrap { background: #fff; border: 1px solid var(--border); border-radius: 28px; padding: 56px; box-shadow: var(--shadow); }
+      .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; margin-top: 10px; }
+      .why-item i { width: 52px; height: 52px; border-radius: 14px; background: #f1f9f8; color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 18px; }
+      .why-item h4 { font-size: 1.03rem; color: var(--navy); margin-bottom: 8px; }
+      .why-item p { color: var(--muted); font-size: .9rem; }
+
+      .final-cta { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); border-radius: 28px; padding: 64px; color: #fff; text-align: center; }
+      .final-cta .section-head { margin-left: auto; margin-right: auto; text-align: center; max-width: 620px; }
+      .final-cta .section-head h2, .final-cta .section-head p { color: #fff; }
+      .final-cta .section-head p { color: #d8f3ef; }
+      .final-cta .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+      footer { background: var(--navy); color: #cfd9e2; padding: 70px 0 26px; }
+      .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 40px; margin-bottom: 48px; }
+      .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .footer-brand img { height: 40px; }
+      .footer-brand span { color: #fff; font-weight: 700; font-size: 1.1rem; }
+      .footer-col h4 { color: #fff; font-size: .95rem; margin-bottom: 18px; }
+      .footer-col ul li { margin-bottom: 11px; font-size: .88rem; }
+      .footer-col a:hover { color: var(--orange); }
+      .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .82rem; color: #8ea0b3; }
+      .footer-bottom a { color: #8ea0b3; }
+
+      .float-wa { position: fixed; bottom: 26px; right: 26px; z-index: 900; background: #25D366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 14px 30px -8px rgba(37, 211, 102, .6); animation: pulse 2.4s infinite; }
+      @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+      .sticky-bar { display: none; }
+      .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      @media (max-width:980px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .why-wrap { padding: 40px 26px; }
+        .final-cta { padding: 40px 28px; }
+        .chat-wrap { grid-template-columns: 1fr; margin-top: -40px; }
+        .side-rail { order: 2; }
+        .chat-card { height: 560px; }
+      }
+      @media (max-width:760px) {
+        .nav-links { position: fixed; top: 0; right: -100%; width: 78%; max-width: 320px; height: 100vh; background: #fff; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 22px; padding: 110px 32px 100px; overflow-y: auto; transition: .35s ease; box-shadow: -10px 0 40px rgba(0, 0, 0, .12); }
+        .nav-links.open { right: 0; }
+        .nav-links a { color: var(--navy) !important; font-size: 1.05rem; }
+        .hamburger { display: flex; }
+        .nav-cta .btn-wa { display: none; }
+        .btn-instagram-icon { display: none; }
+        body { padding-bottom: 64px; }
+        .sticky-bar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 950; background: #fff; box-shadow: 0 -8px 24px -8px rgba(15, 34, 56, .25); }
+        .sticky-bar a { flex: 1; text-align: center; padding: 15px 0; font-weight: 700; font-size: .92rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .sticky-bar a.call { background: var(--navy); color: #fff; }
+        .sticky-bar a.wa { background: #25D366; color: #fff; }
+        .float-wa { width: 52px; height: 52px; bottom: 76px; right: 18px; font-size: 1.4rem; }
+        .final-cta { text-align: center; justify-content: center; }
+
+        /* --- AI Trip Advisor chat: openable / closeable full-screen window --- */
+        .hero { min-height: 32vh; }
+        .hero-content { padding: 108px 20px 32px; }
+
+        .chat-launcher {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          box-shadow: var(--shadow-lg);
+          padding: 16px 18px;
+        }
+        .chat-launcher .bot-avatar { width: 44px; height: 44px; flex-shrink: 0; }
+        .chat-launcher .launcher-text { flex: 1; min-width: 0; }
+        .chat-launcher .launcher-text strong { display: block; font-family: 'Poppins', sans-serif; font-size: .98rem; color: var(--navy); }
+        .chat-launcher .launcher-text span { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+        .chat-launcher .btn { flex-shrink: 0; }
+
+        .chat-card { display: none; }
+        .chat-card.is-open {
+          display: flex;
+          position: fixed;
+          inset: 0;
+          z-index: 2000;
+          margin: 0;
+          width: 100%;
+          height: 100vh;
+          height: 100dvh;
+          max-height: none;
+          min-height: 0;
+          border-radius: 0;
+          box-shadow: none;
+          border: none;
+        }
+        body.chat-fullscreen-open { overflow: hidden; }
+        /* .chat-wrap creates its own stacking context (position:relative + z-index:3),
+           so the fixed, full-screen .chat-card inside it is normally compared against
+           the header only within that context — never above it. Raise the whole
+           context above the header's z-index (1000) only while the chat is open. */
+        body.chat-fullscreen-open .chat-wrap { z-index: 2001; }
+
+        .chat-card.is-open .chat-close-btn { display: inline-flex; }
+        .chat-head { padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+        .chat-log { padding: 16px; gap: 12px; overscroll-behavior: contain; }
+        .msg-row { max-width: 92%; }
+        .chips-row {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding: 0 16px 10px;
+          gap: 8px;
+        }
+        .chips-row::-webkit-scrollbar { display: none; }
+        .chip { flex-shrink: 0; padding: 8px 12px; font-size: .78rem; }
+        .turn-meter { padding: 0 16px 8px; }
+        .chat-input-bar { padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+        .input-note { padding: 0 16px 10px; font-size: .7rem; }
+      }
+      @media (min-width: 761px) {
+        .nav-links a { white-space: nowrap; flex-shrink: 0; }
+        .nav-links { gap: 20px; }
+        .nav-links a .nav-link-icon { display: none; }
+        .nav-cta .btn-instagram-icon, .nav-cta .btn-wa { display: none; }
+      }
+      @media (min-width: 761px) {
+        .nav-links a[href*="share-your-experience"], .nav-links a[href*="#reviews"] { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header id="siteHeader">
+      <div class="container nav-inner">
+        <a href="https://gopalsontravel.com/" class="brand">
+          <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel">
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="https://gopalsontravel.com/"><i class="fa-solid fa-house nav-link-icon"></i>Home</a>
+          <a href="https://gopalsontravel.com/index.html#destinations"><i class="fa-solid fa-map-location-dot nav-link-icon"></i>Destinations</a>
+          <a href="https://gopalsontravel.com/ai-trip-advisor/" class="active"><i class="fa-solid fa-robot nav-link-icon"></i>AI Trip Advisor</a>
+          <a href="https://gopalsontravel.com/index.html#fleet"><i class="fa-solid fa-car nav-link-icon"></i>Our Vehicles</a>
+          <a href="https://gopalsontravel.com/index.html#reviews"><i class="fa-solid fa-star nav-link-icon"></i>Reviews</a>
+          <a href="https://gopalsontravel.com/our-story/"><i class="fa-solid fa-circle-info nav-link-icon"></i>About Us</a>
+          <a href="https://gopalsontravel.com/index.html#contact"><i class="fa-solid fa-envelope nav-link-icon"></i>Contact</a>
+          <a href="https://gopalsontravel.com/share-your-experience/" target="_blank" rel="noopener"><i class="fa-solid fa-comment-dots nav-link-icon"></i>Share Feedback</a>
+          <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener"><i class="fa-brands fa-instagram nav-link-icon"></i>Instagram</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn-instagram-icon" href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20was%20chatting%20with%20your%20AI%20Trip%20Advisor%20and%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <svg class="hero-blob" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0,220 C150,260 250,160 400,190 S650,250 800,200 L800,300 L0,300 Z" fill="#ffffff" opacity="0.06"></path>
+        <path d="M0,260 C180,220 300,280 450,240 S700,180 800,230 L800,300 L0,300 Z" fill="#ffffff" opacity="0.08"></path>
+      </svg>
+      <div class="container hero-content reveal visible">
+        <p class="eyebrow">AI Trip Advisor</p>
+        <h1>Tell It Where You're Headed, It'll Sort the <span>Rest</span></h1>
+        <p>Itineraries, vehicle picks, routes and rough costs across Punjab, Himachal Pradesh and Jammu &amp; Kashmir &mdash; chat with our AI trip advisor the same way you'd ask Ritik ji directly.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="chat-wrap">
+
+        <div class="chat-launcher" id="chatLauncher">
+          <svg class="bot-avatar" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#0d9488"></circle>
+            <rect x="13" y="16" width="22" height="16" rx="6" fill="#fff"></rect>
+            <circle cx="19.5" cy="24" r="2.3" fill="#0f2238"></circle>
+            <circle cx="28.5" cy="24" r="2.3" fill="#0f2238"></circle>
+            <rect x="22.5" y="9" width="3" height="6" rx="1.5" fill="#fff"></rect>
+            <circle cx="24" cy="8" r="2.4" fill="#f97316"></circle>
+            <rect x="9" y="22" width="4" height="7" rx="2" fill="#fff"></rect>
+            <rect x="35" y="22" width="4" height="7" rx="2" fill="#fff"></rect>
+          </svg>
+          <div class="launcher-text">
+            <strong>Gopalson Trip Advisor</strong>
+            <span>Ask about routes, itineraries &amp; vehicles</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="openChatBtn">Open Chat</button>
+        </div>
+
+        <div class="chat-card reveal visible">
+          <div class="chat-head">
+            <svg class="bot-avatar" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="23" fill="#0d9488"></circle>
+              <rect x="13" y="16" width="22" height="16" rx="6" fill="#fff"></rect>
+              <circle cx="19.5" cy="24" r="2.3" fill="#0f2238"></circle>
+              <circle cx="28.5" cy="24" r="2.3" fill="#0f2238"></circle>
+              <rect x="22.5" y="9" width="3" height="6" rx="1.5" fill="#fff"></rect>
+              <circle cx="24" cy="8" r="2.4" fill="#f97316"></circle>
+              <rect x="9" y="22" width="4" height="7" rx="2" fill="#fff"></rect>
+              <rect x="35" y="22" width="4" height="7" rx="2" fill="#fff"></rect>
+            </svg>
+            <div class="who">
+              <strong>Gopalson Trip Advisor</strong>
+              <span><span class="dot"></span> Online &middot; usually replies in seconds</span>
+            </div>
+            <button class="chat-close-btn" id="chatCloseBtn" title="Close chat" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+            <button class="clear-btn" id="clearChat" title="Start a new chat"><i class="fa-solid fa-rotate-left"></i></button>
+          </div>
+
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+
+          <div class="chips-row" id="chipsRow">
+            <button class="chip" data-prompt="Plan a 2 day trip from Pathankot to Dharamshala for 4 people">Pathankot &rarr; Dharamshala, 2 days</button>
+            <button class="chip" data-prompt="Suggest a 5 day Kashmir itinerary for a family">5-day Kashmir itinerary</button>
+            <button class="chip" data-prompt="I need an airport drop from Pathankot, which car should I book?">Airport drop from Pathankot</button>
+            <button class="chip" data-prompt="Planning a Vaishno Devi trip with family, how should I plan it?">Vaishno Devi with family</button>
+          </div>
+
+          <div class="turn-meter" id="turnMeter">
+            <span class="meter-label" id="turnMeterLabel">New chat</span>
+            <span class="meter-track"><span class="meter-fill" id="turnMeterFill" style="width:0%;"></span></span>
+          </div>
+
+          <div class="chat-input-bar" id="chatInputBar">
+            <textarea id="chatInput" rows="1" placeholder="Ask about a route, itinerary or vehicle&hellip;" maxlength="500"></textarea>
+            <button class="send-btn" id="sendBtn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+          <p class="input-note" id="inputNote">Rough guidance only &mdash; call +91 97794 31237 for exact pricing. Each chat is capped at 8 messages to keep things running smoothly.</p>
+
+          <div class="limit-banner" id="limitBanner">
+            <i class="fa-solid fa-mug-hot cap-icon"></i>
+            <h5>This chat has reached its length limit</h5>
+            <p>To keep the AI Trip Advisor fast and reliable for everyone, each chat is capped at a set number of messages. Start a new chat to keep planning &mdash; it only takes a second.</p>
+            <button class="btn btn-primary btn-sm" id="startNewChatBtn"><i class="fa-solid fa-rotate-left"></i> Start New Chat</button>
+          </div>
+        </div>
+
+        <aside class="side-rail">
+          <div class="rail-card reveal visible">
+            <h4><i class="fa-solid fa-car"></i> Our Fleet</h4>
+            <ul class="rail-list">
+              <li><i class="fa-solid fa-van-shuttle"></i> Force Traveller &mdash; large groups</li>
+              <li><i class="fa-solid fa-car-side"></i> Toyota Innova &mdash; long hill drives</li>
+              <li><i class="fa-solid fa-car"></i> Maruti Ertiga &mdash; small families</li>
+              <li><i class="fa-solid fa-car-rear"></i> Honda Amaze &mdash; city &amp; intercity</li>
+              <li><i class="fa-solid fa-taxi"></i> Swift Dzire &mdash; quick sedan trips</li>
+            </ul>
+          </div>
+          <div class="rail-card reveal visible">
+            <h4><i class="fa-solid fa-map-location-dot"></i> Popular Routes</h4>
+            <ul class="rail-list">
+              <li><i class="fa-solid fa-mountain"></i> Pathankot &ndash; Dharamshala</li>
+              <li><i class="fa-solid fa-mountain-sun"></i> Pathankot &ndash; Manali / Shimla</li>
+              <li><i class="fa-solid fa-place-of-worship"></i> Katra &ndash; Vaishno Devi</li>
+              <li><i class="fa-solid fa-water"></i> Srinagar &ndash; Gulmarg / Pahalgam</li>
+              <li><i class="fa-solid fa-plane"></i> Amritsar &amp; Jammu airport drops</li>
+            </ul>
+          </div>
+          <div class="rail-card contact reveal visible">
+            <h4><i class="fa-solid fa-phone"></i> Prefer to talk?</h4>
+            <p>Ritik Thakur and team can confirm exact pricing and lock in your dates right away.</p>
+            <a class="btn btn-wa btn-block" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20was%20chatting%20with%20your%20AI%20Trip%20Advisor%20and%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+            <a class="btn btn-outline btn-block" href="tel:+919779431237"><i class="fa-solid fa-phone"></i> Call +91 97794 31237</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <section class="section" style="background:#fff;">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow" style="justify-content:center;">Why Chat With It</p>
+          <h2>A Trip Advisor That's Awake Whenever You Are</h2>
+          <p>Built on the same local know-how Ritik Thakur uses to plan trips every day &mdash; just quicker to reach at 11pm.</p>
+        </div>
+        <div class="why-wrap reveal">
+          <div class="why-grid">
+            <div class="why-item"><i class="fa-solid fa-route"></i>
+              <h4>Real Itineraries, Not Guesses</h4>
+              <p>Day-by-day plans drawn from routes our drivers actually cover across Punjab, Himachal Pradesh and J&amp;K.</p>
+            </div>
+            <div class="why-item"><i class="fa-solid fa-car-side"></i>
+              <h4>The Right Vehicle, Suggested</h4>
+              <p>Tell it your group size and it'll match you to a Dzire, Ertiga, Innova or Force Traveller.</p>
+            </div>
+            <div class="why-item"><i class="fa-solid fa-language"></i>
+              <h4>Hindi, English or Hinglish</h4>
+              <p>Chat however you're comfortable &mdash; it replies in the same language.</p>
+            </div>
+            <div class="why-item"><i class="fa-solid fa-phone-volume"></i>
+              <h4>Hands You Off When It Matters</h4>
+              <p>For confirmed pricing and bookings, it connects you straight to Ritik Thakur's team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container">
+        <div class="final-cta reveal">
+          <div class="section-head">
+            <p class="eyebrow" style="color:#d8f3ef;justify-content:center;">Ready When You Are</p>
+            <h2>Start Planning Your Trip Right Now</h2>
+            <p>Scroll up and ask the AI Trip Advisor anything &mdash; or skip straight to booking with our team.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20just%20used%20your%20AI%20Trip%20Advisor%20and%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+            <a href="tel:+919779431237" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call +91 97794 31237</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel logo">
+              <span>Gopalson Travel</span>
+            </div>
+            <p style="font-size:.88rem;max-width:300px;">Reliable taxi rentals and tourist transportation from Pathankot, serving Punjab, Himachal Pradesh and Jammu &amp; Kashmir for 28 years.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="https://gopalsontravel.com/">Home</a></li>
+              <li><a href="https://gopalsontravel.com/our-story/">Our Story</a></li>
+              <li><a href="https://gopalsontravel.com/ai-trip-advisor/">AI Trip Advisor</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#booking">Book Now</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Destinations</h4>
+            <ul>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Manali &amp; Shimla</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Dalhousie &amp; Dharamshala</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Amritsar Golden Temple</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Srinagar &amp; Gulmarg</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fa-solid fa-location-dot"></i> Pathankot, Punjab</li>
+              <li><a href="tel:+919779431237">+91 97794 31237</a></li>
+              <li><a href="tel:+919417806132">+91 94178 06132</a></li>
+              <li><a href="https://wa.me/919779431237" target="_blank" rel="noopener">WhatsApp Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="year"></span> Gopalson Travel. All rights reserved.</span>
+          <span>Website by <a href="https://sunejatech.com" target="_blank" rel="noopener">Suneja Tech</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20was%20chatting%20with%20your%20AI%20Trip%20Advisor%20and%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div class="sticky-bar">
+      <a class="call" href="tel:+919779431237"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a class="wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20was%20chatting%20with%20your%20AI%20Trip%20Advisor%20and%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open'); });
+      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('open'); }));
+      const revealEls = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+    </script>
+
+    <!-- ===================== AI TRIP ADVISOR CHAT ENGINE ===================== -->
+    <script>
+      (function() {
+        "use strict";
+
+        var WORKER_BASE = "https://cloudflare-serverless.pages.dev/gopalSonTravel";
+        var chatLog = document.getElementById('chatLog');
+        var chatInput = document.getElementById('chatInput');
+        var sendBtn = document.getElementById('sendBtn');
+        var chipsRow = document.getElementById('chipsRow');
+        var clearBtn = document.getElementById('clearChat');
+        var chatInputBar = document.getElementById('chatInputBar');
+        var inputNote = document.getElementById('inputNote');
+        var turnMeter = document.getElementById('turnMeter');
+        var turnMeterFill = document.getElementById('turnMeterFill');
+        var turnMeterLabel = document.getElementById('turnMeterLabel');
+        var limitBanner = document.getElementById('limitBanner');
+        var startNewChatBtn = document.getElementById('startNewChatBtn');
+
+        // Gemini-style history: [{role:'user'|'model', parts:[{text}]}]
+        var history = [];
+        var busy = false;
+        var isLocked = false;
+        var STORAGE_KEY = 'gopalson_chat_history_v1';
+        // Keep this low: we're on the free Gemini tier, and a long history (plus the
+        // pre-embedded persona examples the worker always prepends) eats through the
+        // free quota fast and can start degrading reply quality. Once a session hits
+        // this many exchanges, we force a fresh chat rather than let it grow further.
+        var MAX_TURNS = 8;
+
+        function scrollToBottom() { chatLog.scrollTop = chatLog.scrollHeight; }
+
+        function botAvatarSVG() {
+          return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#0d9488"/><rect x="13" y="16" width="22" height="16" rx="6" fill="#fff"/><circle cx="19.5" cy="24" r="2.1" fill="#0f2238"/><circle cx="28.5" cy="24" r="2.1" fill="#0f2238"/></svg>';
+        }
+
+        function addBubble(role, html) {
+          var row = document.createElement('div');
+          row.className = 'msg-row ' + (role === 'user' ? 'user' : 'bot');
+          var ava = document.createElement('div');
+          ava.className = 'msg-ava';
+          ava.innerHTML = role === 'user' ? '<i class="fa-solid fa-user"></i>' : botAvatarSVG();
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble';
+          bubble.innerHTML = html;
+          row.appendChild(ava);
+          row.appendChild(bubble);
+          chatLog.appendChild(row);
+          scrollToBottom();
+          return bubble;
+        }
+
+        function addTypingIndicator() {
+          var row = document.createElement('div');
+          row.className = 'msg-row bot typing-row';
+          row.id = 'typingRow';
+          var ava = document.createElement('div');
+          ava.className = 'msg-ava';
+          ava.innerHTML = botAvatarSVG();
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble';
+          bubble.innerHTML = '<span></span><span></span><span></span>';
+          row.appendChild(ava);
+          row.appendChild(bubble);
+          chatLog.appendChild(row);
+          scrollToBottom();
+        }
+
+        function removeTypingIndicator() {
+          var row = document.getElementById('typingRow');
+          if (row) row.remove();
+        }
+
+        function escapeHtml(str) {
+          return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Parse a Gemini-style markdown reply into blocks of {type:'p'|'li', segments:[{text,bold}]}
+        function parseMarkdown(text) {
+          var lines = text.replace(/\r/g, '').split('\n');
+          var blocks = [];
+          var para = [];
+          function flushPara() {
+            if (para.length) { blocks.push({ type: 'p', text: para.join(' ') }); para = []; }
+          }
+          lines.forEach(function(line) {
+            var trimmed = line.trim();
+            if (trimmed === '') { flushPara(); return; }
+            if (/^\*\s+/.test(trimmed)) {
+              flushPara();
+              blocks.push({ type: 'li', text: trimmed.replace(/^\*\s+/, '') });
+            } else {
+              para.push(trimmed);
+            }
+          });
+          flushPara();
+          return blocks.map(function(b) {
+            return { type: b.type, segments: splitBold(b.text) };
+          });
+        }
+
+        function splitBold(text) {
+          var parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+          return parts.map(function(p) {
+            if (/^\*\*[^*]+\*\*$/.test(p)) return { text: p.slice(2, -2), bold: true };
+            return { text: p, bold: false };
+          });
+        }
+
+        function linkifyPhones(html) {
+          return html.replace(/(\+91[\s-]?\d{5}[\s-]?\d{5}|\+91[\s-]?\d{10})/g, function(m) {
+            var digits = m.replace(/[^\d+]/g, '');
+            return '<a href="tel:' + digits + '">' + m + '</a>';
+          });
+        }
+
+        // Typewriter: reveal a full reply (already parsed into blocks) char by char into bubble
+        function typeOutReply(bubble, blocks, onDone) {
+          var blockIdx = 0, segIdx = 0, charIdx = 0;
+          var currentEl = null;
+          var openList = null;
+          var speed = 12;
+
+          function nextBlock() {
+            if (blockIdx >= blocks.length) { finish(); return; }
+            var block = blocks[blockIdx];
+            if (block.type === 'li') {
+              if (!openList) { openList = document.createElement('ul'); bubble.appendChild(openList); }
+              currentEl = document.createElement('li');
+              openList.appendChild(currentEl);
+            } else {
+              openList = null;
+              currentEl = document.createElement('p');
+              bubble.appendChild(currentEl);
+            }
+            segIdx = 0; charIdx = 0;
+            typeSegment();
+          }
+
+          function typeSegment() {
+            var block = blocks[blockIdx];
+            if (segIdx >= block.segments.length) {
+              blockIdx++;
+              scrollToBottom();
+              setTimeout(nextBlock, 60);
+              return;
+            }
+            var seg = block.segments[segIdx];
+            if (charIdx === 0) {
+              var span = document.createElement(seg.bold ? 'strong' : 'span');
+              currentEl.appendChild(span);
+              currentEl._activeSpan = span;
+            }
+            var span = currentEl._activeSpan;
+            if (charIdx < seg.text.length) {
+              span.textContent += seg.text.charAt(charIdx);
+              charIdx++;
+              scrollToBottom();
+              setTimeout(typeSegment, speed);
+            } else {
+              segIdx++; charIdx = 0;
+              typeSegment();
+            }
+          }
+
+          function finish() {
+            bubble.innerHTML = linkifyPhones(bubble.innerHTML);
+            if (onDone) onDone();
+          }
+
+          nextBlock();
+        }
+
+        function renderStaticBubble(bubble, blocks) {
+          var html = '';
+          var inList = false;
+          blocks.forEach(function(block) {
+            var segHtml = block.segments.map(function(s) {
+              var t = escapeHtml(s.text);
+              return s.bold ? '<strong>' + t + '</strong>' : t;
+            }).join('');
+            if (block.type === 'li') {
+              if (!inList) { html += '<ul>'; inList = true; }
+              html += '<li>' + segHtml + '</li>';
+            } else {
+              if (inList) { html += '</ul>'; inList = false; }
+              html += '<p>' + segHtml + '</p>';
+            }
+          });
+          if (inList) html += '</ul>';
+          bubble.innerHTML = linkifyPhones(html);
+        }
+
+        function jsonpRequest(prompt, historyArr) {
+          return new Promise(function(resolve, reject) {
+            var cbName = 'gopalson_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+            var script = document.createElement('script');
+            var cleaned = false;
+
+            function cleanup() {
+              if (cleaned) return;
+              cleaned = true;
+              delete window[cbName];
+              if (script.parentNode) script.parentNode.removeChild(script);
+            }
+
+            var timeoutId = setTimeout(function() {
+              cleanup();
+              reject(new Error('timeout'));
+            }, 25000);
+
+            window[cbName] = function(data) {
+              clearTimeout(timeoutId);
+              cleanup();
+              resolve(data);
+            };
+
+            script.onerror = function() {
+              clearTimeout(timeoutId);
+              cleanup();
+              reject(new Error('network'));
+            };
+
+            var historyParam = encodeURIComponent(JSON.stringify(historyArr));
+            script.src = WORKER_BASE + '?prompt=' + encodeURIComponent(prompt) + '&callback=' + cbName + '&history=' + historyParam;
+            document.body.appendChild(script);
+          });
+        }
+
+        function setBusy(state) {
+          busy = state;
+          sendBtn.disabled = state || isLocked;
+          chatInput.disabled = state || isLocked;
+          Array.prototype.forEach.call(chipsRow.querySelectorAll('.chip'), function(c) { c.disabled = state || isLocked; });
+        }
+
+        function saveHistory() {
+          try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch (e) {}
+        }
+
+        function turnsUsed() { return Math.floor(history.length / 2); }
+
+        function updateTurnMeter() {
+          var used = turnsUsed();
+          var pct = Math.min(100, Math.round((used / MAX_TURNS) * 100));
+          turnMeterFill.style.width = pct + '%';
+          turnMeterLabel.textContent = used === 0 ? 'New chat' : used + ' of ' + MAX_TURNS + ' messages';
+          turnMeter.classList.toggle('near-limit', used >= MAX_TURNS - 2);
+        }
+
+        function lockChat() {
+          isLocked = true;
+          setBusy(busy);
+          chatInputBar.style.display = 'none';
+          inputNote.style.display = 'none';
+          chipsRow.style.display = 'none';
+          turnMeter.style.display = 'none';
+          limitBanner.classList.add('visible');
+        }
+
+        function unlockChatUI() {
+          isLocked = false;
+          setBusy(false);
+          chatInputBar.style.display = 'flex';
+          inputNote.style.display = 'block';
+          chipsRow.style.display = 'flex';
+          turnMeter.style.display = 'flex';
+          limitBanner.classList.remove('visible');
+        }
+
+        function resetChat() {
+          if (busy) return;
+          history = [];
+          try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          chatLog.innerHTML = '';
+          unlockChatUI();
+          updateTurnMeter();
+          showGreeting();
+          chatInput.focus();
+        }
+
+        function sendMessage(promptText) {
+          promptText = (promptText || '').trim();
+          if (!promptText || busy || isLocked) return;
+          if (turnsUsed() >= MAX_TURNS) { lockChat(); return; }
+
+          addBubble('user', escapeHtml(promptText));
+          chatInput.value = '';
+          chatInput.style.height = 'auto';
+          setBusy(true);
+          addTypingIndicator();
+
+          var historyForRequest = history.slice();
+
+          jsonpRequest(promptText, historyForRequest).then(function(answer) {
+            removeTypingIndicator();
+            var isError = typeof answer === 'string' && answer.indexOf('Error:') === 0;
+            var displayText = isError
+              ? "Sorry, I'm having trouble connecting right now. Please try again in a moment, or reach us directly at +91 97794 31237."
+              : answer;
+
+            var blocks = parseMarkdown(displayText);
+            var bubble = addBubble('bot', '');
+
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              renderStaticBubble(bubble, blocks);
+              setBusy(false);
+            } else {
+              typeOutReply(bubble, blocks, function() { setBusy(false); chatInput.focus(); });
+            }
+
+            if (!isError) {
+              history.push({ role: 'user', parts: [{ text: promptText }] });
+              history.push({ role: 'model', parts: [{ text: answer }] });
+              saveHistory();
+              updateTurnMeter();
+              if (turnsUsed() >= MAX_TURNS) {
+                // Let the typing animation finish, then force a fresh chat.
+                setTimeout(lockChat, 450);
+              }
+            }
+          }).catch(function() {
+            removeTypingIndicator();
+            addBubble('bot', "Sorry, I couldn't reach our trip planner just now. Please try again, or message us on WhatsApp \u2014 <a href=\"https://wa.me/919779431237\" target=\"_blank\" rel=\"noopener\">+91 97794 31237</a>.");
+            setBusy(false);
+          });
+        }
+
+        sendBtn.addEventListener('click', function() { sendMessage(chatInput.value); });
+        chatInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(chatInput.value); }
+        });
+        chatInput.addEventListener('input', function() {
+          chatInput.style.height = 'auto';
+          chatInput.style.height = Math.min(chatInput.scrollHeight, 90) + 'px';
+        });
+        chipsRow.addEventListener('click', function(e) {
+          var chip = e.target.closest('.chip');
+          if (chip) sendMessage(chip.getAttribute('data-prompt'));
+        });
+        clearBtn.addEventListener('click', resetChat);
+        startNewChatBtn.addEventListener('click', resetChat);
+
+        function showGreeting() {
+          var bubble = addBubble('bot', '');
+          var blocks = parseMarkdown("Namaste! I'm your Gopalson Trip Advisor. \u{1F60A}\n\nTell me where you're headed \u2014 a route, a sightseeing trip, or just an idea \u2014 and I'll help you plan it and suggest the right vehicle from our fleet.");
+          renderStaticBubble(bubble, blocks);
+        }
+
+        // Restore a session's chat if the tab still has it (page reload within same tab)
+        (function restore() {
+          try {
+            var saved = sessionStorage.getItem(STORAGE_KEY);
+            if (saved) {
+              var parsed = JSON.parse(saved);
+              if (Array.isArray(parsed) && parsed.length) {
+                history = parsed;
+                parsed.forEach(function(turn) {
+                  var text = turn.parts && turn.parts[0] && turn.parts[0].text || '';
+                  var bubble = addBubble(turn.role === 'user' ? 'user' : 'bot', '');
+                  if (turn.role === 'user') { bubble.textContent = text; }
+                  else { renderStaticBubble(bubble, parseMarkdown(text)); }
+                });
+                updateTurnMeter();
+                if (turnsUsed() >= MAX_TURNS) lockChat();
+                return;
+              }
+            }
+          } catch (e) {}
+          updateTurnMeter();
+          showGreeting();
+        })();
+      })();
+    </script>
+
+    <!-- ===================== MOBILE FULL-SCREEN CHAT OPEN/CLOSE (UI only) ===================== -->
+    <script>
+      (function() {
+        "use strict";
+        var chatCard = document.querySelector('.chat-card');
+        var openBtn = document.getElementById('openChatBtn');
+        var closeBtn = document.getElementById('chatCloseBtn');
+        var mq = window.matchMedia('(max-width:760px)');
+
+        function openChat() {
+          chatCard.classList.add('is-open');
+          document.body.classList.add('chat-fullscreen-open');
+        }
+        function closeChat() {
+          chatCard.classList.remove('is-open');
+          document.body.classList.remove('chat-fullscreen-open');
+        }
+        if (openBtn) openBtn.addEventListener('click', openChat);
+        if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+        // If the viewport grows past the mobile breakpoint while open, drop back
+        // to the normal inline layout instead of leaving a stray full-screen state.
+        function handleBreakpointChange(e) {
+          if (!e.matches) closeChat();
+        }
+        if (mq.addEventListener) mq.addEventListener('change', handleBreakpointChange);
+        else if (mq.addListener) mq.addListener(handleBreakpointChange);
+      })();
+    </script>
+
+    <script>
+      (function() {
+        "use strict";
+        var SUPABASE_URL = "https://znqxbgowwnkbrenfoemr.supabase.co";
+        var ANON_KEY = "sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ";
+
+        function restHeaders(extra) {
+          var h = {
+            "apikey": ANON_KEY,
+            "Authorization": "Bearer " + ANON_KEY,
+            "Content-Type": "application/json"
+          };
+          for (var k in extra) h[k] = extra[k];
+          return h;
+        }
+        /* ---------- analytics (background, best-effort) ---------- */
+        (function() {
+          try {
+            if (!(window.crypto && crypto.randomUUID)) return;
+            var id = crypto.randomUUID();
+            var ua = navigator.userAgent || "";
+            var device = /iPad|Tablet/i.test(ua) ? "tablet" : /Mobi|Android|iPhone/i.test(ua) ? "mobile" : /Macintosh|Windows NT|X11/i.test(ua) ? "desktop" : "other";
+            var ref = "direct";
+            try {
+              if (document.referrer) {
+                var h = new URL(document.referrer).hostname;
+                ref = /google\.|bing\.|yahoo\.|duckduckgo\./i.test(h) ? "search" : "other";
+              }
+            } catch (e) {}
+            fetch(SUPABASE_URL + "/rest/v1/analytics_events", {
+              method: "POST",
+              headers: restHeaders({
+                "Prefer": "return=minimal"
+              }),
+              keepalive: true,
+              body: JSON.stringify({
+                id: id,
+                event_type: "pageview",
+                page_path: (location.pathname || "/").slice(0, 300),
+                device_type: device,
+                referrer_type: ref
+              })
+            }).catch(function() {});
+            var start = Date.now(),
+              sent = false;
+
+            function fin() {
+              if (sent) return;
+              sent = true;
+              var secs = Math.min(21600, Math.max(0, Math.round((Date.now() - start) / 1000)));
+              fetch(SUPABASE_URL + "/rest/v1/rpc/fill_pageview_duration", {
+                method: "POST",
+                headers: restHeaders({
+                  "Prefer": "return=minimal"
+                }),
+                keepalive: true,
+                body: JSON.stringify({
+                  p_id: id,
+                  p_duration: secs
+                })
+              }).catch(function() {});
+            }
+            document.addEventListener("visibilitychange", function() {
+              if (document.visibilityState === "hidden") fin();
+            });
+            window.addEventListener("pagehide", fin);
+          } catch (e) {}
+        })();
+      })();
+    </script>
+  </body>
+</html>

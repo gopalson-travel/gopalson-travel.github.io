@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Share Your Travel Experience | Gopalson Travel</title>
-    <meta name="description" content="Travelled with Gopalson Travel? Share your experience, rate our taxi services and upload trip photos. Your feedback helps us serve travellers better.">
+    <meta name="description" content="Share your experience, rate our taxi services and upload trip photos. Your feedback helps us serve travellers better.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Gopalson Travel">
     <meta name="application-name" content="Gopalson Travel">
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Share Your Travel Experience | Gopalson Travel">
     <meta property="og:description" content="Enjoyed your journey with Gopalson Travel? Rate your experience, share feedback and upload memorable trip photos.">
     <meta property="og:url" content="https://gopalsontravel.com/share-your-experience/">
-    <meta property="og:image" content="https://gopalsontravel.com/images/og.png">
+    <meta property="og:image" content="https://gopalsontravel.com/images/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Gopalson Travel – Taxi and Himalayan Tour Services">
@@ -25,7 +25,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Share Your Travel Experience | Gopalson Travel">
     <meta name="twitter:description" content="Rate your journey with Gopalson Travel and share your feedback and travel memories.">
-    <meta name="twitter:image" content="https://gopalsontravel.com/images/og.png">
+    <meta name="twitter:image" content="https://gopalsontravel.com/images/og.jpg">
 
     <!-- Geographic SEO -->
     <meta name="geo.region" content="IN-PB">
@@ -39,6 +39,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+      /* ---------------------------------------------------------------
+         Theme: this page now always renders on the light / white
+         design-system theme. The brand colors (navy header, teal,
+         orange, gold) are unchanged — only the dark-mode variable
+         overrides have been removed so --bg/--card/--ink/--muted stay
+         on their light values regardless of system color-scheme.
+         --------------------------------------------------------------- */
       :root {
         --teal: #0d9488;
         --teal-dark: #0f766e;
@@ -57,30 +64,6 @@
         --shadow: 0 10px 30px -12px rgba(15, 34, 56, .18);
         --shadow-lg: 0 25px 60px -20px rgba(15, 34, 56, .35);
         color-scheme: light;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --ink: #e7edf3;
-          --muted: #9fb0c0;
-          --bg: #0a1420;
-          --card: #101e2e;
-          --border: #1e3045;
-          --shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
-          --shadow-lg: 0 25px 60px -20px rgba(0, 0, 0, .6);
-          color-scheme: dark;
-        }
-      }
-
-      :root[data-theme="dark"] {
-        --ink: #e7edf3;
-        --muted: #9fb0c0;
-        --bg: #0a1420;
-        --card: #101e2e;
-        --border: #1e3045;
-        --shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
-        --shadow-lg: 0 25px 60px -20px rgba(0, 0, 0, .6);
-        color-scheme: dark;
       }
 
       * {
@@ -232,16 +215,6 @@
         font-size: .95rem;
       }
 
-      :root[data-theme="dark"] .hero-card h1 {
-        color: #fff;
-      }
-
-      @media (prefers-color-scheme:dark) {
-        :root:not([data-theme="light"]) .hero-card h1 {
-          color: #fff;
-        }
-      }
-
       form {
         margin-top: 30px;
         display: flex;
@@ -263,16 +236,6 @@
         font-weight: 600;
         font-size: .88rem;
         color: var(--navy);
-      }
-
-      :root[data-theme="dark"] .field label {
-        color: #fff;
-      }
-
-      @media (prefers-color-scheme:dark) {
-        :root:not([data-theme="light"]) .field label {
-          color: #fff;
-        }
       }
 
       .field input[type=text],
@@ -387,16 +350,6 @@
         height: 20px;
         flex-shrink: 0;
         color: var(--teal);
-      }
-
-      :root[data-theme="dark"] .media-btn {
-        color: #fff;
-      }
-
-      @media (prefers-color-scheme:dark) {
-        :root:not([data-theme="light"]) .media-btn {
-          color: #fff;
-        }
       }
 
       .media-btn:disabled {
@@ -518,30 +471,111 @@
         color: #b42318;
       }
 
-      :root[data-theme="dark"] .status-msg.ok {
-        background: #0e2b26;
-      }
-
-      :root[data-theme="dark"] .status-msg.err {
-        background: #381414;
-      }
-
-      @media (prefers-color-scheme:dark) {
-        :root:not([data-theme="light"]) .status-msg.ok {
-          background: #0e2b26;
-        }
-
-        :root:not([data-theme="light"]) .status-msg.err {
-          background: #381414;
-        }
-      }
-
+      /* ---------- upload progress ---------- */
       .upload-progress {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        font-size: .8rem;
+        gap: 10px;
+      }
+
+      .upload-item {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .upload-item .row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .upload-item .row-top .name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--navy);
+        min-width: 0;
+      }
+
+      .upload-item .row-top .name .kind-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--teal);
+      }
+
+      .upload-item .row-top .name .label-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .upload-item .row-top .pct {
+        font-size: .78rem;
+        font-weight: 700;
+        color: var(--teal-dark);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .upload-bar-track {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--border);
+        overflow: hidden;
+      }
+
+      .upload-bar-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--teal) 0%, var(--orange) 100%);
+        transition: width .25s ease;
+      }
+
+      .upload-item .stage-text {
+        font-size: .76rem;
         color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .upload-item .stage-text svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      .upload-item.done .upload-bar-fill {
+        background: var(--teal);
+      }
+
+      .upload-item.done .pct {
+        color: var(--teal-dark);
+      }
+
+      .upload-item.done .stage-text {
+        color: var(--teal-dark);
+      }
+
+      .upload-item.error .upload-bar-fill {
+        background: #e11d48;
+      }
+
+      .upload-item.error .pct,
+      .upload-item.error .stage-text {
+        color: #b42318;
       }
 
       .mine-section {
@@ -556,16 +590,6 @@
         font-size: 1.15rem;
         color: var(--navy);
         margin-bottom: 4px;
-      }
-
-      :root[data-theme="dark"] .mine-section h2 {
-        color: #fff;
-      }
-
-      @media (prefers-color-scheme:dark) {
-        :root:not([data-theme="light"]) .mine-section h2 {
-          color: #fff;
-        }
       }
 
       .mine-section .sub {
@@ -603,21 +627,19 @@
       .mine-card .badge {
         font-size: .72rem;
         font-weight: 700;
-        color: var(--teal-dark);
-        background: #e9f8f3;
         padding: 3px 9px;
         border-radius: 999px;
         white-space: nowrap;
       }
 
-      :root[data-theme="dark"] .mine-card .badge {
-        background: #0e2b26;
+      .mine-card .badge.pending {
+        color: var(--gold-dark);
+        background: #fdf3df;
       }
 
-      @media (prefers-color-scheme:dark) {
-        :root:not([data-theme="light"]) .mine-card .badge {
-          background: #0e2b26;
-        }
+      .mine-card .badge.approved {
+        color: var(--teal-dark);
+        background: #e9f8f3;
       }
 
       .mine-card p.text {
@@ -656,19 +678,6 @@
         color: var(--navy);
         cursor: pointer;
         text-decoration: none;
-      }
-
-      :root[data-theme="dark"] .mine-card .actions a,
-      :root[data-theme="dark"] .mine-card .actions button {
-        color: #fff;
-      }
-
-      @media (prefers-color-scheme:dark) {
-
-        :root:not([data-theme="light"]) .mine-card .actions a,
-        :root:not([data-theme="light"]) .mine-card .actions button {
-          color: #fff;
-        }
       }
 
       .empty-mine {
@@ -797,6 +806,7 @@
         <!-- TODO: no hero photo URL was supplied, so this placeholder gradient stands in for the
          original base64 photo. Swap in a real <img src="..."> here (same .hero-media img sizing
          rule above will apply) once you have a hosted URL for it. -->
+         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kee%20monastery%20Spiti%20Valley%20(edited).jpg?width=1600" alt="Snow-covered Spiti Valley with the Himalayas in Himachal Pradesh" loading="lazy" decoding="async">
         <div class="overlay"></div>
       </div>
       <div class="hero-card">
@@ -1095,6 +1105,7 @@
             blob: file,
             mime: file.type,
             kind: isVid ? "video" : "photo",
+            name: file.name || (isVid ? "video" : "photo"),
             previewUrl: URL.createObjectURL(file)
           });
           return null;
@@ -1255,26 +1266,96 @@
           if (!res.ok) throw new Error(data.error || "Request failed");
           return data;
         }
-        async function uploadOneMedia(reviewId, item, progressEl) {
-          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — getting upload link...";
+
+        /* ---- beautiful per-file upload progress row ---- */
+        var ICON_PHOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5.5-5.5a1 1 0 0 0-1.4 0L6 19"/></svg>';
+        var ICON_VIDEO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>';
+        var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        var ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+
+        function createProgressRow(item) {
+          var el = document.createElement("div");
+          el.className = "upload-item";
+          el.innerHTML =
+            '<div class="row-top">' +
+            '<span class="name"><span class="kind-icon">' + (item.kind === "video" ? ICON_VIDEO : ICON_PHOTO) + '</span><span class="label-text"></span></span>' +
+            '<span class="pct">0%</span>' +
+            '</div>' +
+            '<div class="upload-bar-track"><div class="upload-bar-fill"></div></div>' +
+            '<div class="stage-text"></div>';
+          el.querySelector(".label-text").textContent = item.name;
+          var pctEl = el.querySelector(".pct");
+          var fillEl = el.querySelector(".upload-bar-fill");
+          var stageEl = el.querySelector(".stage-text");
+          return {
+            el: el,
+            setPercent: function(p) {
+              p = Math.max(0, Math.min(100, Math.round(p)));
+              fillEl.style.width = p + "%";
+              pctEl.textContent = p + "%";
+            },
+            setStage: function(text) {
+              stageEl.innerHTML = escapeHtml(text);
+            },
+            setDone: function() {
+              el.classList.add("done");
+              fillEl.style.width = "100%";
+              pctEl.textContent = "100%";
+              stageEl.innerHTML = '<span style="width:13px;height:13px;display:inline-flex;">' + ICON_CHECK + '</span> Uploaded';
+            },
+            setError: function(msg) {
+              el.classList.add("error");
+              stageEl.innerHTML = '<span style="width:13px;height:13px;display:inline-flex;">' + ICON_WARN + '</span> ' + escapeHtml(msg);
+            }
+          };
+        }
+
+        function xhrPutWithProgress(url, headers, blob, onProgress) {
+          return new Promise(function(resolve, reject) {
+            var xhr = new XMLHttpRequest();
+            xhr.open("PUT", url, true);
+            for (var k in headers) {
+              try {
+                xhr.setRequestHeader(k, headers[k]);
+              } catch (e) {}
+            }
+            if (xhr.upload) {
+              xhr.upload.onprogress = function(e) {
+                if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total * 100);
+              };
+            }
+            xhr.onload = function() {
+              if (xhr.status >= 200 && xhr.status < 300) resolve();
+              else reject(new Error("Upload to storage failed"));
+            };
+            xhr.onerror = function() {
+              reject(new Error("Upload to storage failed"));
+            };
+            xhr.send(blob);
+          });
+        }
+
+        async function uploadOneMedia(reviewId, item, row) {
+          row.setStage("Preparing upload...");
+          row.setPercent(2);
           var urlData = await edgeCall("create-upload-url", {
             review_id: reviewId,
             content_type: item.mime,
             file_size: item.blob.size
           });
-          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — uploading...";
-          var putRes = await fetch(urlData.upload_url, {
-            method: "PUT",
-            headers: urlData.required_headers,
-            body: item.blob
+          row.setStage("Uploading...");
+          await xhrPutWithProgress(urlData.upload_url, urlData.required_headers, item.blob, function(pct) {
+            // Reserve the last few percent for the confirm step so the bar doesn't
+            // sit at 100% while confirmation is still in flight.
+            row.setPercent(Math.min(96, pct * 0.95));
           });
-          if (!putRes.ok) throw new Error("Upload to storage failed");
-          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — confirming...";
+          row.setStage("Confirming...");
+          row.setPercent(97);
           await edgeCall("confirm-upload", {
             review_id: reviewId,
             key: urlData.key
           });
-          progressEl.textContent = (item.kind === "video" ? "Video" : "Photo") + " — done";
+          row.setDone();
           return urlData.key;
         }
 
@@ -1329,9 +1410,8 @@
             var uploadedKeys = [];
             var failedCount = 0;
             for (var i = 0; i < pendingMedia.length; i++) {
-              var row = document.createElement("div");
-              row.className = "row";
-              uploadProgress.appendChild(row);
+              var row = createProgressRow(pendingMedia[i]);
+              uploadProgress.appendChild(row.el);
               try {
                 var key = await uploadOneMedia(reviewId, pendingMedia[i], row);
                 uploadedKeys.push({
@@ -1340,7 +1420,7 @@
                 });
               } catch (err) {
                 failedCount++;
-                row.textContent = (pendingMedia[i].kind === "video" ? "Video" : "Photo") + " — couldn't upload, skipped";
+                row.setError("Couldn't upload, skipped");
               }
             }
             saveLocalReview({
@@ -1382,7 +1462,35 @@
           return html;
         }
 
-        function renderMine() {
+        /* Fix: the badge used to always read "Pending approval" from a hardcoded
+           string, so once the admin approved and published a review the card never
+           updated — it kept showing "Pending approval" forever. RLS only lets the
+           anon key SELECT rows with status='approved' (reviews_public_select), so
+           we can use that as a reliable signal: if a row comes back for an id, it
+           has been approved; if not, it's still pending (or was rejected). We
+           re-check this on every render so the badge reflects the real, current
+           status in Supabase instead of a frozen local guess. */
+        async function fetchApprovedIds(ids) {
+          var approved = {};
+          if (!ids.length) return approved;
+          try {
+            var filter = "id=in.(" + ids.map(encodeURIComponent).join(",") + ")";
+            var res = await fetch(SUPABASE_URL + "/rest/v1/reviews?" + filter + "&select=id", {
+              method: "GET",
+              headers: restHeaders()
+            });
+            if (!res.ok) return approved;
+            var rows = await res.json().catch(function() {
+              return [];
+            });
+            rows.forEach(function(r) {
+              if (r && r.id) approved[r.id] = true;
+            });
+          } catch (e) {}
+          return approved;
+        }
+
+        async function renderMine() {
           var el = document.getElementById("mineList");
           var list = [];
           try {
@@ -1392,8 +1500,12 @@
             el.innerHTML = '<p class="empty-mine">Reviews you submit from this device will show up here.</p>';
             return;
           }
+          var approvedIds = await fetchApprovedIds(list.map(function(r) {
+            return r.id;
+          }));
           el.innerHTML = "";
           list.forEach(function(r) {
+            var isApproved = !!approvedIds[r.id];
             var card = document.createElement("div");
             card.className = "mine-card";
             var thumbs = (r.media || []).map(function(m) {
@@ -1404,7 +1516,7 @@
             }).join("");
             var waText = encodeURIComponent("Hi Gopalson Travel, I'd like to edit or remove my review (ID: " + r.id + ", name: " + r.name + "). Could you help?");
             card.innerHTML =
-              '<div class="top-row"><span class="stars-static">' + starsStatic(r.rating) + '</span><span class="badge">Pending approval</span></div>' +
+              '<div class="top-row"><span class="stars-static">' + starsStatic(r.rating) + '</span><span class="badge ' + (isApproved ? "approved" : "pending") + '">' + (isApproved ? "Published" : "Pending approval") + '</span></div>' +
               (r.text ? '<p class="text">' + escapeHtml(r.text) + '</p>' : '') +
               (thumbs ? '<div class="thumbs">' + thumbs + '</div>' : '') +
               '<div class="actions">' +

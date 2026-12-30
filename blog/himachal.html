@@ -1045,6 +1045,35 @@
           text-align: left;
         }
       }
+
+@media (min-width: 761px) {
+  .nav-links a {
+    white-space: nowrap;   /* stops "Our Story" from breaking mid-word */
+    flex-shrink: 0;        /* stops links being squeezed smaller than their text */
+  }
+
+  .nav-links {
+    gap: 20px;              /* was 34px — reclaims a lot of room */
+  }
+
+  .nav-links a .nav-link-icon {
+    display: none;          /* icons cost width without adding much here */
+  }
+}
+
+@media (min-width: 761px) {
+  .nav-links a[href*="share-your-experience"],
+  .nav-links a[href*="#fleet"],
+  .nav-links a[href*="#reviews"] {
+    display: none;          /* hide lowest-priority links only when space is tight */
+  }
+}
+@media (min-width: 761px) {
+  .nav-cta .btn-instagram-icon,
+  .nav-cta .btn-wa {
+    display: none;
+  }
+}
     </style>
   </head>
   <body>

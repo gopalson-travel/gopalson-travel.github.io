@@ -1841,34 +1841,276 @@
         color: var(--orange);
       }
 
-@media (min-width: 761px) {
-  .nav-links a {
-    white-space: nowrap;   /* stops "Our Story" from breaking mid-word */
-    flex-shrink: 0;        /* stops links being squeezed smaller than their text */
-  }
+      @media (min-width: 761px) {
+        .nav-links a {
+          white-space: nowrap;
+          /* stops "Our Story" from breaking mid-word */
+          flex-shrink: 0;
+          /* stops links being squeezed smaller than their text */
+        }
 
-  .nav-links {
-    gap: 20px;              /* was 34px — reclaims a lot of room */
-  }
+        .nav-links {
+          gap: 20px;
+          /* was 34px — reclaims a lot of room */
+        }
 
-  .nav-links a .nav-link-icon {
-    display: none;          /* icons cost width without adding much here */
-  }
-}
+        .nav-links a .nav-link-icon {
+          display: none;
+          /* icons cost width without adding much here */
+        }
+      }
 
-@media (min-width: 761px) {
-  .nav-links a[href*="share-your-experience"],
-  .nav-links a[href*="#fleet"],
-  .nav-links a[href*="#reviews"] {
-    display: none;          /* hide lowest-priority links only when space is tight */
-  }
-}
-@media (min-width: 761px) {
-  .nav-cta .btn-instagram-icon,
-  .nav-cta .btn-wa {
-    display: none;
-  }
-}
+      @media (min-width: 761px) {
+
+        .nav-links a[href*="share-your-experience"],
+        .nav-links a[href*="#fleet"],
+        .nav-links a[href*="#reviews"] {
+          display: none;
+          /* hide lowest-priority links only when space is tight */
+        }
+      }
+
+      @media (min-width: 761px) {
+
+        .nav-cta .btn-instagram-icon,
+        .nav-cta .btn-wa {
+          display: none;
+        }
+      }
+
+      /* ===== AI TRIP ADVISOR CARD (additive) ===== */
+      .ai-advisor-card {
+        position: relative;
+        background: var(--navy);
+        background-image:
+          radial-gradient(circle at 85% 20%, rgba(249, 115, 22, .22), transparent 45%),
+          radial-gradient(circle at 8% 85%, rgba(13, 148, 136, .38), transparent 50%);
+        border-radius: 28px;
+        padding: 64px 56px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        isolation: isolate;
+      }
+
+      .ai-advisor-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 34px);
+        opacity: .5;
+        z-index: 0;
+      }
+
+      .ai-advisor-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        gap: 48px;
+        align-items: center;
+      }
+
+      .ai-advisor-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .22);
+        backdrop-filter: blur(6px);
+        color: #ffd9b0;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border-radius: 999px;
+        margin-bottom: 22px;
+      }
+
+      .ai-advisor-text h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.18;
+        color: #fff;
+        margin-bottom: 18px;
+      }
+
+      .ai-advisor-text h2 span {
+        color: #ffb673;
+      }
+
+      .ai-advisor-text>p {
+        font-size: 1.05rem;
+        color: #d7e1ea;
+        max-width: 520px;
+        margin-bottom: 26px;
+      }
+
+      .ai-advisor-points {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        margin-bottom: 32px;
+      }
+
+      .ai-advisor-points li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+        font-size: .94rem;
+        color: #eafffb;
+      }
+
+      .ai-advisor-points i {
+        color: var(--orange);
+        width: 18px;
+        text-align: center;
+      }
+
+      .ai-advisor-cta {
+        position: relative;
+      }
+
+      .ai-advisor-cta::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 178, 115, .45);
+        animation: aiCtaRing 2.4s ease-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes aiCtaRing {
+        0% {
+          opacity: .8;
+          transform: scale(.94);
+        }
+
+        100% {
+          opacity: 0;
+          transform: scale(1.18);
+        }
+      }
+
+      .ai-advisor-visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ai-advisor-svg {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+      }
+
+      .ai-route-path {
+        animation: aiDashMove 7s linear infinite;
+      }
+
+      @keyframes aiDashMove {
+        to {
+          stroke-dashoffset: -220;
+        }
+      }
+
+      .ai-chip-float,
+      .ai-pin-float {
+        animation: aiFloat 4s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      .ai-pin-float {
+        animation-delay: .4s;
+      }
+
+      @keyframes aiFloat {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      .ai-pin-pulse {
+        transform-origin: center;
+        animation: aiPinPulse 2.4s ease-out infinite;
+      }
+
+      @keyframes aiPinPulse {
+        0% {
+          transform: scale(.6);
+          opacity: .8;
+        }
+
+        100% {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+      }
+
+      .ai-sparkle {
+        transform-origin: center;
+        animation: aiTwinkle 2.6s ease-in-out infinite;
+      }
+
+      .ai-sparkle-2 {
+        animation-delay: .7s;
+      }
+
+      .ai-sparkle-3 {
+        animation-delay: 1.4s;
+      }
+
+      @keyframes aiTwinkle {
+
+        0%,
+        100% {
+          opacity: .25;
+          transform: scale(.7);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      @media (max-width:980px) {
+        .ai-advisor-card {
+          padding: 44px 28px;
+        }
+
+        .ai-advisor-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .ai-advisor-badge {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .ai-advisor-text>p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .ai-advisor-points {
+          align-items: center;
+        }
+
+        .ai-advisor-svg {
+          max-width: 240px;
+          margin-top: 12px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1974,6 +2216,60 @@
         </div>
       </div>
       <div class="scroll-cue"><i class="fa-solid fa-chevron-down"></i></div>
+    </section>
+
+    <section class="section tight" id="ai-advisor">
+      <div class="container">
+        <div class="ai-advisor-card reveal">
+          <div class="ai-advisor-content">
+            <div class="ai-advisor-text">
+              <p class="ai-advisor-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> New &middot; Powered by AI</p>
+              <h2>Not Sure Where To Go? <span>Ask Our AI Trip Advisor</span></h2>
+              <p>Tell it your days off, budget and travel style — in seconds you'll get a personalised Himachal, Kashmir or Punjab itinerary, matched to the right vehicle from our fleet.</p>
+              <ul class="ai-advisor-points">
+                <li><i class="fa-solid fa-route"></i> Custom day-by-day itineraries</li>
+                <li><i class="fa-solid fa-car"></i> Vehicle &amp; budget matching</li>
+                <li><i class="fa-solid fa-bolt"></i> Instant, no sign-up needed</li>
+              </ul>
+              <a href="https://gopalsontravel.com/ai-trip-advisor/" class="btn btn-primary ai-advisor-cta">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Plan My Trip With AI
+              </a>
+            </div>
+            <div class="ai-advisor-visual" aria-hidden="true">
+              <svg class="ai-advisor-svg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="160" cy="150" r="140" fill="rgba(255,255,255,0.05)"></circle>
+                <path class="ai-route-path" d="M40 260 C 90 220, 60 170, 110 150 C 160 130, 140 90, 190 70 C 220 55, 240 50, 270 40" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12"></path>
+
+                <g transform="translate(40,260)">
+                  <g class="ai-chip-float">
+                    <circle r="22" fill="#0f2238" stroke="#ffb673" stroke-width="2.5"></circle>
+                    <path d="M-8 -8 L0 -14 L8 -8 L8 8 L0 14 L-8 8 Z" fill="none" stroke="#ffb673" stroke-width="1.6"></path>
+                    <circle r="3" fill="#ffb673"></circle>
+                  </g>
+                </g>
+
+                <g transform="translate(270,40)">
+                  <circle class="ai-pin-pulse" r="16" fill="rgba(249,115,22,0.4)"></circle>
+                  <g class="ai-pin-float">
+                    <path d="M0 -20 C 11 -20 20 -11 20 0 C 20 14 0 30 0 30 C 0 30 -20 14 -20 0 C -20 -11 -11 -20 0 -20 Z" fill="#f97316"></path>
+                    <circle cy="-2" r="6" fill="#fff"></circle>
+                  </g>
+                </g>
+
+                <g class="ai-sparkle ai-sparkle-1" transform="translate(100,95)">
+                  <path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#ffd9b0"></path>
+                </g>
+                <g class="ai-sparkle ai-sparkle-2" transform="translate(222,168)">
+                  <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#8ff0e6"></path>
+                </g>
+                <g class="ai-sparkle ai-sparkle-3" transform="translate(58,115)">
+                  <path d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z" fill="#ffffff"></path>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="about">

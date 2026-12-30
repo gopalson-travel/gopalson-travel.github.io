@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -7,19 +8,41 @@
        <lastmod>2026-12-29T15:16:52+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
+
   <url>
        <loc>https://gopalsontravel.com/our-story/</loc>
        <lastmod>2026-12-29T15:16:54+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
+
   <url>
        <loc>https://gopalsontravel.com/share-your-experience/</loc>
        <lastmod>2026-12-29T15:16:54+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
+
   <url>
        <loc>https://gopalsontravel.com/index.html</loc>
        <lastmod>2026-12-29T15:16:54+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
+
+  <url>
+       <loc>https://gopalsontravel.com/blog/pathankot.html</loc>
+       <lastmod>2026-12-30T03:35:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+
+  <url>
+       <loc>https://gopalsontravel.com/blog/himachal.html</loc>
+       <lastmod>2026-12-30T03:35:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+
+  <url>
+       <loc>https://gopalsontravel.com/blog/jammu-kashmir.html</loc>
+       <lastmod>2026-12-30T03:35:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+
 </urlset>

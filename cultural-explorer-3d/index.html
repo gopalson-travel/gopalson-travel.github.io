@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Cultural Explorer | Gopalson Travel</title>
+    <meta name="description" content="Virtually explore Punjab, Himachal Pradesh, and Jammu &amp; Kashmir in 3D with animated local characters who speak regional greetings. Book Gopalson Travel taxis from Pathankot.">
+    <meta name="keywords" content="Gopalson Travel 3D explorer, Punjab Himachal Kashmir virtual tour, talking local characters 3D, Pathankot tourist taxi, Manali Dalhousie Srinagar cab booking">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/favicon-180.png">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gopalsontravel.com/cultural-explorer-3d/">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="3D Cultural Explorer | Gopalson Travel">
+    <meta property="og:description" content="Step inside 3D Punjab, Himachal Pradesh &amp; Jammu &amp; Kashmir, chat with realistic animated locals, and book your real Gopalson Travel cab.">
+    <meta property="og:image" content="https://gopalsontravel.com/images/logo.png">
+    <meta property="og:url" content="https://gopalsontravel.com/cultural-explorer-3d/">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Three.js 3D Engine (r128 matching reference) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gopalson Travel — 3D Cultural Explorer",
+        "url": "https://gopalsontravel.com/cultural-explorer-3d/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web Browser",
+        "description": "Interactive 3D cultural explorer with animated regional characters speaking local phrases across Punjab, Himachal Pradesh, and Jammu & Kashmir.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gopalson Travel",
+          "logo": "https://gopalsontravel.com/images/logo.png",
+          "foundingDate": "1998"
+        },
+        "areaServed": ["Punjab", "Himachal Pradesh", "Jammu and Kashmir"]
+      }
+    </script>
+    <style>
+      :root {
+        --teal: #0d9488;
+        --teal-dark: #0f766e;
+        --orange: #f97316;
+        --orange-dark: #ea580c;
+        --navy: #0f2238;
+        --ink: #1f2937;
+        --muted: #5b6b7b;
+        --bg: #fbfaf7;
+        --card: #ffffff;
+        --border: #eceeef;
+        --radius: 18px;
+        --radius-sm: 10px;
+        --shadow: 0 10px 30px -12px rgba(15, 34, 56, .18);
+        --shadow-lg: 0 25px 60px -20px rgba(15, 34, 56, .35);
+        --container: 1200px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+      body {
+        font-family: 'Inter', sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        overflow-x: hidden;
+        max-width: 100%;
+        width: 100%;
+        line-height: 1.6;
+      }
+      section, .container { max-width: 100%; }
+      h1, h2, h3, h4, .logo-text { font-family: 'Poppins', sans-serif; }
+      img { max-width: 100%; display: block; }
+      a { text-decoration: none; color: inherit; }
+      ul { list-style: none; }
+
+      .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+      .section { padding: 68px 0; }
+      .section.tight { padding: 44px 0; }
+
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        color: var(--teal-dark); font-weight: 600; font-size: .82rem;
+        letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px;
+      }
+      .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--orange); display: inline-block; }
+
+      .scene-cap { text-align: center; max-width: 660px; margin: 0 auto 32px; }
+      .scene-cap .eyebrow { justify-content: center; }
+      .scene-cap h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+      .scene-cap p { color: var(--muted); font-size: .96rem; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: .92rem;
+        border: 2px solid transparent; cursor: pointer; transition: .25s ease; white-space: nowrap;
+        font-family: 'Poppins', sans-serif; touch-action: manipulation;
+      }
+      .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 14px 28px -10px rgba(249, 115, 22, .55); }
+      .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+      .btn-outline { background: rgba(255, 255, 255, .1); border-color: #fff; color: #fff; backdrop-filter: blur(6px); }
+      .btn-outline:hover { background: #fff; color: var(--navy); }
+      .btn-wa { background: #25D366; color: #fff; }
+      .btn-wa:hover { background: #1ebd59; transform: translateY(-2px); }
+      .btn-sm { padding: 9px 16px; font-size: .84rem; }
+
+      /* NAV */
+      header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: .3s ease; padding: 16px 0; }
+      header.scrolled { background: #fff; box-shadow: 0 6px 24px -10px rgba(15, 34, 56, .18); padding: 10px 0; }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand img { height: 56px; width: auto; }
+      .nav-links { display: flex; align-items: center; gap: 34px; }
+      .nav-links a { color: #fff; font-weight: 500; font-size: .96rem; position: relative; transition: .3s; display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; }
+      header.scrolled .nav-links a { color: var(--ink); }
+      .nav-links a::after { content: ""; position: absolute; left: 2px; bottom: -6px; width: 0; height: 2px; background: var(--orange); transition: .3s; }
+      .nav-links a:hover::after { width: calc(100% - 4px); }
+      .nav-links a:hover { color: var(--orange) !important; }
+      header.scrolled .nav-links a:hover { color: var(--orange-dark) !important; }
+      .nav-cta { display: flex; align-items: center; gap: 14px; }
+      .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1100; background: none; border: none; }
+      .hamburger span { width: 26px; height: 2.5px; background: #fff; border-radius: 2px; transition: .3s; }
+      header.scrolled .hamburger span { background: var(--navy); }
+      .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+      .nav-links a .nav-link-icon { font-size: .9em; width: 1.1em; text-align: center; color: var(--orange); transition: transform .3s ease, color .3s ease; }
+      .nav-links a:hover .nav-link-icon { transform: translateY(-2px) scale(1.12); }
+      .nav-item.has-dropdown { position: relative; display: inline-flex; align-items: center; }
+      .nav-dropdown-toggle { cursor: pointer; }
+      .nav-dropdown-caret { font-size: .7em; margin-left: 2px; transition: transform .25s ease; }
+      .nav-item.has-dropdown.open .nav-dropdown-caret { transform: rotate(180deg); }
+      .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; margin-top: 14px; background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); padding: 10px; min-width: 200px; z-index: 1200; }
+      .nav-item.has-dropdown.open .nav-dropdown { display: block; }
+      .nav-dropdown a { display: flex; align-items: center; gap: 8px; color: var(--navy) !important; font-size: .9rem; padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
+      .nav-dropdown a:hover { background: #f1f9f8; color: var(--teal-dark) !important; }
+      .nav-dropdown a::after { display: none; }
+      .btn-instagram-icon {
+        display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+        border-radius: 50%; font-size: 1.15rem; color: #fff;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        box-shadow: 0 8px 18px -6px rgba(214, 36, 159, .55); transition: transform .25s ease, box-shadow .25s ease;
+      }
+      .btn-instagram-icon:hover { transform: translateY(-2px) scale(1.05); }
+
+      /* FOOTER */
+      footer { background: var(--navy); color: #cfd9e2; padding: 64px 0 26px; }
+      .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 44px; }
+      .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .footer-brand img { height: 40px; }
+      .footer-brand span { color: #fff; font-weight: 700; font-size: 1.1rem; }
+      .footer-col h4 { color: #fff; font-size: .95rem; margin-bottom: 16px; }
+      .footer-col ul li { margin-bottom: 10px; font-size: .88rem; }
+      .footer-col a:hover { color: var(--orange); }
+      .footer-instagram-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+      .footer-instagram-link i {
+        font-size: 1.05rem;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .82rem; color: #8ea0b3; }
+      .footer-bottom a { color: #8ea0b3; }
+
+      /* FLOATING + STICKY BARS */
+      .float-wa {
+        position: fixed; bottom: 26px; right: 26px; z-index: 900; background: #25D366; color: #fff;
+        width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-size: 1.55rem; box-shadow: 0 14px 30px -8px rgba(37, 211, 102, .6); animation: pulse 2.4s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+        70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+      }
+      .sticky-bar { display: none; }
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      /* =====================================================
+         3D CULTURAL EXPLORER ARENA
+         ===================================================== */
+      .explorer-hero {
+        position: relative;
+        background: radial-gradient(circle at top center, #163a5c 0%, #091726 70%);
+        padding: 92px 0 38px;
+        color: #fff;
+        overflow: hidden;
+      }
+      .explorer-header {
+        text-align: center;
+        max-width: 780px;
+        margin: 0 auto 18px;
+        padding: 0 8px;
+      }
+      .explorer-header .eyebrow { color: #ffd9b0; justify-content: center; margin-bottom: 8px; }
+      .explorer-header .eyebrow::before { background: #ffd9b0; }
+      .explorer-header h1 {
+        font-size: clamp(1.65rem, 4.2vw, 2.85rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 8px;
+      }
+      .explorer-header h1 span { color: #ffb673; }
+      .explorer-header p { color: #cbd9e6; font-size: .94rem; }
+
+      /* State Switcher Tabs */
+      .state-switcher {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .state-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, .22);
+        background: rgba(15, 34, 56, .75);
+        color: #e2e8f0;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: .86rem;
+        cursor: pointer;
+        transition: .25s ease;
+        touch-action: manipulation;
+      }
+      .state-tab:hover { border-color: var(--orange); color: #fff; transform: translateY(-1px); }
+      .state-tab.active {
+        background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 10px 24px -8px rgba(249, 115, 22, .65);
+      }
+
+      .explorer-shell {
+        position: relative;
+        width: 100%;
+        max-width: 1160px;
+        margin: 0 auto;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6);
+        border: 2px solid rgba(255, 255, 255, .14);
+        background: #0b1f36;
+        display: flex;
+        flex-direction: column;
+      }
+      #sceneCanvasWrap {
+        position: relative;
+        width: 100%;
+        height: clamp(500px, 68vh, 630px);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
+        overflow: hidden;
+      }
+      #sceneCanvasWrap:active { cursor: grabbing; }
+      #sceneCanvasWrap canvas { display: block; width: 100% !important; height: 100% !important; }
+
+      /* HUD Overlay */
+      .hud-top {
+        position: absolute;
+        top: 14px; left: 14px; right: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+        pointer-events: none;
+        z-index: 12;
+      }
+      .hud-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .hud-pill {
+        background: rgba(15, 34, 56, .84);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, .18);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+        font-size: .78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 8px 20px rgba(0,0,0,.28);
+      }
+      .hud-pill i { color: var(--orange); }
+      .hud-pill.region-pill { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); border-color: rgba(255,255,255,.32); }
+      .hud-pill.region-pill i { color: #fef08a; }
+      .hud-btn {
+        pointer-events: auto;
+        cursor: pointer;
+        border: none;
+        background: rgba(15, 34, 56, .86);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        height: 34px;
+        padding: 0 11px;
+        border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        font-family: 'Poppins', sans-serif;
+        font-size: .75rem;
+        font-weight: 600;
+        border: 1px solid rgba(255,255,255,.22);
+        transition: .2s;
+        touch-action: manipulation;
+      }
+      .hud-btn:hover { background: var(--orange); transform: translateY(-1px); }
+      .hud-btn.active-tour { background: var(--teal); border-color: #99f6e4; }
+
+      /* Speech Indicator Bubble in 3D Viewport */
+      .speech-badge {
+        position: absolute;
+        top: 62px;
+        left: 14px;
+        z-index: 12;
+        background: rgba(249, 115, 22, .92);
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: .74rem;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity .25s ease, transform .25s ease;
+        pointer-events: none;
+      }
+      .speech-badge.show { opacity: 1; transform: translateY(0); }
+
+      /* Landmark Badge inside Viewport */
+      .landmark-strip {
+        position: absolute;
+        top: 62px;
+        right: 14px;
+        z-index: 11;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: flex-end;
+        max-width: 280px;
+        pointer-events: none;
+      }
+      .landmark-chip {
+        background: rgba(15, 34, 56, .72);
+        border: 1px solid rgba(255,255,255,.16);
+        color: #e2e8f0;
+        font-size: .68rem;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        backdrop-filter: blur(6px);
+      }
+
+      /* Language Toggle Strip */
+      .lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 999px;
+        padding: 2px;
+        gap: 2px;
+      }
+      .lang-btn {
+        background: transparent;
+        border: none;
+        color: #cbd5e1;
+        font-family: 'Poppins', sans-serif;
+        font-size: .7rem;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: .2s;
+        touch-action: manipulation;
+      }
+      .lang-btn.active {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      /* Character Dialogue Drawer (Floating on Desktop, Stacked cleanly below Canvas on Mobile) */
+      .dialogue-card {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 16;
+        background: rgba(11, 27, 45, .92);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 20px;
+        padding: 14px 18px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, .5);
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 14px;
+        align-items: center;
+        transition: transform .25s ease, opacity .25s ease;
+      }
+      .char-avatar {
+        width: 54px; height: 54px;
+        border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.45rem;
+        color: #fff;
+        background: linear-gradient(135deg, var(--teal), var(--orange));
+        box-shadow: 0 8px 20px rgba(0,0,0,.3);
+        flex-shrink: 0;
+        position: relative;
+      }
+      .char-avatar.speaking::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 19px;
+        border: 2px solid #fb923c;
+        animation: speakPulse 1s infinite;
+      }
+      @keyframes speakPulse {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.14); opacity: 0; }
+      }
+      .dialogue-body { min-width: 0; }
+      .dialogue-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .char-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: .98rem; color: #fff; }
+      .char-role { font-size: .74rem; color: #99f6e4; background: rgba(13,148,136,.28); padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+      .local-phrase {
+        font-family: 'Poppins', sans-serif;
+        font-size: .94rem;
+        font-weight: 700;
+        color: #ffb673;
+        margin-bottom: 3px;
+      }
+      .dialogue-text { font-size: .85rem; color: #dce8f2; line-height: 1.45; }
+      .dialogue-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .dialogue-prompts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .prompt-chip {
+        background: rgba(255,255,255,.1);
+        border: 1px solid rgba(255,255,255,.2);
+        color: #f1f5f9;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: .73rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+        touch-action: manipulation;
+      }
+      .prompt-chip:hover { background: var(--orange); border-color: transparent; color: #fff; }
+
+      /* Toast */
+      .game-toast {
+        position: absolute;
+        top: 64px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        background: rgba(255, 255, 255, .96);
+        color: var(--navy);
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: .82rem;
+        box-shadow: 0 12px 28px rgba(0,0,0,.28);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+        z-index: 18;
+        max-width: 92%;
+        text-align: center;
+      }
+      .game-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* Hint Bar */
+      .explorer-hint-bar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 12px 16px;
+        background: #0d2a42;
+        color: #cfe0ef;
+        font-size: .82rem;
+      }
+      .explorer-hint-bar span { display: inline-flex; align-items: center; gap: 6px; }
+      .kbd {
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-family: 'Poppins', sans-serif;
+        font-size: .74rem;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      /* Character Roster Cards */
+      .roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 16px; }
+      .roster-card {
+        background: #fff; border: 1px solid var(--border); border-radius: 22px;
+        padding: 24px 22px; box-shadow: var(--shadow);
+        transition: transform .3s ease, box-shadow .3s ease;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .roster-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+      .roster-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+      .roster-badge {
+        width: 48px; height: 48px; border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem; flex-shrink: 0;
+      }
+      .roster-card.pb .roster-badge { background: #fff7ed; color: var(--orange); }
+      .roster-card.hp .roster-badge { background: #f0fdfa; color: var(--teal-dark); }
+      .roster-card.jk .roster-badge { background: #eff6ff; color: #0284c7; }
+      .roster-card .tag { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--teal-dark); display: block; }
+      .roster-card h3 { font-size: 1.18rem; color: var(--navy); }
+      .roster-quote { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .9rem; color: var(--orange-dark); margin-bottom: 8px; }
+      .roster-card p { font-size: .89rem; color: var(--muted); margin-bottom: 18px; }
+      .roster-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+      /* FINAL CTA */
+      .final-cta {
+        background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+        border-radius: 28px; padding: 54px 28px; color: #fff; text-align: center;
+        box-shadow: var(--shadow-lg);
+      }
+      .final-cta h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 800; margin-bottom: 12px; }
+      .final-cta p { color: #d8f3ef; font-size: 1rem; max-width: 580px; margin: 0 auto 24px; }
+
+      /* RESPONSIVE */
+      @media (max-width: 980px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .roster-grid { grid-template-columns: 1fr; max-width: 490px; margin: 16px auto 0; }
+      }
+      @media (max-width: 760px) {
+        .container { padding: 0 12px; }
+        .brand img { height: 48px; }
+        .nav-links {
+          position: fixed; top: 0; right: -100%; width: 78%; max-width: 320px; height: 100vh;
+          background: #fff; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+          gap: 22px; padding: 110px 32px 100px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+          transition: .35s ease; box-shadow: -10px 0 40px rgba(0,0,0,.12);
+        }
+        .nav-links.open { right: 0; }
+        .nav-links a { color: var(--navy) !important; font-size: 1.05rem; }
+        .nav-item.has-dropdown { flex-direction: column; align-items: flex-start; width: 100%; }
+        .nav-dropdown { display: none; position: static; box-shadow: none; margin-top: 10px; padding: 0 0 0 14px; min-width: 0; width: 100%; }
+        .nav-item.has-dropdown.open .nav-dropdown { display: flex; flex-direction: column; gap: 4px; }
+        .hamburger { display: flex; }
+        .nav-cta .btn-wa, .btn-instagram-icon { display: none; }
+        body { padding-bottom: 64px; }
+        .sticky-bar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 950; background: #fff; box-shadow: 0 -8px 24px -8px rgba(15,34,56,.25); }
+        .sticky-bar a { flex: 1; text-align: center; padding: 15px 0; font-weight: 700; font-size: .92rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .sticky-bar a.call { background: var(--navy); color: #fff; }
+        .sticky-bar a.wa { background: #25D366; color: #fff; }
+        .float-wa { width: 50px; height: 50px; bottom: 74px; right: 14px; font-size: 1.35rem; }
+
+        .explorer-hero { padding: 80px 0 24px; }
+        .explorer-shell { border-radius: 18px; }
+
+        /* FIX: Keep 3D canvas unobstructed on mobile by stacking dialogue card cleanly BELOW the viewport */
+        #sceneCanvasWrap {
+          height: clamp(320px, 48vh, 430px);
+        }
+        .dialogue-card {
+          position: static;
+          border-radius: 0;
+          border: none;
+          border-top: 1px solid rgba(255,255,255,.16);
+          box-shadow: none;
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 14px 14px 16px;
+          background: #0d233a;
+        }
+        .char-avatar { display: none; }
+        .dialogue-actions { flex-direction: row; flex-wrap: wrap; }
+        .hud-pill { font-size: .7rem; padding: 4px 8px; }
+        .hud-btn { height: 30px; padding: 0 8px; font-size: .68rem; }
+        .landmark-strip { display: none; }
+        .explorer-hint-bar .kbd-only { display: none; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      }
+      @media (min-width: 761px) {
+        .nav-links a { white-space: nowrap; flex-shrink: 0; }
+        .nav-links { gap: 20px; }
+        .nav-links a .nav-link-icon { display: none; }
+        .nav-links a[href*="share-your-experience"],
+        .nav-links a[href*="#fleet"],
+        .nav-links a[href*="#reviews"] { display: none; }
+        .nav-cta .btn-instagram-icon, .nav-cta .btn-wa { display: none; }
+      }
+      .nav-links.open ~ .nav-cta .hamburger {
+        position: fixed; top: 22px; right: 22px; z-index: 1200;
+        width: 40px; height: 40px; border-radius: 50%; background: var(--navy);
+        justify-content: center; align-items: center; box-shadow: 0 6px 18px rgba(15, 34, 56, 0.25);
+      }
+      .nav-links.open ~ .nav-cta .hamburger span { background: #fff !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="siteHeader">
+      <div class="container nav-inner">
+        <a href="https://gopalsontravel.com/" class="brand">
+          <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel">
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="https://gopalsontravel.com/"><i class="fa-solid fa-house nav-link-icon"></i>Home</a>
+          <a href="https://gopalsontravel.com/index.html#destinations"><i class="fa-solid fa-map-location-dot nav-link-icon"></i>Destinations</a>
+          <div class="nav-item has-dropdown" id="exploreNavItem">
+            <a href="#" class="nav-dropdown-toggle" id="exploreToggle" aria-haspopup="true" aria-expanded="false">
+              <i class="fa-solid fa-compass nav-link-icon"></i>Explore
+              <i class="fa-solid fa-chevron-down nav-dropdown-caret"></i>
+            </a>
+            <div class="nav-dropdown" id="exploreDropdown"></div>
+          </div>
+          <a href="https://gopalsontravel.com/index.html#fleet"><i class="fa-solid fa-car nav-link-icon"></i>Our Vehicles</a>
+          <a href="https://gopalsontravel.com/index.html#reviews"><i class="fa-solid fa-star nav-link-icon"></i>Reviews</a>
+          <a href="https://gopalsontravel.com/our-story/"><i class="fa-solid fa-circle-info nav-link-icon"></i>About Us</a>
+          <a href="https://gopalsontravel.com/index.html#contact"><i class="fa-solid fa-envelope nav-link-icon"></i>Contact</a>
+          <a href="https://gopalsontravel.com/share-your-experience/" target="_blank" rel="noopener"><i class="fa-solid fa-comment-dots nav-link-icon"></i>Share Feedback</a>
+          <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" class="nav-link-instagram"><i class="fa-brands fa-instagram nav-link-icon"></i>Instagram</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn-instagram-icon" href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20explored%20your%203D%20Cultural%20Explorer%20and%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3D CULTURAL EXPLORER SECTION -->
+    <section class="explorer-hero" id="top">
+      <div class="explorer-header">
+        <p class="eyebrow">3D Talking Locals &amp; Cultural Walk</p>
+        <h1>Meet the Locals of <span>Punjab, Himachal &amp; J&amp;K</span></h1>
+        <p>Orbit realistic 3D tourist landmarks, tap any animated character to hear their local greeting (or switch to Hindi / English), and step aboard a Gopalson Travel cab.</p>
+      </div>
+
+      <div class="container">
+        <!-- Region Tabs -->
+        <div class="state-switcher" role="tablist" aria-label="Select 3D Region">
+          <button class="state-tab active" data-region="punjab" role="tab" aria-selected="true">
+            <i class="fa-solid fa-sun"></i> Punjab · Gurpreet Singh
+          </button>
+          <button class="state-tab" data-region="himachal" role="tab" aria-selected="false">
+            <i class="fa-solid fa-mountain-sun"></i> Himachal · Kavita Thakur
+          </button>
+          <button class="state-tab" data-region="jk" role="tab" aria-selected="false">
+            <i class="fa-solid fa-snowflake"></i> Jammu &amp; Kashmir · Tariq Mir
+          </button>
+        </div>
+
+        <div class="explorer-shell" id="explorerShell">
+          <div id="sceneCanvasWrap">
+            <!-- Top HUD -->
+            <div class="hud-top">
+              <div class="hud-group">
+                <div class="hud-pill region-pill" id="hudRegion"><i class="fa-solid fa-location-dot"></i> Punjab · Pathankot</div>
+                <div class="hud-pill"><i class="fa-solid fa-language"></i> <span id="hudLang">Punjabi (pa-IN)</span></div>
+                <div class="hud-pill"><i class="fa-solid fa-compass"></i> <span id="hudStamp">Stamped: 1/3</span></div>
+              </div>
+              <div class="hud-group">
+                <button class="hud-btn" id="btnTimeOfDay" title="Cycle lighting (Morning / Sunset / Night)"><i class="fa-solid fa-cloud-sun"></i> Sunset</button>
+                <button class="hud-btn active-tour" id="btnAutoTour" title="Auto-orbit camera"><i class="fa-solid fa-camera-rotate"></i> Orbit</button>
+                <button class="hud-btn" id="btnResetCam" title="Reset camera view"><i class="fa-solid fa-rotate-left"></i></button>
+                <button class="hud-btn" id="btnSpeakNow" title="Replay character voice"><i class="fa-solid fa-volume-high"></i> Speak</button>
+                <button class="hud-btn" id="btnMuteVoice" title="Toggle voice synthesis"><i class="fa-solid fa-microphone-lines"></i> Voice On</button>
+              </div>
+            </div>
+
+            <div class="speech-badge" id="speechBadge"><i class="fa-solid fa-waveform-lines"></i> Speaking...</div>
+            <div class="landmark-strip" id="landmarkStrip"></div>
+            <div class="game-toast" id="sceneToast">Drag to orbit · Click the character to talk</div>
+          </div>
+
+          <!-- Live Character Dialogue Card (Overlays bottom on Desktop, stacks cleanly below 3D canvas on Mobile) -->
+          <div class="dialogue-card" id="dialogueCard">
+            <div class="char-avatar" id="charAvatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="dialogue-body">
+              <div class="dialogue-meta">
+                <span class="char-name" id="charName">Sardar Gurpreet Singh</span>
+                <span class="char-role" id="charRole">Amritsar &amp; Pathankot Host</span>
+                <div class="lang-switcher" role="group" aria-label="Voice & dialogue language">
+                  <button type="button" class="lang-btn active" data-lang="local">Local</button>
+                  <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+                  <button type="button" class="lang-btn" data-lang="en">English</button>
+                </div>
+              </div>
+              <div class="local-phrase" id="localPhrase">“Sat Sri Akal ji! Aao, chai te paranthe khaao!”</div>
+              <div class="dialogue-text" id="dialogueText">
+                Early-morning darshan is peaceful when a Gopalson Travel cab waits right outside your gate. No surge pricing—just warm Punjabi hospitality.
+              </div>
+              <div class="dialogue-prompts" id="dialoguePrompts"></div>
+            </div>
+            <div class="dialogue-actions">
+              <a class="btn btn-wa btn-sm" id="charBookBtn" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20met%20Gurpreet%20in%20the%203D%20Punjab%20explorer%20and%20want%20to%20book%20a%20taxi." target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> Book Cab
+              </a>
+              <button class="btn btn-outline btn-sm" id="btnNextRegion">Next State <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="explorer-hint-bar">
+            <span class="kbd-only"><span class="kbd">Drag</span> Orbit 360°</span>
+            <span class="kbd-only"><span class="kbd">Scroll</span> Zoom</span>
+            <span class="kbd-only"><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> Switch States</span>
+            <span><i class="fa-solid fa-volume-high" style="color:var(--orange)"></i> Tap character or “Speak” · Switch Local / हिन्दी / English</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTER & ROUTE CARDS -->
+    <section class="section">
+      <div class="container">
+        <div class="scene-cap reveal">
+          <p class="eyebrow">Local Voices, Real Roads</p>
+          <h2>Explore Every State With a Resident Guide</h2>
+          <p>Each 3D scene pairs regional architecture and lip-synced speech synthesis with direct cab booking for your family.</p>
+        </div>
+
+        <div class="roster-grid reveal">
+          <div class="roster-card pb">
+            <div>
+              <div class="roster-top">
+                <div class="roster-badge"><i class="fa-solid fa-sun"></i></div>
+                <div>
+                  <span class="tag">Punjab · pa-IN / hi-IN / en-IN</span>
+                  <h3>Gurpreet Singh</h3>
+                </div>
+              </div>
+              <div class="roster-quote">“Sat Sri Akal ji! Wahga &amp; Golden Temple runs.”</div>
+              <p>Smooth highway transfers from Pathankot railway junction and Amritsar with courteous, punctual drivers.</p>
+            </div>
+            <div class="roster-actions">
+              <button class="btn btn-sm btn-primary" data-jump="punjab"><i class="fa-solid fa-cube"></i> Enter 3D</button>
+              <a class="btn btn-sm btn-wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20please%20share%20Punjab%20taxi%20rates." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book</a>
+            </div>
+          </div>
+
+          <div class="roster-card hp">
+            <div>
+              <div class="roster-top">
+                <div class="roster-badge"><i class="fa-solid fa-mountain-sun"></i></div>
+                <div>
+                  <span class="tag">Himachal Pradesh · hi-IN / en-IN</span>
+                  <h3>Kavita Thakur</h3>
+                </div>
+              </div>
+              <div class="roster-quote">“Khamma / Namaste! Deodar curves made easy.”</div>
+              <p>Mountain-experienced drivers for Dalhousie, Khajjiar, Dharamshala &amp; Manali so you enjoy the mist—not the clutch.</p>
+            </div>
+            <div class="roster-actions">
+              <button class="btn btn-sm btn-primary" data-jump="himachal"><i class="fa-solid fa-cube"></i> Enter 3D</button>
+              <a class="btn btn-sm btn-wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20please%20share%20Himachal%20taxi%20rates." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book</a>
+            </div>
+          </div>
+
+          <div class="roster-card jk">
+            <div>
+              <div class="roster-top">
+                <div class="roster-badge"><i class="fa-solid fa-snowflake"></i></div>
+                <div>
+                  <span class="tag">Jammu &amp; Kashmir · ur-IN / hi-IN / en-IN</span>
+                  <h3>Tariq Mir</h3>
+                </div>
+              </div>
+              <div class="roster-quote">“Adaab! Shikara mornings &amp; Katra darshan.”</div>
+              <p>Spotless cabs and calm local coordination for Vaishno Devi, Jammu, Srinagar &amp; Gulmarg itineraries.</p>
+            </div>
+            <div class="roster-actions">
+              <button class="btn btn-sm btn-primary" data-jump="jk"><i class="fa-solid fa-cube"></i> Enter 3D</button>
+              <a class="btn btn-sm btn-wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20please%20share%20J%26K%20taxi%20rates." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL BOOKING CTA -->
+    <section class="section tight" style="padding-bottom: 92px;">
+      <div class="container">
+        <div class="final-cta reveal">
+          <h2>Heard the Greeting? Now Feel the Breeze.</h2>
+          <p>28 years of honest fares, spotless fleet, and trusted local drivers departing from Pathankot.</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+            <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20book%20a%20taxi%20after%20trying%20the%203D%20Cultural%20Explorer." target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+            <a href="tel:+919779431237" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call +91 97794 31237</a>
+            <a href="https://gopalsontravel.com/himalayan-drive-game/" class="btn btn-primary"><i class="fa-solid fa-gamepad"></i> Play 3D Drive Game</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel logo">
+              <span>Gopalson Travel</span>
+            </div>
+            <p style="font-size:.88rem;max-width:300px;">Reliable taxi rentals and tourist transportation from Pathankot, serving Punjab, Himachal Pradesh and Jammu &amp; Kashmir for 28 years.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="https://gopalsontravel.com/">Home</a></li>
+              <li><a href="https://gopalsontravel.com/our-story/">Our Story</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#fleet">Our Vehicles</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#booking">Book Now</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Destinations</h4>
+            <ul>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Manali &amp; Shimla</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Dalhousie &amp; Dharamshala</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Amritsar Golden Temple</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Srinagar &amp; Gulmarg</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fa-solid fa-location-dot"></i> Pathankot, Punjab</li>
+              <li><a href="tel:+919779431237">+91 97794 31237</a></li>
+              <li><a href="tel:+919417806132">+91 94178 06132</a></li>
+              <li><a href="https://wa.me/919779431237" target="_blank" rel="noopener">WhatsApp Us</a></li>
+              <li>
+                <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" class="footer-instagram-link">
+                  <i class="fa-brands fa-instagram"></i> Follow us on Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="year"></span> Gopalson Travel. All rights reserved.</span>
+          <span>Website by <a href="https://sunejatech.com" target="_blank" rel="noopener">Suneja Tech</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20explored%20your%203D%20Cultural%20Explorer%20and%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div class="sticky-bar">
+      <a class="call" href="tel:+919779431237"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a class="wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <!-- Site UI Scripts -->
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      });
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a:not(.nav-dropdown-toggle)').forEach(a => a.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      }));
+      const revealEls = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+
+      window.EXPLORE_DESTINATIONS = [
+        { name: "Pathankot", url: "https://gopalsontravel.com/blog/pathankot.html" },
+        { name: "Himachal Pradesh", url: "https://gopalsontravel.com/blog/himachal.html" },
+        { name: "Jammu & Kashmir", url: "https://gopalsontravel.com/blog/jammu-kashmir.html" },
+      ];
+      (function() {
+        var dropdown = document.getElementById('exploreDropdown');
+        var navItem = document.getElementById('exploreNavItem');
+        var toggle = document.getElementById('exploreToggle');
+        if (!dropdown || !navItem || !toggle) return;
+        dropdown.innerHTML = '';
+        (window.EXPLORE_DESTINATIONS || []).forEach(function(dest) {
+          var a = document.createElement('a');
+          a.href = dest.url; a.target = '_blank'; a.rel = 'noopener';
+          a.innerHTML = '<i class="fa-solid fa-location-dot"></i>' + dest.name;
+          dropdown.appendChild(a);
+        });
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          navItem.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', navItem.classList.contains('open'));
+        });
+        document.addEventListener('click', function(e) {
+          if (!navItem.contains(e.target)) {
+            navItem.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
+    </script>
+
+    <!-- 3D CULTURAL EXPLORER + REALISTIC SCENES + MULTILINGUAL VOICE -->
+    <script>
+      (function() {
+        const REGIONS = {
+          punjab: {
+            key: 'punjab',
+            label: 'Punjab · Pathankot & Amritsar',
+            landmarks: ['Golden Temple', 'Amrit Sarovar', 'Sarson Fields'],
+            langLabels: { local: 'Punjabi (pa-IN)', hi: 'हिन्दी (hi-IN)', en: 'English (en-IN)' },
+            speechLang: 'pa-IN',
+            rate: 0.94,
+            pitch: 0.9,
+            sky: { morning: 0x60a5fa, sunset: 0xd97706, night: 0x0f172a },
+            fog: { morning: 0x93c5fd, sunset: 0xb45309, night: 0x1e293b },
+            ground: 0x5c8a2f,
+            accent: 0xf97316,
+            turbanOrCap: 0xf97316,
+            outfit: 0x0d9488,
+            shawl: 0xfbbf24,
+            skin: 0xd89b72,
+            hasBeard: true,
+            headgearType: 'turban',
+            character: {
+              name: 'Sardar Gurpreet Singh',
+              role: 'Amritsar & Pathankot Host',
+              icon: 'fa-user-tie',
+              phrases: {
+                local: '“Sat Sri Akal ji! Aao, chai te paranthe khaao!”',
+                hi: '“सत श्री अकाल जी! आइए, चाय और पराठे खाइए!”',
+                en: '“Sat Sri Akal! Welcome to Punjab—ready for Amritsar?”'
+              },
+              spoken: {
+                local: 'Sat Sri Akal ji! Punjab vich tuhada swagat hai. Golden Temple te Wagah Border layi Gopalson Travel di taxi Pathankot station te tayar hai.',
+                hi: 'सत श्री अकाल जी! पंजाब में आपका स्वागत है। अमृतसर स्वर्ण मंदिर और वाघा बॉर्डर के लिए गोपालसन ट्रैवल की टैक्सी पठानकोट स्टेशन पर तैयार है।',
+                en: 'Sat Sri Akal! Welcome to Punjab. Gopalson Travel cabs are waiting right at Pathankot station for your Golden Temple and Wagah Border trip.'
+              },
+              bio: {
+                local: 'Early-morning darshan is peaceful when a Gopalson Travel cab waits right outside your gate. Honest upfront fares—zero last-minute haggling.',
+                hi: 'सुबह जल्दी दर्शन करने का आनंद अलग होता है। गोपालसन ट्रैवल की कैब समय पर आपके गेट पर मिलेगी—बिना किसी छुपे शुल्क के।',
+                en: 'Early-morning darshan is peaceful when a Gopalson Travel cab waits right outside your gate. Honest upfront fares—zero last-minute haggling.'
+              },
+              prompts: [
+                {
+                  label: 'Best time for Darshan',
+                  reply: {
+                    local: '4:30 AM start from Amritsar or Pathankot beats crowds. Our drivers know the cleanest parking gates.',
+                    hi: 'सुबह 4:30 बजे निकलने से भीड़ कम मिलती है। हमारे ड्राइवर सबसे सही पार्किंग गेट जानते हैं।',
+                    en: '4:30 AM start from Amritsar or Pathankot beats crowds. Our drivers know the cleanest parking gates.'
+                  },
+                  speak: {
+                    local: 'Subah saadhe chaar vaje chalna sab ton wadiya hai.',
+                    hi: 'सुबह साढ़े चार बजे निकलना सबसे अच्छा रहता है। हमारे ड्राइवर सही गेट जानते हैं।',
+                    en: 'Start at four thirty in the morning. Our local drivers know the fastest gates.'
+                  }
+                },
+                {
+                  label: 'Cab comfort',
+                  reply: {
+                    local: 'AC sedans and SUVs with chilled water and wide legroom for elders.',
+                    hi: 'एसी सेडान और एसयूवी—बड़ों के लिए आरामदायक सीटें और ठंडे पानी के साथ।',
+                    en: 'AC sedans and SUVs with chilled water and wide legroom for elders.'
+                  },
+                  speak: {
+                    local: 'Saaf suthri AC gaddiyan tuhade parivaar layi tayar han.',
+                    hi: 'साफ सुथरी एसी गाड़ियां आपके परिवार के लिए तैयार हैं।',
+                    en: 'Spotless air conditioned sedans and SUVs ready for your family.'
+                  }
+                }
+              ],
+              waText: 'Hello Gopalson Travel, I spoke with Gurpreet in the 3D Punjab explorer and would like to book a taxi.'
+            }
+          },
+          himachal: {
+            key: 'himachal',
+            label: 'Himachal Pradesh · Dalhousie & Manali',
+            landmarks: ['Deodar Forest', 'Kath-Kuni Chalet', 'Snow Peaks'],
+            langLabels: { local: 'Himachali / Hindi (hi-IN)', hi: 'हिन्दी (hi-IN)', en: 'English (en-IN)' },
+            speechLang: 'hi-IN',
+            rate: 0.96,
+            pitch: 1.15,
+            sky: { morning: 0x38bdf8, sunset: 0x0284c7, night: 0x0c192c },
+            fog: { morning: 0xbae6fd, sunset: 0x0369a1, night: 0x1e293b },
+            ground: 0x1e5c45,
+            accent: 0x0d9488,
+            turbanOrCap: 0x991b1b,
+            outfit: 0x0f766e,
+            shawl: 0xeab308,
+            skin: 0xe6ad8a,
+            hasBeard: false,
+            headgearType: 'pahadi',
+            character: {
+              name: 'Kavita Thakur',
+              role: 'Dalhousie & Dharamshala Guide',
+              icon: 'fa-mountain-sun',
+              phrases: {
+                local: '“Khamma & Namaste! Pahadon ki hawa swagat karti hai.”',
+                hi: '“नमस्ते जी! देवदार की वादियों में आपका स्वागत है।”',
+                en: '“Namaste! Welcome to the misty hills of Himachal.”'
+              },
+              spoken: {
+                local: 'Namaste ji! Himachal Pradesh mein aapka swagat hai. Dalhousie, Khajjiar aur Manali ke mod par hamare pahadi driver bilkul surakshit chalte hain.',
+                hi: 'नमस्ते जी! हिमाचल प्रदेश में आपका स्वागत है। डलहौजी, खज्जियार और मनाली के पहाड़ी रास्तों के लिए हमारे अनुभवी ड्राइवर हमेशा तैयार हैं।',
+                en: 'Namaste! Welcome to Himachal Pradesh. Let our hill-trained Gopalson Travel drivers handle every hairpin bend safely.'
+              },
+              bio: {
+                local: 'Hairpin bends feel effortless with drivers who grew up on Dalhousie and Manali roads. Stop wherever the pine mist clears for photos.',
+                hi: 'डलहौजी और मनाली के घुमावदार रास्ते हमारे अनुभवी ड्राइवरों के साथ बेहद आसान और आरामदायक बन जाते हैं।',
+                en: 'Hairpin bends feel effortless with drivers who grew up on Dalhousie and Manali roads. Stop wherever the pine mist clears for photos.'
+              },
+              prompts: [
+                {
+                  label: 'Hairpin road safety',
+                  reply: {
+                    local: 'Engine braking, calm night pacing, and seasoned Pahadi drivers keep motion sickness low.',
+                    hi: 'संतुलित ड्राइविंग और अनुभवी पहाड़ी ड्राइवर सफर को सुरक्षित और आरामदायक रखते हैं।',
+                    en: 'Engine braking, calm night pacing, and seasoned Pahadi drivers keep motion sickness low.'
+                  },
+                  speak: {
+                    local: 'Shant driving aur pahadi anubhav se safar surakshit rehta hai.',
+                    hi: 'शांत ड्राइविंग और अनुभवी पहाड़ी ड्राइवर आपका सफर सुरक्षित रखते हैं।',
+                    en: 'Calm pacing and hill-trained drivers keep the climb smooth for everyone.'
+                  }
+                },
+                {
+                  label: 'Top photo stops',
+                  reply: {
+                    local: 'Khajjiar meadows, Panchpula waterfall, and sunset points along the Kangra ridge.',
+                    hi: 'खज्जियार के मैदान, पंचपुला झरना और कांगड़ा घाटी के सूर्यास्त पॉइंट्स जरूर देखें।',
+                    en: 'Khajjiar meadows, Panchpula waterfall, and sunset points along the Kangra ridge.'
+                  },
+                  speak: {
+                    local: 'Khajjiar ke maidan aur Panchpula waterfall zaroor dekhein.',
+                    hi: 'खज्जियार के मैदान और पंचपुला झरना जरूर देखिएगा।',
+                    en: 'Do not miss Khajjiar meadows and the sunset ridges.'
+                  }
+                }
+              ],
+              waText: 'Hello Gopalson Travel, I spoke with Kavita in the 3D Himachal explorer and would like to book a hill taxi.'
+            }
+          },
+          jk: {
+            key: 'jk',
+            label: 'Jammu & Kashmir · Katra & Srinagar',
+            landmarks: ['Dal Lake', 'Shikara Boat', 'Chinar Trees'],
+            langLabels: { local: 'Kashmiri / Urdu (ur-IN)', hi: 'हिन्दी (hi-IN)', en: 'English (en-IN)' },
+            speechLang: 'ur-IN',
+            rate: 0.92,
+            pitch: 0.95,
+            sky: { morning: 0x475569, sunset: 0x6d28d9, night: 0x090f1d },
+            fog: { morning: 0x64748b, sunset: 0x4c1d95, night: 0x1e293b },
+            ground: 0x3b6073,
+            accent: 0x38bdf8,
+            turbanOrCap: 0x3f2e21,
+            outfit: 0x1e3a8a,
+            shawl: 0xb91c1c,
+            skin: 0xdfb092,
+            hasBeard: true,
+            headgearType: 'karakuli',
+            character: {
+              name: 'Tariq Mir',
+              role: 'Katra & Srinagar Host',
+              icon: 'fa-snowflake',
+              phrases: {
+                local: '“Adaab! Kehwa taiyaar hai, safar mubarak ho.”',
+                hi: '“आदाब! कहवा तैयार है, आपका सफर मुबारक हो।”',
+                en: '“Adaab! Warm Kehwa and calm Dal Lake mornings await you.”'
+              },
+              spoken: {
+                local: 'Adaab! Jammu aur Kashmir mein khush aamdeed. Vaishno Devi Katra aur Srinagar Dal Lake ke liye Gopalson Travel ki gaadi hazir hai.',
+                hi: 'आदाब! जम्मू और कश्मीर में आपका स्वागत है। कटरा वैष्णो देवी और श्रीनगर डल झील के लिए गोपालसन ट्रैवल की टैक्सी तैयार है।',
+                en: 'Adaab! Welcome to Jammu and Kashmir. Gopalson Travel arranges smooth Katra transfers and Dal Lake valley sightseeing.'
+              },
+              bio: {
+                local: 'From Vaishno Devi yatra pickups to Dal Lake mornings, our local coordination keeps your schedule calm and on time.',
+                hi: 'वैष्णो देवी यात्रा से लेकर डल झील की सुबह तक, हमारा स्थानीय समन्वय आपके पूरे सफर को समय पर और सुकून भरा रखता है।',
+                en: 'From Vaishno Devi yatra pickups to Dal Lake mornings, our local coordination keeps your schedule calm and on time.'
+              },
+              prompts: [
+                {
+                  label: 'Vaishno Devi pickup',
+                  reply: {
+                    local: 'On-time Banganga & Katra drop-offs with flexible return windows after darshan.',
+                    hi: 'बाणगंगा और कटरा में समय पर ड्रॉप और दर्शन के बाद वापसी की लचीली सुविधा।',
+                    en: 'On-time Banganga & Katra drop-offs with flexible return windows after darshan.'
+                  },
+                  speak: {
+                    local: 'Katra aur Banganga ke liye waqt par pickup aur drop.',
+                    hi: 'कटरा और बाणगंगा के लिए समय पर पिकअप और दर्शन के बाद सुविधाजनक वापसी।',
+                    en: 'Punctual Katra pickups and flexible return timings after darshan.'
+                  }
+                },
+                {
+                  label: 'Valley & snow cabs',
+                  reply: {
+                    local: 'Verified local vehicles and clear route briefings before you depart.',
+                    hi: 'सत्यापित वाहन और सफर शुरू करने से पहले मार्ग की पूरी जानकारी।',
+                    en: 'Verified local vehicles and clear route briefings before you depart.'
+                  },
+                  speak: {
+                    local: 'Tasdeeq shuda gaadiyan aur mukammal safar ki maloomat.',
+                    hi: 'सत्यापित स्थानीय गाड़ियां और सफर से पहले पूरी जानकारी।',
+                    en: 'Verified vehicles and clear route guidance from start to finish.'
+                  }
+                }
+              ],
+              waText: 'Hello Gopalson Travel, I spoke with Tariq in the 3D J&K explorer and would like to book a taxi.'
+            }
+          }
+        };
+
+        const ORDER = ['punjab', 'himachal', 'jk'];
+        const TIME_MODES = ['sunset', 'morning', 'night'];
+        const visited = new Set(['punjab']);
+        let currentKey = 'punjab';
+        let currentLang = 'local'; // 'local' | 'hi' | 'en'
+        let currentTimeMode = 'sunset';
+        let autoOrbit = true;
+        let voiceEnabled = true;
+        let speakingTimer = null;
+        let isSpeaking = false;
+
+        // DOM refs
+        const wrap = document.getElementById('sceneCanvasWrap');
+        const hudRegion = document.getElementById('hudRegion');
+        const hudLang = document.getElementById('hudLang');
+        const hudStamp = document.getElementById('hudStamp');
+        const landmarkStrip = document.getElementById('landmarkStrip');
+        const speechBadge = document.getElementById('speechBadge');
+        const sceneToast = document.getElementById('sceneToast');
+        const charAvatar = document.getElementById('charAvatar');
+        const charName = document.getElementById('charName');
+        const charRole = document.getElementById('charRole');
+        const localPhrase = document.getElementById('localPhrase');
+        const dialogueText = document.getElementById('dialogueText');
+        const dialoguePrompts = document.getElementById('dialoguePrompts');
+        const charBookBtn = document.getElementById('charBookBtn');
+
+        let toastTimer = null;
+        function showToast(msg) {
+          sceneToast.textContent = msg;
+          sceneToast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => sceneToast.classList.remove('show'), 2200);
+        }
+
+        // Speech Synthesis with chime feedback
+        let audioCtx = null;
+        function playChime() {
+          if (!voiceEnabled) return;
+          try {
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+              audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(760, audioCtx.currentTime + 0.14);
+            gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.19);
+          } catch (e) {}
+        }
+
+        function speakText(region, textOverride) {
+          const textToSpeak = textOverride || region.character.spoken[currentLang];
+          const targetLang = currentLang === 'hi' ? 'hi-IN' : (currentLang === 'en' ? 'en-IN' : region.speechLang);
+          playChime();
+          clearTimeout(speakingTimer);
+          isSpeaking = true;
+          charAvatar.classList.add('speaking');
+          speechBadge.classList.add('show');
+          speakingTimer = setTimeout(() => {
+            isSpeaking = false;
+            charAvatar.classList.remove('speaking');
+            speechBadge.classList.remove('show');
+          }, 3600);
+
+          if (!voiceEnabled || !('speechSynthesis' in window)) return;
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(textToSpeak);
+            const voices = window.speechSynthesis.getVoices() || [];
+            const match =
+              voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase())) ||
+              voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+              voices.find(v => v.lang && v.lang.toLowerCase().includes('in'));
+            if (match) utter.voice = match;
+            utter.lang = match ? match.lang : targetLang;
+            utter.rate = region.rate;
+            utter.pitch = region.pitch;
+            utter.onend = () => {
+              isSpeaking = false;
+              charAvatar.classList.remove('speaking');
+              speechBadge.classList.remove('show');
+              clearTimeout(speakingTimer);
+            };
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+
+        // Three.js Setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(REGIONS.punjab.sky[currentTimeMode]);
+        scene.fog = new THREE.FogExp2(REGIONS.punjab.fog[currentTimeMode], 0.015);
+
+        const camera = new THREE.PerspectiveCamera(48, wrap.clientWidth / wrap.clientHeight, 0.1, 240);
+        let camYaw = 0.35;
+        let camPitch = 0.22;
+        let camDist = 11.4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        wrap.insertBefore(renderer.domElement, wrap.firstChild);
+
+        // Lighting
+        const hemi = new THREE.HemisphereLight(0xfff7ed, 0x0f2238, 1.0);
+        scene.add(hemi);
+        const dir = new THREE.DirectionalLight(0xffedd5, 1.25);
+        dir.position.set(14, 24, 16);
+        scene.add(dir);
+        const warmPoint = new THREE.PointLight(0xffb673, 0.85, 22);
+        warmPoint.position.set(0, 4.2, -3.5);
+        scene.add(warmPoint);
+
+        // Ground & Scenic Plaza
+        const groundMat = new THREE.MeshLambertMaterial({ color: REGIONS.punjab.ground });
+        const ground = new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 0.5, 48), groundMat);
+        ground.position.y = -0.25;
+        scene.add(ground);
+
+        const plaza = new THREE.Mesh(
+          new THREE.CylinderGeometry(5.6, 5.9, 0.18, 40),
+          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 })
+        );
+        plaza.position.y = 0.08;
+        scene.add(plaza);
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(5.65, 0.12, 12, 48),
+          new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x441a03, roughness: 0.4 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.18;
+        scene.add(ring);
+
+        // =====================================================
+        // STATE-SPECIFIC REALISTIC LANDMARK GROUPS
+        // =====================================================
+        const landmarkGroups = {
+          punjab: new THREE.Group(),
+          himachal: new THREE.Group(),
+          jk: new THREE.Group()
+        };
+
+        // 1. PUNJAB: Golden Temple Sanctum + Amrit Sarovar Pool + Sarson Fields
+        (function buildPunjab() {
+          const g = landmarkGroups.punjab;
+          const poolMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.12, metalness: 0.35, transparent: true, opacity: 0.85 });
+          const pool = new THREE.Mesh(new THREE.BoxGeometry(16, 0.14, 9.5), poolMat);
+          pool.position.set(0, 0.02, -10.5);
+          g.add(pool);
+
+          const marbleMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+          const border = new THREE.Mesh(new THREE.BoxGeometry(17.2, 0.25, 10.6), marbleMat);
+          border.position.set(0, -0.05, -10.5);
+          g.add(border);
+
+          // Golden Temple (Harmandir Sahib)
+          const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.72, roughness: 0.24, emissive: 0x3b2400 });
+          const sanctum = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.6), goldMat);
+          sanctum.position.set(0, 1.5, -10.5);
+          g.add(sanctum);
+
+          const mainDome = new THREE.Mesh(new THREE.SphereGeometry(1.65, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.65), goldMat);
+          mainDome.position.set(0, 2.95, -10.5);
+          g.add(mainDome);
+          const finial = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.2, 10), goldMat);
+          finial.position.set(0, 4.85, -10.5);
+          g.add(finial);
+
+          [[-1.9, 2.9, -8.6], [1.9, 2.9, -8.6], [-1.9, 2.9, -12.4], [1.9, 2.9, -12.4]].forEach(p => {
+            const chhatri = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 10), goldMat);
+            chhatri.position.set(p[0], p[1], p[2]);
+            g.add(chhatri);
+          });
+
+          // Causeway bridge
+          const bridge = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 4.2), marbleMat);
+          bridge.position.set(0, 0.14, -7.2);
+          g.add(bridge);
+
+          // Mustard (Sarson) Field Clusters
+          const sarsonMat = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
+          for (let i = 0; i < 24; i++) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75 + (i % 3) * 0.25, 0), sarsonMat);
+            tuft.position.set(side * (7.5 + (i % 4) * 2.2), 0.35, -3 + (i % 6) * 2.0 - 4);
+            tuft.scale.y = 0.55;
+            g.add(tuft);
+          }
+          scene.add(g);
+        })();
+
+        // 2. HIMACHAL: Layered Deodar Pine Forest + Kath-Kuni Mountain Chalet + Prayer Flags
+        (function buildHimachal() {
+          const g = landmarkGroups.himachal;
+          const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c3a21 });
+          const pineMat1 = new THREE.MeshLambertMaterial({ color: 0x14532d });
+          const pineMat2 = new THREE.MeshLambertMaterial({ color: 0x166534 });
+          const snowCapMat = new THREE.MeshLambertMaterial({ color: 0xf1f5f9 });
+
+          for (let i = 0; i < 18; i++) {
+            const angle = Math.PI * 0.85 + (i / 17) * Math.PI * 1.3;
+            const rad = 8.5 + (i % 3) * 3.8;
+            const tx = Math.cos(angle) * rad;
+            const tz = Math.sin(angle) * rad - 2.5;
+            const tree = new THREE.Group();
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 2.2, 7), trunkMat);
+            trunk.position.y = 1.1;
+            const c1 = new THREE.Mesh(new THREE.ConeGeometry(1.5, 2.6, 7), i % 2 === 0 ? pineMat1 : pineMat2);
+            c1.position.y = 2.8;
+            const c2 = new THREE.Mesh(new THREE.ConeGeometry(1.15, 2.2, 7), pineMat2);
+            c2.position.y = 4.2;
+            const c3 = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.5, 7), snowCapMat);
+            c3.position.y = 5.2;
+            tree.add(trunk, c1, c2, c3);
+            const s = 0.85 + (i % 4) * 0.16;
+            tree.scale.set(s, s, s);
+            tree.position.set(tx, 0, tz);
+            g.add(tree);
+          }
+
+          // Kath-Kuni Wooden Hill Chalet
+          const woodMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
+          const stoneMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+          const roofMat = new THREE.MeshLambertMaterial({ color: 0x0f766e });
+          const base = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 3.2), stoneMat);
+          base.position.set(-6.5, 0.7, -8.5);
+          const upper = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.5, 3.5), woodMat);
+          upper.position.set(-6.5, 2.1, -8.5);
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(3.5, 2.2, 4), roofMat);
+          roof.position.set(-6.5, 3.85, -8.5);
+          roof.rotation.y = Math.PI / 4;
+          const win = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.7, 0.1), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+          win.position.set(-6.5, 2.1, -6.72);
+          g.add(base, upper, roof, win);
+
+          // Prayer flags line
+          const colors = [0x3b82f6, 0xf8fafc, 0xef4444, 0x22c55e, 0xeab308];
+          for (let i = 0; i < 9; i++) {
+            const flag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.04), new THREE.MeshBasicMaterial({ color: colors[i % 5] }));
+            flag.position.set(-4.2 + i * 1.05, 4.1 - Math.sin((i / 8) * Math.PI) * 0.45, -5.2);
+            g.add(flag);
+          }
+
+          g.visible = false;
+          scene.add(g);
+        })();
+
+        // 3. JAMMU & KASHMIR: Dal Lake + Shikara Boat + Chinar Trees
+        (function buildJK() {
+          const g = landmarkGroups.jk;
+          const lakeMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.08, metalness: 0.45, transparent: true, opacity: 0.88 });
+          const lake = new THREE.Mesh(new THREE.BoxGeometry(26, 0.12, 14), lakeMat);
+          lake.position.set(0, 0.02, -11.5);
+          g.add(lake);
+
+          // Floating Shikara Boat
+          const shikara = new THREE.Group();
+          const hullMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
+          const canopyMat = new THREE.MeshLambertMaterial({ color: 0xbe123c });
+          const postMat = new THREE.MeshLambertMaterial({ color: 0xfef3c7 });
+          const hull = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.42, 1.15), hullMat);
+          hull.position.y = 0.25;
+          const bow = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.35, 4), hullMat);
+          bow.rotation.z = -Math.PI / 2; bow.position.set(2.5, 0.36, 0);
+          const stern = bow.clone(); stern.rotation.z = Math.PI / 2; stern.position.x = -2.5;
+          const canopy = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.22, 1.1), canopyMat);
+          canopy.position.set(0, 1.45, 0);
+          [[-0.95, 0.9, -0.45], [0.95, 0.9, -0.45], [-0.95, 0.9, 0.45], [0.95, 0.9, 0.45]].forEach(p => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 6), postMat);
+            post.position.set(p[0], p[1], p[2]);
+            shikara.add(post);
+          });
+          shikara.add(hull, bow, stern, canopy);
+          shikara.position.set(-2.5, 0.08, -9.2);
+          shikara.rotation.y = 0.28;
+          shikara.userData.isShikara = true;
+          g.add(shikara);
+          landmarkGroups.shikara = shikara;
+
+          // Chinar Autumn Trees
+          const chinarMat1 = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+          const chinarMat2 = new THREE.MeshLambertMaterial({ color: 0xea580c });
+          const trunkMat = new THREE.MeshLambertMaterial({ color: 0x451a03 });
+          [[-8.5, -5.5], [8.2, -5.2], [-10.5, -10.5], [9.5, -10.2]].forEach((pos, idx) => {
+            const t = new THREE.Group();
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.38, 3.0, 8), trunkMat);
+            trunk.position.y = 1.5;
+            const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(2.2, 1), idx % 2 === 0 ? chinarMat1 : chinarMat2);
+            crown.position.y = 4.1;
+            t.add(trunk, crown);
+            t.position.set(pos[0], 0, pos[1]);
+            g.add(t);
+          });
+
+          g.visible = false;
+          scene.add(g);
+        })();
+
+        // Surrounding Distant Mountain Range (Shared horizon)
+        const backdropGroup = new THREE.Group();
+        const mtnMat = new THREE.MeshLambertMaterial({ color: 0x1e3a5f });
+        const snowMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+        for (let i = 0; i < 16; i++) {
+          const angle = (i / 16) * Math.PI * 2;
+          const dist = 28 + (i % 3) * 6;
+          const h = 15 + (i % 4) * 5;
+          const m = new THREE.Mesh(new THREE.ConeGeometry(8.5, h, 5), mtnMat);
+          m.position.set(Math.cos(angle) * dist, h / 2 - 1.2, Math.sin(angle) * dist);
+          backdropGroup.add(m);
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(3.4, h * 0.34, 5), snowMat);
+          cap.position.set(Math.cos(angle) * dist, h * 0.83 - 1.2, Math.sin(angle) * dist);
+          backdropGroup.add(cap);
+        }
+        scene.add(backdropGroup);
+
+        // Ambient Floating Particles (Pollen/Lantern glow in Punjab, Mist in Himachal, Snow in J&K)
+        const particleCount = 120;
+        const pGeo = new THREE.BufferGeometry();
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          pPositions[i * 3] = (Math.random() - 0.5) * 28;
+          pPositions[i * 3 + 1] = Math.random() * 11 + 0.5;
+          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 24 - 3;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0xfef08a, size: 0.14, transparent: true, opacity: 0.72 });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Gopalson Travel 3D Taxi Parked Nearby with Headlights
+        const cab = new THREE.Group();
+        const cabWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.15 });
+        const cabTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.35 });
+        const cabOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x441900, roughness: 0.3 });
+        const cabDark = new THREE.MeshStandardMaterial({ color: 0x0f2238, roughness: 0.5 });
+        const cabBody = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.72, 4.0), cabWhite);
+        cabBody.position.y = 0.74;
+        const cabBand = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 4.04), cabTeal);
+        cabBand.position.y = 0.64;
+        const cabTop = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.66, 2.15), cabWhite);
+        cabTop.position.set(0, 1.36, -0.15);
+        const cabGlass = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.44, 2.2), cabDark);
+        cabGlass.position.set(0, 1.36, -0.15);
+        const cabSign = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.25, 0.35), cabOrange);
+        cabSign.position.set(0, 1.8, -0.15);
+        const hlMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        const hlL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), hlMat);
+        hlL.position.set(-0.68, 0.72, 2.0);
+        const hlR = hlL.clone(); hlR.position.x = 0.68;
+        cab.add(cabBody, cabBand, cabTop, cabGlass, cabSign, hlL, hlR);
+        [[-1.02, 0.38, -1.2], [1.02, 0.38, -1.2], [-1.02, 0.38, 1.2], [1.02, 0.38, 1.2]].forEach(p => {
+          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 14), cabDark);
+          w.rotation.z = Math.PI / 2;
+          w.position.set(p[0], p[1], p[2]);
+          cab.add(w);
+        });
+        cab.position.set(4.5, 0.14, -2.0);
+        cab.rotation.y = -0.58;
+        scene.add(cab);
+
+        // Articulated 3D Character (Upgraded Details)
+        const characterGroup = new THREE.Group();
+        const skinMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.skin, roughness: 0.65 });
+        const outfitMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.outfit, roughness: 0.75 });
+        const shawlMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.shawl, roughness: 0.7 });
+        const headgearMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.turbanOrCap, roughness: 0.6 });
+        const hairMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+        const mouthMat = new THREE.MeshBasicMaterial({ color: 0x7f1d1d });
+
+        // Legs + Footwear
+        const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 1.15, 12), hairMat);
+        legL.position.set(-0.22, 0.62, 0);
+        const legR = legL.clone(); legR.position.x = 0.22;
+        const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.38), new THREE.MeshLambertMaterial({ color: 0x451a03 }));
+        shoeL.position.set(-0.22, 0.08, 0.08);
+        const shoeR = shoeL.clone(); shoeR.position.x = 0.22;
+        characterGroup.add(legL, legR, shoeL, shoeR);
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.48, 1.35, 18), outfitMat);
+        torso.position.y = 1.78;
+        characterGroup.add(torso);
+
+        // Shawl / Dupatta / Scarf
+        const shawl = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.11, 10, 22), shawlMat);
+        shawl.rotation.x = Math.PI / 2.4;
+        shawl.position.y = 2.28;
+        characterGroup.add(shawl);
+
+        // Arms (welcoming gesture)
+        const armLPivot = new THREE.Group();
+        armLPivot.position.set(-0.5, 2.32, 0);
+        const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.95, 10), outfitMat);
+        armL.position.y = -0.45;
+        const handL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), skinMat);
+        handL.position.y = -0.95;
+        armLPivot.add(armL, handL);
+
+        const armRPivot = new THREE.Group();
+        armRPivot.position.set(0.5, 2.32, 0);
+        const armR = armL.clone();
+        const handR = handL.clone();
+        armRPivot.add(armR, handR);
+        characterGroup.add(armLPivot, armRPivot);
+
+        // Head Group
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 2.52, 0);
+        const headSphere = new THREE.Mesh(new THREE.SphereGeometry(0.4, 22, 22), skinMat);
+        headSphere.scale.set(0.95, 1.08, 0.96);
+        headSphere.position.y = 0.36;
+        headGroup.add(headSphere);
+
+        // Eyes + Eyebrows
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), eyeMat);
+        eyeL.position.set(-0.14, 0.42, 0.35);
+        const eyeR = eyeL.clone(); eyeR.position.x = 0.14;
+        const browL = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.025, 0.04), hairMat);
+        browL.position.set(-0.14, 0.51, 0.35);
+        const browR = browL.clone(); browR.position.x = 0.14;
+        headGroup.add(eyeL, eyeR, browL, browR);
+
+        // Beard (toggled per character)
+        const beard = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.45), hairMat);
+        beard.position.set(0, 0.25, 0.14);
+        beard.scale.set(1.0, 1.05, 0.85);
+        headGroup.add(beard);
+
+        // Lip-sync Mouth
+        const mouthMesh = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.042, 0.06), mouthMat);
+        mouthMesh.position.set(0, 0.21, 0.37);
+        headGroup.add(mouthMesh);
+
+        // Regional Headgear Variants
+        const headgear = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.62), headgearMat);
+        headgear.position.set(0, 0.58, -0.02);
+        headgear.rotation.x = -0.15;
+        headGroup.add(headgear);
+
+        const capBand = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.12, 18), shawlMat);
+        capBand.position.set(0, 0.63, 0);
+        headGroup.add(capBand);
+
+        characterGroup.add(headGroup);
+        characterGroup.position.set(-0.35, 0.16, 0.2);
+        scene.add(characterGroup);
+
+        function applyLighting() {
+          const r = REGIONS[currentKey];
+          if (currentTimeMode === 'morning') {
+            hemi.intensity = 1.15; dir.intensity = 1.35; warmPoint.intensity = 0.25;
+            dir.color.setHex(0xffffff);
+          } else if (currentTimeMode === 'sunset') {
+            hemi.intensity = 0.95; dir.intensity = 1.15; warmPoint.intensity = 0.9;
+            dir.color.setHex(0xffd6a5);
+          } else {
+            hemi.intensity = 0.45; dir.intensity = 0.4; warmPoint.intensity = 1.65;
+            dir.color.setHex(0x93c5fd);
+          }
+          scene.background.setHex(r.sky[currentTimeMode]);
+          scene.fog.color.setHex(r.fog[currentTimeMode]);
+        }
+
+        function refreshDialogueUI(r) {
+          hudLang.textContent = r.langLabels[currentLang];
+          localPhrase.textContent = r.character.phrases[currentLang];
+          dialogueText.textContent = r.character.bio[currentLang];
+
+          dialoguePrompts.innerHTML = '';
+          r.character.prompts.forEach(p => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'prompt-chip';
+            chip.textContent = p.label;
+            chip.addEventListener('click', () => {
+              dialogueText.textContent = p.reply[currentLang];
+              speakText(r, p.speak[currentLang]);
+            });
+            dialoguePrompts.appendChild(chip);
+          });
+        }
+
+        function applyRegion(key, shouldSpeak = true) {
+          if (!REGIONS[key]) return;
+          currentKey = key;
+          visited.add(key);
+          const r = REGIONS[key];
+
+          document.querySelectorAll('.state-tab').forEach(btn => {
+            const active = btn.dataset.region === key;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          // Toggle state landmark worlds
+          landmarkGroups.punjab.visible = (key === 'punjab');
+          landmarkGroups.himachal.visible = (key === 'himachal');
+          landmarkGroups.jk.visible = (key === 'jk');
+
+          // Update particle theme
+          if (key === 'punjab') { pMat.color.setHex(0xfef08a); pMat.size = 0.14; }
+          else if (key === 'himachal') { pMat.color.setHex(0xe0f2fe); pMat.size = 0.16; }
+          else { pMat.color.setHex(0xffffff); pMat.size = 0.18; }
+
+          hudRegion.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${r.label}`;
+          hudStamp.textContent = `Stamped: ${visited.size}/3`;
+          landmarkStrip.innerHTML = r.landmarks.map(l => `<span class="landmark-chip"><i class="fa-solid fa-camera"></i> ${l}</span>`).join('');
+
+          charAvatar.innerHTML = `<i class="fa-solid ${r.character.icon}"></i>`;
+          charName.textContent = r.character.name;
+          charRole.textContent = r.character.role;
+          charBookBtn.href = `https://wa.me/919779431237?text=${encodeURIComponent(r.character.waText)}`;
+
+          refreshDialogueUI(r);
+
+          // Update character materials & regional headgear
+          skinMat.color.setHex(r.skin);
+          outfitMat.color.setHex(r.outfit);
+          shawlMat.color.setHex(r.shawl);
+          headgearMat.color.setHex(r.turbanOrCap);
+          beard.visible = r.hasBeard;
+          capBand.visible = (r.headgearType === 'pahadi');
+          headgear.scale.set(
+            r.headgearType === 'turban' ? 1.08 : 0.96,
+            r.headgearType === 'turban' ? 1.15 : 0.85,
+            r.headgearType === 'turban' ? 1.08 : 0.96
+          );
+          ring.material.color.setHex(r.accent);
+          cabBand.material.color.setHex(r.accent);
+
+          applyLighting();
+          showToast(`Entered ${r.label}`);
+          if (shouldSpeak) speakText(r);
+        }
+
+        // Tabs & Roster buttons
+        document.querySelectorAll('.state-tab').forEach(btn => {
+          btn.addEventListener('click', () => applyRegion(btn.dataset.region, true));
+        });
+        document.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyRegion(btn.dataset.jump, true);
+            document.getElementById('explorerShell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+        document.getElementById('btnNextRegion').addEventListener('click', () => {
+          const next = ORDER[(ORDER.indexOf(currentKey) + 1) % ORDER.length];
+          applyRegion(next, true);
+        });
+
+        // Language Switcher (Local / Hindi / English)
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentLang = btn.dataset.lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+            const r = REGIONS[currentKey];
+            refreshDialogueUI(r);
+            speakText(r);
+          });
+        });
+
+        // HUD Controls
+        const btnTimeOfDay = document.getElementById('btnTimeOfDay');
+        btnTimeOfDay.addEventListener('click', () => {
+          const idx = (TIME_MODES.indexOf(currentTimeMode) + 1) % TIME_MODES.length;
+          currentTimeMode = TIME_MODES[idx];
+          const label = currentTimeMode.charAt(0).toUpperCase() + currentTimeMode.slice(1);
+          const icon = currentTimeMode === 'morning' ? 'fa-sun' : (currentTimeMode === 'night' ? 'fa-moon' : 'fa-cloud-sun');
+          btnTimeOfDay.innerHTML = `<i class="fa-solid ${icon}"></i> ${label}`;
+          applyLighting();
+          showToast(`Lighting: ${label}`);
+        });
+
+        const btnAutoTour = document.getElementById('btnAutoTour');
+        btnAutoTour.addEventListener('click', () => {
+          autoOrbit = !autoOrbit;
+          btnAutoTour.classList.toggle('active-tour', autoOrbit);
+          showToast(autoOrbit ? '3D Orbit enabled' : '3D Orbit paused');
+        });
+        document.getElementById('btnResetCam').addEventListener('click', () => {
+          camYaw = 0.35; camPitch = 0.22; camDist = 11.4;
+          showToast('Camera reset');
+        });
+        document.getElementById('btnSpeakNow').addEventListener('click', () => speakText(REGIONS[currentKey]));
+        const btnMuteVoice = document.getElementById('btnMuteVoice');
+        btnMuteVoice.addEventListener('click', () => {
+          voiceEnabled = !voiceEnabled;
+          btnMuteVoice.innerHTML = voiceEnabled
+            ? '<i class="fa-solid fa-microphone-lines"></i> Voice On'
+            : '<i class="fa-solid fa-volume-xmark"></i> Muted';
+          if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        });
+
+        // Orbit Drag + Raycast Click on Character
+        let dragging = false, moved = false, lastX = 0, lastY = 0;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        wrap.addEventListener('pointerdown', (e) => {
+          dragging = true; moved = false;
+          lastX = e.clientX; lastY = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          camYaw -= dx * 0.007;
+          camPitch = Math.max(0.08, Math.min(0.82, camPitch + dy * 0.005));
+          lastX = e.clientX; lastY = e.clientY;
+        });
+        window.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved) {
+            const rect = wrap.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(characterGroup.children, true);
+            if (hits.length > 0) speakText(REGIONS[currentKey]);
+          }
+        });
+        wrap.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          camDist = Math.max(6.2, Math.min(18.5, camDist + e.deltaY * 0.008));
+        }, { passive: false });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === '1') applyRegion('punjab', true);
+          else if (e.key === '2') applyRegion('himachal', true);
+          else if (e.key === '3') applyRegion('jk', true);
+        });
+
+        window.addEventListener('resize', () => {
+          const w = wrap.clientWidth, h = wrap.clientHeight;
+          if (w > 0 && h > 0) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          }
+        });
+
+        // Animation Loop
+        let lastTime = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+
+          const r = REGIONS[currentKey];
+          groundMat.color.lerp(new THREE.Color(r.ground), dt * 2.2);
+
+          if (autoOrbit && !dragging) camYaw += dt * 0.22;
+          const target = new THREE.Vector3(0.2, 1.9, -0.5);
+          camera.position.x = target.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+          camera.position.y = target.y + Math.sin(camPitch) * camDist;
+          camera.position.z = target.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+          camera.lookAt(target);
+
+          // Animate Shikara bobbing in J&K
+          if (landmarkGroups.shikara) {
+            landmarkGroups.shikara.position.y = 0.08 + Math.sin(now * 0.0018) * 0.06;
+            landmarkGroups.shikara.rotation.z = Math.sin(now * 0.0012) * 0.025;
+          }
+
+          // Animate ambient particles
+          const posAttr = pGeo.attributes.position;
+          const fallSpeed = currentKey === 'jk' ? 1.15 : (currentKey === 'himachal' ? 0.45 : -0.25);
+          for (let i = 0; i < particleCount; i++) {
+            let y = posAttr.getY(i) - fallSpeed * dt;
+            if (y < 0.2) y = 11.5;
+            if (y > 12) y = 0.5;
+            posAttr.setY(i, y);
+          }
+          posAttr.needsUpdate = true;
+
+          // Character breathing, blinking, waving & lip-sync
+          const breath = Math.sin(now * 0.003) * 0.04;
+          characterGroup.position.y = 0.16 + breath;
+          armRPivot.rotation.z = isSpeaking ? -1.08 + Math.sin(now * 0.014) * 0.3 : -0.24 + Math.sin(now * 0.0025) * 0.06;
+          armLPivot.rotation.z = isSpeaking ? 0.65 + Math.cos(now * 0.012) * 0.18 : 0.2;
+          headGroup.rotation.y = isSpeaking ? Math.sin(now * 0.009) * 0.14 : Math.sin(now * 0.0018) * 0.08;
+          mouthMesh.scale.y = isSpeaking ? 1.2 + Math.abs(Math.sin(now * 0.026)) * 2.8 : 0.55;
+
+          const blink = Math.sin(now * 0.0012) > 0.992 ? 0.15 : 1.0;
+          eyeL.scale.y = blink; eyeR.scale.y = blink;
+
+          renderer.render(scene, camera);
+        }
+
+        applyRegion('punjab', false);
+        requestAnimationFrame(animate);
+      })();
+    </script>
+
+    <!-- Supabase Analytics (identical to reference) -->
+    <script>
+      (function() {
+        "use strict";
+        var SUPABASE_URL = "https://znqxbgowwnkbrenfoemr.supabase.co";
+        var ANON_KEY = "sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ";
+        function restHeaders(extra) {
+          var h = { "apikey": ANON_KEY, "Authorization": "Bearer " + ANON_KEY, "Content-Type": "application/json" };
+          for (var k in extra) h[k] = extra[k];
+          return h;
+        }
+        (function() {
+          try {
+            if (!(window.crypto && crypto.randomUUID)) return;
+            var id = crypto.randomUUID();
+            var ua = navigator.userAgent || "";
+            var device = /iPad|Tablet/i.test(ua) ? "tablet" : /Mobi|Android|iPhone/i.test(ua) ? "mobile" : /Macintosh|Windows NT|X11/i.test(ua) ? "desktop" : "other";
+            var ref = "direct";
+            try {
+              if (document.referrer) {
+                var h = new URL(document.referrer).hostname;
+                ref = /google\.|bing\.|yahoo\.|duckduckgo\./i.test(h) ? "search" : "other";
+              }
+            } catch (e) {}
+            fetch(SUPABASE_URL + "/rest/v1/analytics_events", {
+              method: "POST",
+              headers: restHeaders({ "Prefer": "return=minimal" }),
+              keepalive: true,
+              body: JSON.stringify({ id: id, event_type: "pageview", page_path: (location.pathname || "/").slice(0, 300), device_type: device, referrer_type: ref })
+            }).catch(function() {});
+            var start = Date.now(), sent = false;
+            function fin() {
+              if (sent) return;
+              sent = true;
+              var secs = Math.min(21600, Math.max(0, Math.round((Date.now() - start) / 1000)));
+              fetch(SUPABASE_URL + "/rest/v1/rpc/fill_pageview_duration", {
+                method: "POST",
+                headers: restHeaders({ "Prefer": "return=minimal" }),
+                keepalive: true,
+                body: JSON.stringify({ p_id: id, p_duration: secs })
+              }).catch(function() {});
+            }
+            document.addEventListener("visibilitychange", function() { if (document.visibilityState === "hidden") fin(); });
+            window.addEventListener("pagehide", fin);
+          } catch (e) {}
+        })();
+      })();
+    </script>
+  </body>
+</html>

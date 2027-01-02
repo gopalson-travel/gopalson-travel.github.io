@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Play Himalayan Drive 3D | Gopalson Travel Taxi Game</title>
+    <meta name="description" content="Play Gopalson Travel's interactive 3D taxi road-trip game! Drive from Pathankot across Punjab, Himachal Pradesh, and Jammu & Kashmir, pick up travellers, collect scenic postcards, and start your real Himalayan journey.">
+    <meta name="keywords" content="Gopalson Travel game, 3D taxi game Pathankot, Punjab Himachal Kashmir road trip game, tourist taxi Pathankot, Manali Dalhousie Srinagar taxi, interactive travel game India">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/favicon-180.png">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gopalsontravel.com/himalayan-drive-game/">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Play Himalayan Drive 3D | Gopalson Travel">
+    <meta property="og:description" content="Drive a Gopalson Travel taxi through 3D Punjab, Himachal Pradesh & Jammu and Kashmir. Collect scenic views and book your real trip!">
+    <meta property="og:image" content="https://gopalsontravel.com/images/logo.png">
+    <meta property="og:url" content="https://gopalsontravel.com/himalayan-drive-game/">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Three.js 3D Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Gopalson Travel — Himalayan Drive 3D",
+        "url": "https://gopalsontravel.com/himalayan-drive-game/",
+        "genre": "Casual 3D Driving Game",
+        "gamePlatform": "Web Browser",
+        "description": "An interactive 3D taxi driving game taking players from Pathankot through Punjab, Himachal Pradesh, and Jammu & Kashmir.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gopalson Travel",
+          "logo": "https://gopalsontravel.com/images/logo.png",
+          "foundingDate": "1998"
+        },
+        "areaServed": ["Punjab", "Himachal Pradesh", "Jammu and Kashmir"]
+      }
+    </script>
+    <style>
+      :root {
+        --teal: #0d9488;
+        --teal-dark: #0f766e;
+        --orange: #f97316;
+        --orange-dark: #ea580c;
+        --navy: #0f2238;
+        --ink: #1f2937;
+        --muted: #5b6b7b;
+        --bg: #fbfaf7;
+        --card: #ffffff;
+        --border: #eceeef;
+        --radius: 18px;
+        --radius-sm: 10px;
+        --shadow: 0 10px 30px -12px rgba(15, 34, 56, .18);
+        --shadow-lg: 0 25px 60px -20px rgba(15, 34, 56, .35);
+        --container: 1200px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+      body {
+        font-family: 'Inter', sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        overflow-x: hidden;
+        max-width: 100%;
+        width: 100%;
+        line-height: 1.6;
+      }
+      section, .container { max-width: 100%; }
+      h1, h2, h3, h4, .logo-text { font-family: 'Poppins', sans-serif; }
+      img { max-width: 100%; display: block; }
+      a { text-decoration: none; color: inherit; }
+      ul { list-style: none; }
+
+      .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+      .section { padding: 72px 0; }
+      .section.tight { padding: 48px 0; }
+
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        color: var(--teal-dark); font-weight: 600; font-size: .82rem;
+        letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px;
+      }
+      .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--orange); display: inline-block; }
+
+      .scene-cap { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+      .scene-cap .eyebrow { justify-content: center; }
+      .scene-cap h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+      .scene-cap p { color: var(--muted); font-size: .96rem; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: .94rem;
+        border: 2px solid transparent; cursor: pointer; transition: .25s ease; white-space: nowrap;
+        font-family: 'Poppins', sans-serif; touch-action: manipulation;
+      }
+      .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 14px 28px -10px rgba(249, 115, 22, .55); }
+      .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+      .btn-outline { background: rgba(255, 255, 255, .1); border-color: #fff; color: #fff; backdrop-filter: blur(6px); }
+      .btn-outline:hover { background: #fff; color: var(--navy); }
+      .btn-wa { background: #25D366; color: #fff; }
+      .btn-wa:hover { background: #1ebd59; transform: translateY(-2px); }
+      .btn-sm { padding: 10px 18px; font-size: .85rem; }
+
+      /* NAV */
+      header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: .3s ease; padding: 18px 0; }
+      header.scrolled { background: #fff; box-shadow: 0 6px 24px -10px rgba(15, 34, 56, .18); padding: 10px 0; }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand img { height: 56px; width: auto; }
+      .nav-links { display: flex; align-items: center; gap: 34px; }
+      .nav-links a { color: #fff; font-weight: 500; font-size: .96rem; position: relative; transition: .3s; display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; }
+      header.scrolled .nav-links a { color: var(--ink); }
+      .nav-links a::after { content: ""; position: absolute; left: 2px; bottom: -6px; width: 0; height: 2px; background: var(--orange); transition: .3s; }
+      .nav-links a:hover::after { width: calc(100% - 4px); }
+      .nav-links a:hover { color: var(--orange) !important; }
+      header.scrolled .nav-links a:hover { color: var(--orange-dark) !important; }
+      .nav-cta { display: flex; align-items: center; gap: 14px; }
+      .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1100; background: none; border: none; }
+      .hamburger span { width: 26px; height: 2.5px; background: #fff; border-radius: 2px; transition: .3s; }
+      header.scrolled .hamburger span { background: var(--navy); }
+      .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+      .nav-links a .nav-link-icon { font-size: .9em; width: 1.1em; text-align: center; color: var(--orange); transition: transform .3s ease, color .3s ease; }
+      .nav-links a:hover .nav-link-icon { transform: translateY(-2px) scale(1.12); }
+      .nav-item.has-dropdown { position: relative; display: inline-flex; align-items: center; }
+      .nav-dropdown-toggle { cursor: pointer; }
+      .nav-dropdown-caret { font-size: .7em; margin-left: 2px; transition: transform .25s ease; }
+      .nav-item.has-dropdown.open .nav-dropdown-caret { transform: rotate(180deg); }
+      .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; margin-top: 14px; background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); padding: 10px; min-width: 200px; z-index: 1200; }
+      .nav-item.has-dropdown.open .nav-dropdown { display: block; }
+      .nav-dropdown a { display: flex; align-items: center; gap: 8px; color: var(--navy) !important; font-size: .9rem; padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
+      .nav-dropdown a:hover { background: #f1f9f8; color: var(--teal-dark) !important; }
+      .nav-dropdown a::after { display: none; }
+      .btn-instagram-icon {
+        display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+        border-radius: 50%; font-size: 1.15rem; color: #fff;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        box-shadow: 0 8px 18px -6px rgba(214, 36, 159, .55); transition: transform .25s ease, box-shadow .25s ease;
+      }
+      .btn-instagram-icon:hover { transform: translateY(-2px) scale(1.05); }
+
+      /* FOOTER */
+      footer { background: var(--navy); color: #cfd9e2; padding: 64px 0 26px; }
+      .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 44px; }
+      .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .footer-brand img { height: 40px; }
+      .footer-brand span { color: #fff; font-weight: 700; font-size: 1.1rem; }
+      .footer-col h4 { color: #fff; font-size: .95rem; margin-bottom: 16px; }
+      .footer-col ul li { margin-bottom: 10px; font-size: .88rem; }
+      .footer-col a:hover { color: var(--orange); }
+      .footer-instagram-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+      .footer-instagram-link i {
+        font-size: 1.05rem;
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .82rem; color: #8ea0b3; }
+      .footer-bottom a { color: #8ea0b3; }
+
+      /* FLOATING + STICKY BARS */
+      .float-wa {
+        position: fixed; bottom: 26px; right: 26px; z-index: 900; background: #25D366; color: #fff;
+        width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-size: 1.55rem; box-shadow: 0 14px 30px -8px rgba(37, 211, 102, .6); animation: pulse 2.4s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+        70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+      }
+      .sticky-bar { display: none; }
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      /* =====================================================
+         3D GAME ARENA
+         ===================================================== */
+      .game-hero {
+        position: relative;
+        background: linear-gradient(180deg, #0b1b2e 0%, #0f2238 100%);
+        padding: 90px 0 36px;
+        color: #fff;
+        overflow: hidden;
+      }
+      .game-header-bar {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 20px;
+        padding: 0 8px;
+      }
+      .game-header-bar .eyebrow { color: #ffd9b0; justify-content: center; margin-bottom: 8px; }
+      .game-header-bar .eyebrow::before { background: #ffd9b0; }
+      .game-header-bar h1 {
+        font-size: clamp(1.65rem, 4.4vw, 2.95rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 8px;
+      }
+      .game-header-bar h1 span { color: #ffb673; }
+      .game-header-bar p { color: #cbd9e6; font-size: .94rem; }
+
+      .game-shell {
+        position: relative;
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .55);
+        border: 2px solid rgba(255, 255, 255, .14);
+        background: #0b1f36;
+      }
+      #gameCanvasWrap {
+        position: relative;
+        width: 100%;
+        height: clamp(460px, 68vh, 570px);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #gameCanvasWrap canvas { display: block; width: 100% !important; height: 100% !important; }
+
+      /* HUD Overlay */
+      .hud-top {
+        position: absolute;
+        top: 12px; left: 12px; right: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .hud-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .hud-pill {
+        background: rgba(15, 34, 56, .84);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, .18);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+        font-size: .8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      }
+      .hud-pill i { color: var(--orange); }
+      .hud-pill.region-pill { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); border-color: rgba(255,255,255,.3); }
+      .hud-pill.region-pill i { color: #fef08a; }
+      .hud-btn {
+        pointer-events: auto;
+        cursor: pointer;
+        border: none;
+        background: rgba(15, 34, 56, .84);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: .95rem;
+        border: 1px solid rgba(255,255,255,.22);
+        transition: .2s;
+        touch-action: manipulation;
+      }
+      .hud-btn:hover { background: var(--orange); transform: scale(1.06); }
+
+      /* Toast Popup */
+      .game-toast {
+        position: absolute;
+        top: 64px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        background: rgba(255, 255, 255, .96);
+        color: var(--navy);
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: .82rem;
+        box-shadow: 0 12px 28px rgba(0,0,0,.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+        z-index: 12;
+        max-width: 92%;
+        text-align: center;
+      }
+      .game-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* Start / Game Over Overlay */
+      .game-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 27, 46, .62) 0%, rgba(15, 34, 56, .9) 100%);
+        backdrop-filter: blur(4px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 62px 14px 16px;
+        z-index: 20;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        transition: opacity .3s ease;
+      }
+      .game-overlay.hidden { opacity: 0; pointer-events: none; }
+      .overlay-card {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(15, 34, 56, .95);
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 22px;
+        padding: 24px 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+        margin: auto 0;
+      }
+      .overlay-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 5px 12px; border-radius: 999px;
+        background: rgba(13, 148, 136, .25); border: 1px solid var(--teal);
+        color: #99f6e4; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .overlay-card h2 { font-size: clamp(1.3rem, 3.8vw, 2.05rem); font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.2; }
+      .overlay-card p { color: #cbd9e6; font-size: .88rem; margin-bottom: 14px; }
+      .legend-row {
+        display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+        margin-bottom: 16px; font-size: .76rem; color: #e2e8f0;
+      }
+      .legend-item { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.08); padding: 5px 10px; border-radius: 999px; }
+      .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+      .overlay-stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        margin-bottom: 16px;
+      }
+      .o-stat {
+        background: rgba(255,255,255,.07); border-radius: 12px; padding: 10px 6px;
+        border: 1px solid rgba(255,255,255,.1);
+      }
+      .o-stat .val { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 800; color: #ffb673; }
+      .o-stat .lbl { font-size: .68rem; color: #9fb3c8; text-transform: uppercase; letter-spacing: .05em; }
+      .overlay-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+      /* Mobile Touch Controls */
+      .touch-controls {
+        position: absolute;
+        bottom: 14px; left: 14px; right: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 15;
+        pointer-events: none;
+      }
+      .game-shell.overlay-active .touch-controls { display: none; }
+      .touch-btn {
+        pointer-events: auto;
+        width: 66px; height: 66px;
+        border-radius: 50%;
+        background: rgba(15, 34, 56, .62);
+        backdrop-filter: blur(8px);
+        border: 2px solid rgba(255, 255, 255, .55);
+        color: #fff;
+        font-size: 1.4rem;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer;
+        transition: transform .1s, background .15s;
+        touch-action: manipulation;
+        box-shadow: 0 8px 20px rgba(0,0,0,.35);
+      }
+      .touch-btn:active { background: var(--orange); transform: scale(.92); }
+      .touch-horn { width: 54px; height: 54px; font-size: 1.1rem; background: rgba(249, 115, 22, .65); border-color: #fff; }
+
+      /* Game Controls Hint Bar */
+      .game-hint-bar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 12px 16px;
+        background: #0d2a42;
+        color: #cfe0ef;
+        font-size: .82rem;
+      }
+      .game-hint-bar span { display: inline-flex; align-items: center; gap: 6px; }
+      .kbd {
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-family: 'Poppins', sans-serif;
+        font-size: .74rem;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      /* ROUTE DESTINATIONS GRID */
+      .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 16px; }
+      .dest-card {
+        background: #fff; border: 1px solid var(--border); border-radius: 22px;
+        padding: 24px 22px; box-shadow: var(--shadow);
+        transition: transform .3s ease, box-shadow .3s ease;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .dest-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+      .dest-icon {
+        width: 50px; height: 50px; border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.35rem; margin-bottom: 14px;
+      }
+      .dest-card.pb .dest-icon { background: #fff7ed; color: var(--orange); }
+      .dest-card.hp .dest-icon { background: #f0fdfa; color: var(--teal-dark); }
+      .dest-card.jk .dest-icon { background: #eff6ff; color: #0284c7; }
+      .dest-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 6px; }
+      .dest-card .route-tag { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--teal-dark); margin-bottom: 8px; display: block; }
+      .dest-card p { font-size: .9rem; color: var(--muted); margin-bottom: 18px; }
+
+      /* FINAL CTA */
+      .final-cta {
+        background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+        border-radius: 28px; padding: 56px 28px; color: #fff; text-align: center;
+        box-shadow: var(--shadow-lg);
+      }
+      .final-cta h2 { font-size: clamp(1.6rem, 3.4vw, 2.45rem); font-weight: 800; margin-bottom: 12px; }
+      .final-cta p { color: #d8f3ef; font-size: 1rem; max-width: 560px; margin: 0 auto 24px; }
+
+      /* RESPONSIVE */
+      @media (max-width: 980px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .dest-grid { grid-template-columns: 1fr; max-width: 480px; margin: 16px auto 0; }
+      }
+      @media (max-width: 760px) {
+        .container { padding: 0 12px; }
+        .brand img { height: 48px; }
+        .nav-links {
+          position: fixed; top: 0; right: -100%; width: 78%; max-width: 320px; height: 100vh;
+          background: #fff; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+          gap: 22px; padding: 110px 32px 100px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+          transition: .35s ease; box-shadow: -10px 0 40px rgba(0,0,0,.12);
+        }
+        .nav-links.open { right: 0; }
+        .nav-links a { color: var(--navy) !important; font-size: 1.05rem; }
+        .nav-item.has-dropdown { flex-direction: column; align-items: flex-start; width: 100%; }
+        .nav-dropdown { display: none; position: static; box-shadow: none; margin-top: 10px; padding: 0 0 0 14px; min-width: 0; width: 100%; }
+        .nav-item.has-dropdown.open .nav-dropdown { display: flex; flex-direction: column; gap: 4px; }
+        .hamburger { display: flex; }
+        .nav-cta .btn-wa, .btn-instagram-icon { display: none; }
+        body { padding-bottom: 64px; }
+        .sticky-bar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 950; background: #fff; box-shadow: 0 -8px 24px -8px rgba(15,34,56,.25); }
+        .sticky-bar a { flex: 1; text-align: center; padding: 15px 0; font-weight: 700; font-size: .92rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .sticky-bar a.call { background: var(--navy); color: #fff; }
+        .sticky-bar a.wa { background: #25D366; color: #fff; }
+        .float-wa { width: 50px; height: 50px; bottom: 74px; right: 14px; font-size: 1.35rem; }
+
+        .game-hero { padding: 80px 0 24px; }
+        .game-shell { border-radius: 18px; }
+        #gameCanvasWrap { height: clamp(450px, 72svh, 540px); }
+        .hud-pill { font-size: .72rem; padding: 5px 9px; }
+        .hud-btn { width: 32px; height: 32px; font-size: .85rem; }
+        .game-overlay { padding: 86px 10px 12px; }
+        .overlay-card { padding: 18px 14px; border-radius: 18px; }
+        .overlay-card h2 { font-size: 1.28rem; }
+        .overlay-card p { font-size: .82rem; margin-bottom: 10px; }
+        .legend-row { gap: 6px; margin-bottom: 12px; font-size: .72rem; }
+        .overlay-actions { flex-direction: column; width: 100%; }
+        .overlay-actions .btn { width: 100%; padding: 12px 16px; font-size: .9rem; }
+        .game-hint-bar .kbd-only { display: none; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      }
+      @media (min-width: 761px) {
+        .nav-links a { white-space: nowrap; flex-shrink: 0; }
+        .nav-links { gap: 20px; }
+        .nav-links a .nav-link-icon { display: none; }
+        .nav-links a[href*="share-your-experience"],
+        .nav-links a[href*="#fleet"],
+        .nav-links a[href*="#reviews"] { display: none; }
+        .nav-cta .btn-instagram-icon, .nav-cta .btn-wa { display: none; }
+        .touch-controls { display: none; }
+      }
+      .nav-links.open ~ .nav-cta .hamburger {
+        position: fixed; top: 22px; right: 22px; z-index: 1200;
+        width: 40px; height: 40px; border-radius: 50%; background: var(--navy);
+        justify-content: center; align-items: center; box-shadow: 0 6px 18px rgba(15, 34, 56, 0.25);
+      }
+      .nav-links.open ~ .nav-cta .hamburger span { background: #fff !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="siteHeader">
+      <div class="container nav-inner">
+        <a href="https://gopalsontravel.com/" class="brand">
+          <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel">
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="https://gopalsontravel.com/"><i class="fa-solid fa-house nav-link-icon"></i>Home</a>
+          <a href="https://gopalsontravel.com/index.html#destinations"><i class="fa-solid fa-map-location-dot nav-link-icon"></i>Destinations</a>
+          <div class="nav-item has-dropdown" id="exploreNavItem">
+            <a href="#" class="nav-dropdown-toggle" id="exploreToggle" aria-haspopup="true" aria-expanded="false">
+              <i class="fa-solid fa-compass nav-link-icon"></i>Explore
+              <i class="fa-solid fa-chevron-down nav-dropdown-caret"></i>
+            </a>
+            <div class="nav-dropdown" id="exploreDropdown"></div>
+          </div>
+          <a href="https://gopalsontravel.com/index.html#fleet"><i class="fa-solid fa-car nav-link-icon"></i>Our Vehicles</a>
+          <a href="https://gopalsontravel.com/index.html#reviews"><i class="fa-solid fa-star nav-link-icon"></i>Reviews</a>
+          <a href="https://gopalsontravel.com/our-story/"><i class="fa-solid fa-circle-info nav-link-icon"></i>About Us</a>
+          <a href="https://gopalsontravel.com/index.html#contact"><i class="fa-solid fa-envelope nav-link-icon"></i>Contact</a>
+          <a href="https://gopalsontravel.com/share-your-experience/" target="_blank" rel="noopener"><i class="fa-solid fa-comment-dots nav-link-icon"></i>Share Feedback</a>
+          <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" class="nav-link-instagram"><i class="fa-brands fa-instagram nav-link-icon"></i>Instagram</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn-instagram-icon" href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20just%20played%20your%203D%20game%20and%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3D GAME HERO SECTION -->
+    <section class="game-hero" id="top">
+      <div class="game-header-bar">
+        <p class="eyebrow">Interactive 3D Road Trip</p>
+        <h1>Drive the <span>Himalayan Highway</span></h1>
+        <p>Steer from <strong>Pathankot</strong> through Punjab, Himachal Pradesh &amp; Jammu &amp; Kashmir.</p>
+      </div>
+
+      <div class="container">
+        <div class="game-shell overlay-active" id="gameShell">
+          <div id="gameCanvasWrap">
+            <!-- Live HUD -->
+            <div class="hud-top">
+              <div class="hud-group">
+                <div class="hud-pill region-pill" id="hudRegion"><i class="fa-solid fa-location-dot"></i> Punjab</div>
+                <div class="hud-pill"><i class="fa-solid fa-trophy"></i> <span id="hudScore">0</span></div>
+                <div class="hud-pill"><i class="fa-solid fa-users"></i> <span id="hudRiders">0</span></div>
+                <div class="hud-pill"><i class="fa-solid fa-star"></i> <span id="hudLives">3</span></div>
+              </div>
+              <div class="hud-group">
+                <div class="hud-pill"><i class="fa-solid fa-gauge-high"></i> <span id="hudKm">0.0</span> km</div>
+                <button class="hud-btn" id="btnSound" aria-label="Toggle sound" title="Toggle Sound">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="game-toast" id="gameToast">Welcome aboard!</div>
+
+            <!-- Start Overlay -->
+            <div class="game-overlay" id="startOverlay">
+              <div class="overlay-card">
+                <span class="overlay-badge"><i class="fa-solid fa-car-side"></i> 3D Taxi Adventure</span>
+                <h2>Ready to Roll from Pathankot?</h2>
+                <p>Pick up travellers, grab honest-fare coins, and dodge mountain rocks across 3 states.</p>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="legend-dot" style="background:#f97316"></span> Coin +25</span>
+                  <span class="legend-item"><span class="legend-dot" style="background:#25D366"></span> Rider +100</span>
+                  <span class="legend-item"><span class="legend-dot" style="background:#64748b"></span> Rock −1</span>
+                </div>
+                <div class="overlay-actions">
+                  <button class="btn btn-primary" id="btnStart"><i class="fa-solid fa-play"></i> Start Driving</button>
+                  <a class="btn btn-wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20book%20a%20real%20taxi%20ride." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book Real Taxi</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div class="game-overlay hidden" id="gameOverOverlay">
+              <div class="overlay-card">
+                <span class="overlay-badge" id="goBadge"><i class="fa-solid fa-flag-checkered"></i> Journey Complete</span>
+                <h2 id="goTitle">Great Drive! Ready for the Real View?</h2>
+                <p id="goSubtitle">Let our courteous local drivers take you there for real with honest fares.</p>
+                <div class="overlay-stats">
+                  <div class="o-stat"><div class="val" id="goScore">0</div><div class="lbl">Points</div></div>
+                  <div class="o-stat"><div class="val" id="goKm">0.0</div><div class="lbl">KM</div></div>
+                  <div class="o-stat"><div class="val" id="goRiders">0</div><div class="lbl">Riders</div></div>
+                </div>
+                <div class="overlay-actions">
+                  <button class="btn btn-primary" id="btnRestart"><i class="fa-solid fa-rotate-right"></i> Play Again</button>
+                  <a class="btn btn-wa" id="goWaLink" href="https://wa.me/919779431237" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book This Route</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Touch Controls -->
+            <div class="touch-controls">
+              <button class="touch-btn" id="touchLeft" aria-label="Steer Left"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="touch-btn touch-horn" id="touchHorn" aria-label="Honk Horn"><i class="fa-solid fa-bullhorn"></i></button>
+              <button class="touch-btn" id="touchRight" aria-label="Steer Right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div class="game-hint-bar">
+            <span class="kbd-only"><span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">A</span> <span class="kbd">D</span> Steer</span>
+            <span class="kbd-only"><span class="kbd">Space</span> Friendly Horn</span>
+            <span><i class="fa-solid fa-hand-pointer" style="color:var(--orange)"></i> Tap Left / Right buttons or swipe on mobile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL DESTINATIONS SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="scene-cap reveal">
+          <p class="eyebrow">Turn the Game Into Reality</p>
+          <h2>Where Will Your Real Journey Begin?</h2>
+          <p>Skip the steering wheel and relax in the back seat — our experienced local drivers know every curve across all three states.</p>
+        </div>
+
+        <div class="dest-grid reveal">
+          <div class="dest-card pb">
+            <div>
+              <div class="dest-icon"><i class="fa-solid fa-sun"></i></div>
+              <span class="route-tag">Stage 01 · Punjab</span>
+              <h3>Pathankot &amp; Amritsar</h3>
+              <p>From early-morning Golden Temple visits to smooth airport &amp; railway station pickups with honest, upfront fares.</p>
+            </div>
+            <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20book%20a%20taxi%20in%20Punjab%20(Pathankot%20%2F%20Amritsar)." target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="fa-brands fa-whatsapp"></i> Book Punjab Taxi</a>
+          </div>
+
+          <div class="dest-card hp">
+            <div>
+              <div class="dest-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+              <span class="route-tag">Stage 02 · Himachal Pradesh</span>
+              <h3>Dalhousie, Dharamshala &amp; Manali</h3>
+              <p>Climb misty pine roads and snow passes comfortably with mountain-trained drivers who prioritize your family's safety.</p>
+            </div>
+            <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20book%20a%20taxi%20for%20Himachal%20Pradesh." target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="fa-brands fa-whatsapp"></i> Book Himachal Taxi</a>
+          </div>
+
+          <div class="dest-card jk">
+            <div>
+              <div class="dest-icon"><i class="fa-solid fa-snowflake"></i></div>
+              <span class="route-tag">Stage 03 · Jammu &amp; Kashmir</span>
+              <h3>Vaishno Devi, Srinagar &amp; Gulmarg</h3>
+              <p>Experience Dal Lake mornings, Gulmarg snow, and peaceful Katra transfers in spotless, well-maintained vehicles.</p>
+            </div>
+            <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20book%20a%20taxi%20for%20Jammu%20%26%20Kashmir." target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="fa-brands fa-whatsapp"></i> Book J&amp;K Taxi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBTLE BOOKING CTA -->
+    <section class="section tight" style="padding-bottom: 92px;">
+      <div class="container">
+        <div class="final-cta reveal">
+          <h2>Ready to Trade the Screen for the Himalayas?</h2>
+          <p>Direct local rates, spotless cabs, and 28 years of road trust from Pathankot.</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+            <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20just%20played%20your%203D%20game%20and%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+            <a href="tel:+919779431237" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call +91 97794 31237</a>
+            <a href="https://gopalsontravel.com/index.html#booking" class="btn btn-primary"><i class="fa-solid fa-route"></i> Quick Booking Form</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="https://gopalsontravel.com/images/logo.png" alt="Gopalson Travel logo">
+              <span>Gopalson Travel</span>
+            </div>
+            <p style="font-size:.88rem;max-width:300px;">Reliable taxi rentals and tourist transportation from Pathankot, serving Punjab, Himachal Pradesh and Jammu &amp; Kashmir for 28 years.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="https://gopalsontravel.com/">Home</a></li>
+              <li><a href="https://gopalsontravel.com/our-story/">Our Story</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#fleet">Our Vehicles</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#booking">Book Now</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Destinations</h4>
+            <ul>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Manali &amp; Shimla</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Dalhousie &amp; Dharamshala</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Amritsar Golden Temple</a></li>
+              <li><a href="https://gopalsontravel.com/index.html#destinations">Srinagar &amp; Gulmarg</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fa-solid fa-location-dot"></i> Pathankot, Punjab</li>
+              <li><a href="tel:+919779431237">+91 97794 31237</a></li>
+              <li><a href="tel:+919417806132">+91 94178 06132</a></li>
+              <li><a href="https://wa.me/919779431237" target="_blank" rel="noopener">WhatsApp Us</a></li>
+              <li>
+                <a href="https://www.instagram.com/gopal.son_travel" target="_blank" rel="noopener" class="footer-instagram-link">
+                  <i class="fa-brands fa-instagram"></i> Follow us on Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="year"></span> Gopalson Travel. All rights reserved.</span>
+          <span>Website by <a href="https://sunejatech.com" target="_blank" rel="noopener">Suneja Tech</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20just%20played%20your%203D%20game%20and%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div class="sticky-bar">
+      <a class="call" href="tel:+919779431237"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a class="wa" href="https://wa.me/919779431237?text=Hello%20Gopalson%20Travel%2C%20I%20would%20like%20to%20enquire%20about%20a%20taxi%20booking." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <!-- Site UI Scripts -->
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      });
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a:not(.nav-dropdown-toggle)').forEach(a => a.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      }));
+      const revealEls = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+
+      window.EXPLORE_DESTINATIONS = [
+        { name: "Pathankot", url: "https://gopalsontravel.com/blog/pathankot.html" },
+        { name: "Himachal Pradesh", url: "https://gopalsontravel.com/blog/himachal.html" },
+        { name: "Jammu & Kashmir", url: "https://gopalsontravel.com/blog/jammu-kashmir.html" },
+      ];
+      (function() {
+        var dropdown = document.getElementById('exploreDropdown');
+        var navItem = document.getElementById('exploreNavItem');
+        var toggle = document.getElementById('exploreToggle');
+        if (!dropdown || !navItem || !toggle) return;
+        dropdown.innerHTML = '';
+        (window.EXPLORE_DESTINATIONS || []).forEach(function(dest) {
+          var a = document.createElement('a');
+          a.href = dest.url; a.target = '_blank'; a.rel = 'noopener';
+          a.innerHTML = '<i class="fa-solid fa-location-dot"></i>' + dest.name;
+          dropdown.appendChild(a);
+        });
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          navItem.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', navItem.classList.contains('open'));
+        });
+        document.addEventListener('click', function(e) {
+          if (!navItem.contains(e.target)) {
+            navItem.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
+    </script>
+
+    <!-- 3D GAME ENGINE (THREE.JS) -->
+    <script>
+      (function() {
+        const gameShell = document.getElementById('gameShell');
+        const wrap = document.getElementById('gameCanvasWrap');
+        const hudRegion = document.getElementById('hudRegion');
+        const hudScore = document.getElementById('hudScore');
+        const hudRiders = document.getElementById('hudRiders');
+        const hudLives = document.getElementById('hudLives');
+        const hudKm = document.getElementById('hudKm');
+        const gameToast = document.getElementById('gameToast');
+        const startOverlay = document.getElementById('startOverlay');
+        const gameOverOverlay = document.getElementById('gameOverOverlay');
+        const btnStart = document.getElementById('btnStart');
+        const btnRestart = document.getElementById('btnRestart');
+        const btnSound = document.getElementById('btnSound');
+
+        let soundOn = true;
+        let audioCtx = null;
+        function ensureAudio() {
+          if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+        }
+        function playTone(freq, dur, type = 'sine', vol = 0.08, endFreq = null) {
+          if (!soundOn || !audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        }
+        btnSound.addEventListener('click', () => {
+          soundOn = !soundOn;
+          btnSound.innerHTML = soundOn ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+          gameToast.textContent = msg;
+          gameToast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => gameToast.classList.remove('show'), 2100);
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0f2238);
+        scene.fog = new THREE.FogExp2(0x1f4b5e, 0.011);
+
+        const camera = new THREE.PerspectiveCamera(58, wrap.clientWidth / wrap.clientHeight, 0.1, 220);
+        camera.position.set(0, 6.2, 12.2);
+        camera.lookAt(0, 1.5, -18);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        wrap.insertBefore(renderer.domElement, wrap.firstChild);
+
+        const hemiLight = new THREE.HemisphereLight(0xfff7ed, 0x0f766e, 0.95);
+        scene.add(hemiLight);
+        const dirLight = new THREE.DirectionalLight(0xffedd5, 1.0);
+        dirLight.position.set(18, 30, 14);
+        scene.add(dirLight);
+
+        const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffe4a3 }));
+        sunMesh.position.set(0, 26, -150);
+        scene.add(sunMesh);
+
+        const groundMat = new THREE.MeshLambertMaterial({ color: 0x1e6b5c });
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(340, 320), groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.set(0, -0.05, -90);
+        scene.add(ground);
+
+        const roadWidth = 10.5;
+        const road = new THREE.Mesh(new THREE.PlaneGeometry(roadWidth, 320), new THREE.MeshLambertMaterial({ color: 0x243447 }));
+        road.rotation.x = -Math.PI / 2;
+        road.position.set(0, 0, -90);
+        scene.add(road);
+
+        const curbMat = new THREE.MeshLambertMaterial({ color: 0xf97316 });
+        const curbL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.28, 320), curbMat);
+        curbL.position.set(-roadWidth / 2 - 0.22, 0.14, -90);
+        const curbR = curbL.clone(); curbR.position.x = roadWidth / 2 + 0.22;
+        scene.add(curbL, curbR);
+
+        const dashes = [];
+        const dashMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+        for (let i = 0; i < 24; i++) {
+          const d = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 3.2), dashMat);
+          d.rotation.x = -Math.PI / 2;
+          d.position.set(0, 0.02, 14 - i * 8);
+          scene.add(d);
+          dashes.push(d);
+        }
+
+        const taxi = new THREE.Group();
+        const whiteMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+        const tealMat = new THREE.MeshLambertMaterial({ color: 0x0d9488 });
+        const orangeMat = new THREE.MeshLambertMaterial({ color: 0xf97316 });
+        const navyMat = new THREE.MeshLambertMaterial({ color: 0x0f2238 });
+        const wheelMat = new THREE.MeshLambertMaterial({ color: 0x0f172a });
+        const rimMat = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+
+        const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.72, 4.1), whiteMat);
+        lowerBody.position.y = 0.72;
+        taxi.add(lowerBody);
+
+        const tealStripe = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.24, 4.12), tealMat);
+        tealStripe.position.y = 0.62;
+        taxi.add(tealStripe);
+
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.7, 2.25), whiteMat);
+        cabin.position.set(0, 1.38, -0.15);
+        taxi.add(cabin);
+
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.5, 2.3), navyMat);
+        windshield.position.set(0, 1.38, -0.15);
+        taxi.add(windshield);
+
+        const taxiSign = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.26, 0.36), orangeMat);
+        taxiSign.position.set(0, 1.84, -0.15);
+        taxi.add(taxiSign);
+
+        const tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        const tl1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.16, 0.08), tailMat);
+        tl1.position.set(-0.65, 0.75, 2.06);
+        const tl2 = tl1.clone(); tl2.position.x = 0.65;
+        taxi.add(tl1, tl2);
+
+        const wheels = [];
+        [[-1.05, 0.42, -1.2], [1.05, 0.42, -1.2], [-1.05, 0.42, 1.2], [1.05, 0.42, 1.2]].forEach(p => {
+          const wg = new THREE.Group();
+          const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 16), wheelMat);
+          tire.rotation.z = Math.PI / 2;
+          const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.32, 12), rimMat);
+          rim.rotation.z = Math.PI / 2;
+          wg.add(tire, rim);
+          wg.position.set(p[0], p[1], p[2]);
+          taxi.add(wg);
+          wheels.push(wg);
+        });
+        taxi.position.set(0, 0, 2);
+        scene.add(taxi);
+
+        const mountains = [];
+        const mtnMats = [
+          new THREE.MeshLambertMaterial({ color: 0x155e75 }),
+          new THREE.MeshLambertMaterial({ color: 0x0f766e }),
+          new THREE.MeshLambertMaterial({ color: 0x1e3a5f })
+        ];
+        const snowCapMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+
+        for (let i = 0; i < 20; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const h = 18 + Math.random() * 24;
+          const r = 10 + Math.random() * 12;
+          const mg = new THREE.Group();
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 5), mtnMats[i % mtnMats.length]);
+          cone.position.y = h / 2 - 1;
+          mg.add(cone);
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.38, h * 0.36, 5), snowCapMat);
+          cap.position.y = h * 0.82 - 1;
+          mg.add(cap);
+          mg.position.set(side * (24 + Math.random() * 34), 0, -i * 12 + 10);
+          scene.add(mg);
+          mountains.push(mg);
+        }
+
+        const trees = [];
+        const trunkMat = new THREE.MeshLambertMaterial({ color: 0x451a03 });
+        const pineMat = new THREE.MeshLambertMaterial({ color: 0x065f46 });
+        for (let i = 0; i < 34; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const tg = new THREE.Group();
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 1.4, 6), trunkMat);
+          trunk.position.y = 0.7;
+          const top1 = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.2, 6), pineMat);
+          top1.position.y = 2.6;
+          const top2 = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.4, 6), pineMat);
+          top2.position.y = 4.2;
+          tg.add(trunk, top1, top2);
+          tg.position.set(side * (7.2 + Math.random() * 9), 0, -i * 6 + 10);
+          scene.add(tg);
+          trees.push(tg);
+        }
+
+        const entities = [];
+        const lanes = [-3.1, 0, 3.1];
+        const REGIONS = [
+          { minKm: 0, name: 'Punjab', sky: 0x164e63, fog: 0x1f4b5e, ground: 0x1e6b5c },
+          { minKm: 1.5, name: 'Himachal', sky: 0x0c4a6e, fog: 0x0e7490, ground: 0x0f766e },
+          { minKm: 3.5, name: 'J&K', sky: 0x1e293b, fog: 0x334155, ground: 0x3b6e8c }
+        ];
+
+        function spawnEntity() {
+          const r = Math.random();
+          const laneX = lanes[Math.floor(Math.random() * lanes.length)];
+          let type = 'coin', mesh;
+          if (r < 0.42) {
+            type = 'rock';
+            mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 0), new THREE.MeshLambertMaterial({ color: 0x64748b }));
+            mesh.position.y = 0.72;
+          } else if (r < 0.68) {
+            type = 'coin';
+            mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.16, 16), new THREE.MeshLambertMaterial({ color: 0xf97316, emissive: 0x7c2d12 }));
+            mesh.rotation.x = Math.PI / 2;
+            mesh.position.y = 1.05;
+          } else {
+            type = 'rider';
+            mesh = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 1.1, 10), new THREE.MeshLambertMaterial({ color: 0x25D366 }));
+            body.position.y = 0.65;
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), new THREE.MeshLambertMaterial({ color: 0xfbd38d }));
+            head.position.y = 1.48;
+            mesh.add(body, head);
+          }
+          mesh.position.x = laneX;
+          mesh.position.z = -115;
+          scene.add(mesh);
+          entities.push({ type, mesh });
+        }
+
+        let running = false, score = 0, riders = 0, lives = 3, km = 0, speed = 26, targetLane = 1, spawnTimer = 0, currentRegionIdx = 0, invulnTimer = 0;
+
+        function updateHUD() {
+          hudScore.textContent = score;
+          hudRiders.textContent = riders;
+          hudLives.textContent = lives;
+          hudKm.textContent = km.toFixed(1);
+          hudRegion.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${REGIONS[currentRegionIdx].name}`;
+        }
+
+        function resetGame() {
+          entities.forEach(e => scene.remove(e.mesh));
+          entities.length = 0;
+          score = 0; riders = 0; lives = 3; km = 0; speed = 26;
+          targetLane = 1; currentRegionIdx = 0; spawnTimer = 0; invulnTimer = 0;
+          taxi.position.x = 0;
+          scene.background.setHex(REGIONS[0].sky);
+          scene.fog.color.setHex(REGIONS[0].fog);
+          groundMat.color.setHex(REGIONS[0].ground);
+          updateHUD();
+        }
+
+        function startGame() {
+          ensureAudio();
+          resetGame();
+          running = true;
+          gameShell.classList.remove('overlay-active');
+          startOverlay.classList.add('hidden');
+          gameOverOverlay.classList.add('hidden');
+          showToast('Journey started from Pathankot!');
+          playTone(440, 0.14, 'triangle', 0.08, 660);
+        }
+
+        function endGame() {
+          running = false;
+          const regionName = REGIONS[currentRegionIdx].name;
+          document.getElementById('goScore').textContent = score;
+          document.getElementById('goKm').textContent = km.toFixed(1);
+          document.getElementById('goRiders').textContent = riders;
+          document.getElementById('goTitle').textContent = `You reached ${regionName}!`;
+          document.getElementById('goWaLink').href = `https://wa.me/919779431237?text=${encodeURIComponent(`Hello Gopalson Travel, I scored ${score} points driving to ${regionName} in your 3D game! I'd love to enquire about a real taxi booking.`)}`;
+          gameShell.classList.add('overlay-active');
+          gameOverOverlay.classList.remove('hidden');
+        }
+
+        function steer(dir) {
+          if (!running) return;
+          targetLane = Math.max(0, Math.min(2, targetLane + dir));
+        }
+
+        function honkHorn() {
+          ensureAudio();
+          playTone(520, 0.12, 'sawtooth', 0.05);
+          setTimeout(() => playTone(650, 0.18, 'sawtooth', 0.05), 110);
+          showToast('Beep beep! Clear roads ahead!');
+        }
+
+        btnStart.addEventListener('click', startGame);
+        btnRestart.addEventListener('click', startGame);
+        document.getElementById('touchLeft').addEventListener('click', () => steer(-1));
+        document.getElementById('touchRight').addEventListener('click', () => steer(1));
+        document.getElementById('touchHorn').addEventListener('click', honkHorn);
+
+        // Swipe support on mobile while driving
+        let touchStartX = null;
+        wrap.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        wrap.addEventListener('touchend', (e) => {
+          if (touchStartX === null || !running) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 28) steer(dx > 0 ? 1 : -1);
+          touchStartX = null;
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') steer(-1);
+          else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') steer(1);
+          else if (e.key === ' ' && running) { e.preventDefault(); honkHorn(); }
+        });
+
+        window.addEventListener('resize', () => {
+          const w = wrap.clientWidth, h = wrap.clientHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+
+        let lastTime = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          const worldSpeed = running ? speed : 10;
+
+          dashes.forEach(d => { d.position.z += worldSpeed * dt; if (d.position.z > 18) d.position.z -= 192; });
+          trees.forEach(t => { t.position.z += worldSpeed * dt; if (t.position.z > 16) t.position.z -= 204; });
+          mountains.forEach(m => { m.position.z += worldSpeed * dt * 0.45; if (m.position.z > 24) m.position.z -= 240; });
+          wheels.forEach(w => { w.rotation.x -= worldSpeed * dt * 0.35; });
+
+          if (running) {
+            km += (worldSpeed * dt) / 28;
+            speed = Math.min(48, 26 + km * 2.2);
+
+            for (let i = REGIONS.length - 1; i >= 0; i--) {
+              if (km >= REGIONS[i].minKm && currentRegionIdx !== i) {
+                currentRegionIdx = i;
+                showToast(`Entering ${REGIONS[i].name}!`);
+                playTone(587, 0.16, 'triangle', 0.08, 880);
+                break;
+              }
+            }
+            scene.background.lerp(new THREE.Color(REGIONS[currentRegionIdx].sky), dt * 1.2);
+            scene.fog.color.lerp(new THREE.Color(REGIONS[currentRegionIdx].fog), dt * 1.2);
+            groundMat.color.lerp(new THREE.Color(REGIONS[currentRegionIdx].ground), dt * 1.2);
+
+            const tx = lanes[targetLane];
+            const dx = tx - taxi.position.x;
+            taxi.position.x += dx * Math.min(1, dt * 10);
+            taxi.rotation.z = -dx * 0.06;
+            taxi.position.y = Math.sin(now * 0.015) * 0.04;
+
+            if (invulnTimer > 0) {
+              invulnTimer -= dt;
+              taxi.visible = Math.floor(now / 80) % 2 === 0;
+            } else {
+              taxi.visible = true;
+            }
+
+            spawnTimer -= dt;
+            if (spawnTimer <= 0) {
+              spawnEntity();
+              spawnTimer = Math.max(0.55, 1.35 - km * 0.08);
+            }
+
+            for (let i = entities.length - 1; i >= 0; i--) {
+              const e = entities[i];
+              e.mesh.position.z += worldSpeed * dt;
+              if (e.type === 'coin') e.mesh.rotation.z += dt * 3;
+              if (e.type === 'rider') e.mesh.position.y = Math.abs(Math.sin(now * 0.008 + i)) * 0.25;
+
+              const hitZ = Math.abs(e.mesh.position.z - taxi.position.z) < 2.2;
+              const hitX = Math.abs(e.mesh.position.x - taxi.position.x) < 1.55;
+
+              if (hitZ && hitX) {
+                if (e.type === 'coin') {
+                  score += 25;
+                  playTone(740, 0.1, 'sine', 0.08, 1040);
+                } else if (e.type === 'rider') {
+                  riders += 1;
+                  score += 100;
+                  showToast('Happy Traveller picked up! +100');
+                  playTone(523, 0.12, 'triangle', 0.08, 784);
+                } else if (e.type === 'rock' && invulnTimer <= 0) {
+                  lives -= 1;
+                  invulnTimer = 1.4;
+                  playTone(180, 0.22, 'sawtooth', 0.1, 75);
+                  showToast('Watch the mountain rocks!');
+                  if (lives <= 0) {
+                    scene.remove(e.mesh);
+                    entities.splice(i, 1);
+                    updateHUD();
+                    endGame();
+                    break;
+                  }
+                }
+                scene.remove(e.mesh);
+                entities.splice(i, 1);
+              } else if (e.mesh.position.z > 14) {
+                scene.remove(e.mesh);
+                entities.splice(i, 1);
+              }
+            }
+            updateHUD();
+          }
+
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      })();
+    </script>
+
+    <!-- Supabase Analytics -->
+    <script>
+      (function() {
+        "use strict";
+        var SUPABASE_URL = "https://znqxbgowwnkbrenfoemr.supabase.co";
+        var ANON_KEY = "sb_publishable_k1U9yodSw9XD-5uWj66N9w_fn8XJovQ";
+        function restHeaders(extra) {
+          var h = { "apikey": ANON_KEY, "Authorization": "Bearer " + ANON_KEY, "Content-Type": "application/json" };
+          for (var k in extra) h[k] = extra[k];
+          return h;
+        }
+        (function() {
+          try {
+            if (!(window.crypto && crypto.randomUUID)) return;
+            var id = crypto.randomUUID();
+            var ua = navigator.userAgent || "";
+            var device = /iPad|Tablet/i.test(ua) ? "tablet" : /Mobi|Android|iPhone/i.test(ua) ? "mobile" : /Macintosh|Windows NT|X11/i.test(ua) ? "desktop" : "other";
+            var ref = "direct";
+            try {
+              if (document.referrer) {
+                var h = new URL(document.referrer).hostname;
+                ref = /google\.|bing\.|yahoo\.|duckduckgo\./i.test(h) ? "search" : "other";
+              }
+            } catch (e) {}
+            fetch(SUPABASE_URL + "/rest/v1/analytics_events", {
+              method: "POST",
+              headers: restHeaders({ "Prefer": "return=minimal" }),
+              keepalive: true,
+              body: JSON.stringify({ id: id, event_type: "pageview", page_path: (location.pathname || "/").slice(0, 300), device_type: device, referrer_type: ref })
+            }).catch(function() {});
+            var start = Date.now(), sent = false;
+            function fin() {
+              if (sent) return;
+              sent = true;
+              var secs = Math.min(21600, Math.max(0, Math.round((Date.now() - start) / 1000)));
+              fetch(SUPABASE_URL + "/rest/v1/rpc/fill_pageview_duration", {
+                method: "POST",
+                headers: restHeaders({ "Prefer": "return=minimal" }),
+                keepalive: true,
+                body: JSON.stringify({ p_id: id, p_duration: secs })
+              }).catch(function() {});
+            }
+            document.addEventListener("visibilitychange", function() { if (document.visibilityState === "hidden") fin(); });
+            window.addEventListener("pagehide", fin);
+          } catch (e) {}
+        })();
+      })();
+    </script>
+  </body>
+</html>

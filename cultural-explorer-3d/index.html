@@ -317,6 +317,7 @@
       }
       .hud-btn:hover { background: var(--orange); transform: translateY(-1px); }
       .hud-btn.active-tour { background: var(--teal); border-color: #99f6e4; }
+      .hud-btn.drive-active { background: #dc2626; border-color: #fecaca; }
 
       /* Speech Indicator Bubble in 3D Viewport */
       .speech-badge {
@@ -502,6 +503,92 @@
       }
       .game-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+      /* Drive HUD */
+      .drive-hud {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: rgba(15, 34, 56, .88);
+        border: 1px solid rgba(255,255,255,.2);
+        backdrop-filter: blur(10px);
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+      }
+      .drive-hud.show { display: flex; }
+      .drive-hud .kbd { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
+      .drive-hud-exit {
+        background: var(--orange); border: none; color: #fff; font-weight: 700;
+        font-size: .76rem; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      }
+      .enter-cab-prompt {
+        position: absolute;
+        z-index: 15;
+        background: rgba(249, 115, 22, .95);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: .76rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity .2s ease;
+        white-space: nowrap;
+      }
+      .enter-cab-prompt.show { opacity: 1; }
+
+      /* On-screen touch driving pad (shown on all pointer types while driving, essential on phones) */
+      .touch-drive-pad {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        z-index: 19;
+        display: none;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 14px 74px;
+        pointer-events: none;
+      }
+      .touch-drive-pad.show { display: flex; }
+      .pad-group {
+        display: flex;
+        gap: 10px;
+        pointer-events: auto;
+      }
+      .pad-group.pad-throttle { flex-direction: column; }
+      .pad-btn {
+        width: 58px; height: 58px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255,255,255,.35);
+        background: rgba(15, 34, 56, .72);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        font-size: 1.25rem;
+        display: flex; align-items: center; justify-content: center;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,0,0,.35);
+        transition: background .12s ease, transform .12s ease;
+      }
+      .pad-btn.pad-btn-accent { background: rgba(249, 115, 22, .85); border-color: rgba(255,255,255,.5); }
+      .pad-btn:active, .pad-btn.pressed {
+        background: var(--orange);
+        transform: scale(0.92);
+      }
+      @media (max-width: 760px) {
+        .touch-drive-pad { padding: 0 10px 64px; }
+        .pad-btn { width: 52px; height: 52px; font-size: 1.1rem; }
+        .drive-hud .kbd-only-desktop { display: none; }
+      }
+
       /* Hint Bar */
       .explorer-hint-bar {
         display: flex;
@@ -672,7 +759,7 @@
       <div class="explorer-header">
         <p class="eyebrow">3D Talking Locals &amp; Cultural Walk</p>
         <h1>Meet the Locals of <span>Punjab, Himachal &amp; J&amp;K</span></h1>
-        <p>Orbit realistic 3D tourist landmarks, tap any animated character to hear their local greeting (or switch to Hindi / English), and step aboard a Gopalson Travel cab.</p>
+        <p>Orbit realistic 3D tourist landmarks, tap any animated character to hear their Hindi greeting (or switch to Local/ English), and step aboard a Gopalson Travel cab — you can even drive it yourself.</p>
       </div>
 
       <div class="container">
@@ -700,16 +787,33 @@
               </div>
               <div class="hud-group">
                 <button class="hud-btn" id="btnTimeOfDay" title="Cycle lighting (Morning / Sunset / Night)"><i class="fa-solid fa-cloud-sun"></i> Sunset</button>
-                <button class="hud-btn active-tour" id="btnAutoTour" title="Auto-orbit camera"><i class="fa-solid fa-camera-rotate"></i> Orbit</button>
+                <button class="hud-btn" id="btnAutoTour" title="Auto-orbit camera"><i class="fa-solid fa-camera-rotate"></i> Orbit</button>
                 <button class="hud-btn" id="btnResetCam" title="Reset camera view"><i class="fa-solid fa-rotate-left"></i></button>
                 <button class="hud-btn" id="btnSpeakNow" title="Replay character voice"><i class="fa-solid fa-volume-high"></i> Speak</button>
                 <button class="hud-btn" id="btnMuteVoice" title="Toggle voice synthesis"><i class="fa-solid fa-microphone-lines"></i> Voice On</button>
+                <button class="hud-btn" id="btnEnterCab" title="Enter the taxi and drive"><i class="fa-solid fa-taxi"></i> Drive Cab</button>
               </div>
             </div>
 
             <div class="speech-badge" id="speechBadge"><i class="fa-solid fa-waveform-lines"></i> Speaking...</div>
             <div class="landmark-strip" id="landmarkStrip"></div>
             <div class="game-toast" id="sceneToast">Drag to orbit · Click the character to talk</div>
+            <div class="enter-cab-prompt" id="enterCabPrompt"><i class="fa-solid fa-car-side"></i> Click the cab to drive</div>
+            <div class="drive-hud" id="driveHud">
+              <span class="kbd-only-desktop"><span class="kbd">&#8593;</span><span class="kbd">&#8595;</span> Drive</span>
+              <span class="kbd-only-desktop"><span class="kbd">&#8592;</span><span class="kbd">&#8594;</span> Steer</span>
+              <button class="drive-hud-exit" id="btnExitCab">Exit Cab</button>
+            </div>
+            <div class="touch-drive-pad" id="touchDrivePad">
+              <div class="pad-group pad-steer">
+                <button type="button" class="pad-btn" id="padLeft" aria-label="Steer left"><i class="fa-solid fa-arrow-left"></i></button>
+                <button type="button" class="pad-btn" id="padRight" aria-label="Steer right"><i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="pad-group pad-throttle">
+                <button type="button" class="pad-btn pad-btn-accent" id="padGas" aria-label="Accelerate"><i class="fa-solid fa-arrow-up"></i></button>
+                <button type="button" class="pad-btn" id="padBrake" aria-label="Reverse or brake"><i class="fa-solid fa-arrow-down"></i></button>
+              </div>
+            </div>
           </div>
 
           <!-- Live Character Dialogue Card (Overlays bottom on Desktop, stacks cleanly below 3D canvas on Mobile) -->
@@ -720,8 +824,8 @@
                 <span class="char-name" id="charName">Sardar Gurpreet Singh</span>
                 <span class="char-role" id="charRole">Amritsar &amp; Pathankot Host</span>
                 <div class="lang-switcher" role="group" aria-label="Voice & dialogue language">
-                  <button type="button" class="lang-btn active" data-lang="local">Local</button>
-                  <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+                  <button type="button" class="lang-btn" data-lang="local">Local</button>
+                  <button type="button" class="lang-btn active" data-lang="hi">हिन्दी</button>
                   <button type="button" class="lang-btn" data-lang="en">English</button>
                 </div>
               </div>
@@ -743,7 +847,7 @@
             <span class="kbd-only"><span class="kbd">Drag</span> Orbit 360°</span>
             <span class="kbd-only"><span class="kbd">Scroll</span> Zoom</span>
             <span class="kbd-only"><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> Switch States</span>
-            <span><i class="fa-solid fa-volume-high" style="color:var(--orange)"></i> Tap character or “Speak” · Switch Local / हिन्दी / English</span>
+            <span><i class="fa-solid fa-volume-high" style="color:var(--orange)"></i> Tap character or “Speak” · Switch Local / हिन्दी / English · Click the cab or press <span class="kbd">E</span> to drive it</span>
           </div>
         </div>
       </div>
@@ -950,19 +1054,19 @@
       })();
     </script>
 
-    <!-- 3D CULTURAL EXPLORER + REALISTIC SCENES + MULTILINGUAL VOICE -->
+    <!-- 3D CULTURAL EXPLORER + REALISTIC SCENES + MULTILINGUAL VOICE + DRIVABLE CAB -->
     <script>
       (function() {
         const REGIONS = {
           punjab: {
             key: 'punjab',
             label: 'Punjab · Pathankot & Amritsar',
-            landmarks: ['Golden Temple', 'Amrit Sarovar', 'Sarson Fields'],
+            landmarks: ['Golden Temple', 'Amrit Sarovar', 'Sarson Fields', 'Wagah Border Gate', 'Qila Mubarak'],
             langLabels: { local: 'Punjabi (pa-IN)', hi: 'हिन्दी (hi-IN)', en: 'English (en-IN)' },
             speechLang: 'pa-IN',
             rate: 0.94,
             pitch: 0.9,
-            sky: { morning: 0x60a5fa, sunset: 0xd97706, night: 0x0f172a },
+            sky: { morning: [0x8ec9ff, 0xe9f6ff], sunset: [0xff8a3d, 0xffd9a0], night: [0x0a1530, 0x16213f] },
             fog: { morning: 0x93c5fd, sunset: 0xb45309, night: 0x1e293b },
             ground: 0x5c8a2f,
             accent: 0xf97316,
@@ -1025,12 +1129,12 @@
           himachal: {
             key: 'himachal',
             label: 'Himachal Pradesh · Dalhousie & Manali',
-            landmarks: ['Deodar Forest', 'Kath-Kuni Chalet', 'Snow Peaks'],
+            landmarks: ['Deodar Forest', 'Kath-Kuni Chalet', 'Snow Peaks', 'Christ Church', 'Khajjiar Meadow'],
             langLabels: { local: 'Himachali / Hindi (hi-IN)', hi: 'हिन्दी (hi-IN)', en: 'English (en-IN)' },
             speechLang: 'hi-IN',
             rate: 0.96,
             pitch: 1.15,
-            sky: { morning: 0x38bdf8, sunset: 0x0284c7, night: 0x0c192c },
+            sky: { morning: [0x7fd6ff, 0xe3f7ff], sunset: [0x2f7fd6, 0xaee0ff], night: [0x07101f, 0x111d33] },
             fog: { morning: 0xbae6fd, sunset: 0x0369a1, night: 0x1e293b },
             ground: 0x1e5c45,
             accent: 0x0d9488,
@@ -1093,12 +1197,12 @@
           jk: {
             key: 'jk',
             label: 'Jammu & Kashmir · Katra & Srinagar',
-            landmarks: ['Dal Lake', 'Shikara Boat', 'Chinar Trees'],
+            landmarks: ['Dal Lake', 'Shikara Boat', 'Chinar Trees', 'Mughal Garden', 'Houseboats'],
             langLabels: { local: 'Kashmiri / Urdu (ur-IN)', hi: 'हिन्दी (hi-IN)', en: 'English (en-IN)' },
             speechLang: 'ur-IN',
             rate: 0.92,
             pitch: 0.95,
-            sky: { morning: 0x475569, sunset: 0x6d28d9, night: 0x090f1d },
+            sky: { morning: [0x7a8ea8, 0xd8e3ee], sunset: [0x7c3aed, 0xd8b4fe], night: [0x050810, 0x0b1322] },
             fog: { morning: 0x64748b, sunset: 0x4c1d95, night: 0x1e293b },
             ground: 0x3b6073,
             accent: 0x38bdf8,
@@ -1164,12 +1268,13 @@
         const TIME_MODES = ['sunset', 'morning', 'night'];
         const visited = new Set(['punjab']);
         let currentKey = 'punjab';
-        let currentLang = 'local'; // 'local' | 'hi' | 'en'
+        let currentLang = 'hi'; // 'local' | 'hi' | 'en'
         let currentTimeMode = 'sunset';
-        let autoOrbit = true;
+        let autoOrbit = false;
         let voiceEnabled = true;
         let speakingTimer = null;
         let isSpeaking = false;
+        let driving = false;
 
         // DOM refs
         const wrap = document.getElementById('sceneCanvasWrap');
@@ -1186,6 +1291,15 @@
         const dialogueText = document.getElementById('dialogueText');
         const dialoguePrompts = document.getElementById('dialoguePrompts');
         const charBookBtn = document.getElementById('charBookBtn');
+        const btnEnterCab = document.getElementById('btnEnterCab');
+        const btnExitCab = document.getElementById('btnExitCab');
+        const driveHud = document.getElementById('driveHud');
+        const enterCabPrompt = document.getElementById('enterCabPrompt');
+        const touchDrivePad = document.getElementById('touchDrivePad');
+        const padLeft = document.getElementById('padLeft');
+        const padRight = document.getElementById('padRight');
+        const padGas = document.getElementById('padGas');
+        const padBrake = document.getElementById('padBrake');
 
         let toastTimer = null;
         function showToast(msg) {
@@ -1255,7 +1369,51 @@
 
         // Three.js Setup
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(REGIONS.punjab.sky[currentTimeMode]);
+
+        // Gradient sky dome built from a canvas texture (much more realistic than a flat color fill)
+        function makeSkyTexture(topHex, bottomHex) {
+          const c = document.createElement('canvas');
+          c.width = 2; c.height = 256;
+          const ctx = c.getContext('2d');
+          const top = '#' + topHex.toString(16).padStart(6, '0');
+          const bottom = '#' + bottomHex.toString(16).padStart(6, '0');
+          const grad = ctx.createLinearGradient(0, 0, 0, 256);
+          grad.addColorStop(0, top);
+          grad.addColorStop(1, bottom);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 2, 256);
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        }
+        const skyGeo = new THREE.SphereGeometry(110, 24, 16);
+        const skyMat = new THREE.MeshBasicMaterial({
+          map: makeSkyTexture(REGIONS.punjab.sky[currentTimeMode][0], REGIONS.punjab.sky[currentTimeMode][1]),
+          side: THREE.BackSide, fog: false, depthWrite: false
+        });
+        const skyDome = new THREE.Mesh(skyGeo, skyMat);
+        scene.add(skyDome);
+
+        // Drifting low clouds (simple flattened spheres grouped into puffs)
+        const cloudGroup = new THREE.Group();
+        const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+        for (let i = 0; i < 9; i++) {
+          const puff = new THREE.Group();
+          const parts = 3 + (i % 3);
+          for (let j = 0; j < parts; j++) {
+            const s = new THREE.Mesh(new THREE.SphereGeometry(1.1 + Math.random() * 0.9, 8, 8), cloudMat);
+            s.position.set(j * 1.5 - parts * 0.7, Math.random() * 0.4, Math.random() * 0.8);
+            s.scale.y = 0.55;
+            puff.add(s);
+          }
+          const ang = (i / 9) * Math.PI * 2;
+          const rad = 34 + (i % 3) * 10;
+          puff.position.set(Math.cos(ang) * rad, 15 + (i % 4) * 3, Math.sin(ang) * rad);
+          puff.userData.speed = 0.15 + Math.random() * 0.2;
+          cloudGroup.add(puff);
+        }
+        scene.add(cloudGroup);
+
         scene.fog = new THREE.FogExp2(REGIONS.punjab.fog[currentTimeMode], 0.015);
 
         const camera = new THREE.PerspectiveCamera(48, wrap.clientWidth / wrap.clientHeight, 0.1, 240);
@@ -1278,26 +1436,75 @@
         warmPoint.position.set(0, 4.2, -3.5);
         scene.add(warmPoint);
 
-        // Ground & Scenic Plaza
-        const groundMat = new THREE.MeshLambertMaterial({ color: REGIONS.punjab.ground });
+        // Ground & Scenic Plaza with a simple cobblestone-style texture for realism
+        function makeGroundTexture(baseHex) {
+          const c = document.createElement('canvas');
+          c.width = 128; c.height = 128;
+          const ctx = c.getContext('2d');
+          const base = '#' + baseHex.toString(16).padStart(6, '0');
+          ctx.fillStyle = base;
+          ctx.fillRect(0, 0, 128, 128);
+          for (let i = 0; i < 260; i++) {
+            ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.08})`;
+            ctx.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(10, 10);
+          return tex;
+        }
+        const groundMat = new THREE.MeshLambertMaterial({ color: REGIONS.punjab.ground, map: makeGroundTexture(REGIONS.punjab.ground) });
         const ground = new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 0.5, 48), groundMat);
         ground.position.y = -0.25;
         scene.add(ground);
 
-        const plaza = new THREE.Mesh(
-          new THREE.CylinderGeometry(5.6, 5.9, 0.18, 40),
-          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 })
-        );
+        const plazaMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.75, map: makeGroundTexture(0x475569) });
+        const plaza = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.7, 0.18, 40), plazaMat);
         plaza.position.y = 0.08;
         scene.add(plaza);
 
+        // Paved road ring the cab drives on
+        const roadMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.9, map: makeGroundTexture(0x1f2937) });
+        const road = new THREE.Mesh(new THREE.RingGeometry(9.2, 12.4, 56), roadMat);
+        road.rotation.x = -Math.PI / 2;
+        road.position.y = 0.05;
+        scene.add(road);
+        const laneMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        for (let i = 0; i < 28; i++) {
+          const a = (i / 28) * Math.PI * 2;
+          const dash = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.02, 0.12), laneMat);
+          dash.position.set(Math.cos(a) * 10.8, 0.07, Math.sin(a) * 10.8);
+          dash.rotation.y = -a;
+          scene.add(dash);
+        }
+
         const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(5.65, 0.12, 12, 48),
+          new THREE.TorusGeometry(6.45, 0.12, 12, 48),
           new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x441a03, roughness: 0.4 })
         );
         ring.rotation.x = Math.PI / 2;
         ring.position.y = 0.18;
         scene.add(ring);
+
+        // Street lamps around the plaza for a lived-in, realistic touch
+        const lampGroup = new THREE.Group();
+        const lampPoleMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.6 });
+        const lampGlowMat = new THREE.MeshBasicMaterial({ color: 0xfff3c4 });
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const lamp = new THREE.Group();
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.4, 8), lampPoleMat);
+          pole.position.y = 1.7;
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), lampGlowMat);
+          head.position.y = 3.4;
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 6), lampPoleMat);
+          arm.rotation.z = Math.PI / 2;
+          arm.position.set(0.22, 3.3, 0);
+          lamp.add(pole, head, arm);
+          lamp.position.set(Math.cos(a) * 13.2, 0, Math.sin(a) * 13.2);
+          lampGroup.add(lamp);
+        }
+        scene.add(lampGroup);
 
         // =====================================================
         // STATE-SPECIFIC REALISTIC LANDMARK GROUPS
@@ -1308,7 +1515,7 @@
           jk: new THREE.Group()
         };
 
-        // 1. PUNJAB: Golden Temple Sanctum + Amrit Sarovar Pool + Sarson Fields
+        // 1. PUNJAB: Golden Temple Sanctum + Amrit Sarovar Pool + Sarson Fields + Wagah Gate + Qila Mubarak
         (function buildPunjab() {
           const g = landmarkGroups.punjab;
           const poolMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.12, metalness: 0.35, transparent: true, opacity: 0.85 });
@@ -1321,11 +1528,14 @@
           border.position.set(0, -0.05, -10.5);
           g.add(border);
 
-          // Golden Temple (Harmandir Sahib)
-          const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.72, roughness: 0.24, emissive: 0x3b2400 });
+          // Golden Temple (Harmandir Sahib) with carved-look banding
+          const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.78, roughness: 0.2, emissive: 0x3b2400 });
           const sanctum = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.6), goldMat);
           sanctum.position.set(0, 1.5, -10.5);
           g.add(sanctum);
+          const sanctumBand = new THREE.Mesh(new THREE.BoxGeometry(4.75, 0.3, 4.75), new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.6, roughness: 0.3 }));
+          sanctumBand.position.set(0, 2.55, -10.5);
+          g.add(sanctumBand);
 
           const mainDome = new THREE.Mesh(new THREE.SphereGeometry(1.65, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.65), goldMat);
           mainDome.position.set(0, 2.95, -10.5);
@@ -1345,19 +1555,52 @@
           bridge.position.set(0, 0.14, -7.2);
           g.add(bridge);
 
+          // Wagah Border-style ceremonial gate
+          const gateMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.6 });
+          const gateL = new THREE.Mesh(new THREE.BoxGeometry(0.6, 4.4, 0.6), gateMat);
+          gateL.position.set(-13.5, 2.2, 4);
+          const gateR = gateL.clone(); gateR.position.x = -10.3;
+          const gateTop = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.5, 0.6), gateMat);
+          gateTop.position.set(-11.9, 4.4, 4);
+          const gateArch = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.15, 8, 16, Math.PI), gateMat);
+          gateArch.position.set(-11.9, 4.4, 4);
+          gateArch.rotation.z = Math.PI;
+          g.add(gateL, gateR, gateTop, gateArch);
+
+          // Qila Mubarak style fort wall block with battlements
+          const fortMat = new THREE.MeshLambertMaterial({ color: 0xb45309 });
+          const fortBase = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.1, 2.4), fortMat);
+          fortBase.position.set(12.5, 1.55, 3.5);
+          g.add(fortBase);
+          for (let i = 0; i < 6; i++) {
+            const merlon = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), fortMat);
+            merlon.position.set(10.2 + i * 0.95, 3.35, 3.5);
+            g.add(merlon);
+          }
+          const fortTower = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 3.8, 10), fortMat);
+          fortTower.position.set(15.2, 1.9, 3.5);
+          const fortDome = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.1, 10), new THREE.MeshLambertMaterial({ color: 0xfbbf24 }));
+          fortDome.position.set(15.2, 4.3, 3.5);
+          g.add(fortTower, fortDome);
+
           // Mustard (Sarson) Field Clusters
           const sarsonMat = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
+          const stemMat = new THREE.MeshLambertMaterial({ color: 0x4d7c0f });
           for (let i = 0; i < 24; i++) {
             const side = i % 2 === 0 ? -1 : 1;
+            const clump = new THREE.Group();
             const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75 + (i % 3) * 0.25, 0), sarsonMat);
-            tuft.position.set(side * (7.5 + (i % 4) * 2.2), 0.35, -3 + (i % 6) * 2.0 - 4);
-            tuft.scale.y = 0.55;
-            g.add(tuft);
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.9, 6), stemMat);
+            stem.position.y = -0.45;
+            clump.add(tuft, stem);
+            clump.position.set(side * (16 + (i % 4) * 2.2), 0.7, -3 + (i % 6) * 2.0 - 4);
+            clump.scale.y = 0.6;
+            g.add(clump);
           }
           scene.add(g);
         })();
 
-        // 2. HIMACHAL: Layered Deodar Pine Forest + Kath-Kuni Mountain Chalet + Prayer Flags
+        // 2. HIMACHAL: Layered Deodar Pine Forest + Kath-Kuni Mountain Chalet + Prayer Flags + Christ Church + Meadow
         (function buildHimachal() {
           const g = landmarkGroups.himachal;
           const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c3a21 });
@@ -1367,7 +1610,7 @@
 
           for (let i = 0; i < 18; i++) {
             const angle = Math.PI * 0.85 + (i / 17) * Math.PI * 1.3;
-            const rad = 8.5 + (i % 3) * 3.8;
+            const rad = 14.5 + (i % 3) * 3.8;
             const tx = Math.cos(angle) * rad;
             const tz = Math.sin(angle) * rad - 2.5;
             const tree = new THREE.Group();
@@ -1391,21 +1634,44 @@
           const stoneMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
           const roofMat = new THREE.MeshLambertMaterial({ color: 0x0f766e });
           const base = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 3.2), stoneMat);
-          base.position.set(-6.5, 0.7, -8.5);
+          base.position.set(-13.5, 0.7, -8.5);
           const upper = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.5, 3.5), woodMat);
-          upper.position.set(-6.5, 2.1, -8.5);
+          upper.position.set(-13.5, 2.1, -8.5);
           const roof = new THREE.Mesh(new THREE.ConeGeometry(3.5, 2.2, 4), roofMat);
-          roof.position.set(-6.5, 3.85, -8.5);
+          roof.position.set(-13.5, 3.85, -8.5);
           roof.rotation.y = Math.PI / 4;
           const win = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.7, 0.1), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-          win.position.set(-6.5, 2.1, -6.72);
+          win.position.set(-13.5, 2.1, -6.72);
           g.add(base, upper, roof, win);
+
+          // Christ Church, Dalhousie style steepled stone chapel
+          const churchStone = new THREE.MeshLambertMaterial({ color: 0xcbb994 });
+          const churchRoof = new THREE.MeshLambertMaterial({ color: 0x7f1d1d });
+          const nave = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.6, 5.2), churchStone);
+          nave.position.set(13.5, 1.3, -6.5);
+          const naveRoof = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 2.1, 1.8, 4), churchRoof);
+          naveRoof.rotation.y = Math.PI / 4;
+          naveRoof.position.set(13.5, 3.5, -6.5);
+          const steeple = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 2.4, 8), churchStone);
+          steeple.position.set(13.5, 3.9, -8.7);
+          const spire = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.6, 8), churchRoof);
+          spire.position.set(13.5, 5.9, -8.7);
+          const rose = new THREE.Mesh(new THREE.CircleGeometry(0.45, 16), new THREE.MeshBasicMaterial({ color: 0x93c5fd }));
+          rose.position.set(13.5, 2.0, -3.92);
+          g.add(nave, naveRoof, steeple, spire, rose);
+
+          // Khajjiar-style open meadow patch
+          const meadowMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
+          const meadow = new THREE.Mesh(new THREE.CircleGeometry(4.2, 28), meadowMat);
+          meadow.rotation.x = -Math.PI / 2;
+          meadow.position.set(6, 0.06, 9.5);
+          g.add(meadow);
 
           // Prayer flags line
           const colors = [0x3b82f6, 0xf8fafc, 0xef4444, 0x22c55e, 0xeab308];
           for (let i = 0; i < 9; i++) {
             const flag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.04), new THREE.MeshBasicMaterial({ color: colors[i % 5] }));
-            flag.position.set(-4.2 + i * 1.05, 4.1 - Math.sin((i / 8) * Math.PI) * 0.45, -5.2);
+            flag.position.set(-11.2 + i * 1.05, 4.1 - Math.sin((i / 8) * Math.PI) * 0.45, -5.2);
             g.add(flag);
           }
 
@@ -1413,7 +1679,7 @@
           scene.add(g);
         })();
 
-        // 3. JAMMU & KASHMIR: Dal Lake + Shikara Boat + Chinar Trees
+        // 3. JAMMU & KASHMIR: Dal Lake + Shikara Boat + Chinar Trees + Mughal Garden + Houseboats
         (function buildJK() {
           const g = landmarkGroups.jk;
           const lakeMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.08, metalness: 0.45, transparent: true, opacity: 0.88 });
@@ -1445,11 +1711,41 @@
           g.add(shikara);
           landmarkGroups.shikara = shikara;
 
+          // Houseboats moored along the shoreline
+          const houseboatWood = new THREE.MeshLambertMaterial({ color: 0x92400e });
+          const houseboatRoof = new THREE.MeshLambertMaterial({ color: 0x7c2d12 });
+          [[-9.5, -14.5], [-7.2, -15.4]].forEach((pos) => {
+            const hb = new THREE.Group();
+            const hull2 = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.4, 1.3), houseboatWood);
+            hull2.position.y = 0.26;
+            const cabin = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.9, 1.1), houseboatWood);
+            cabin.position.y = 0.9;
+            const roof2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 1.3), houseboatRoof);
+            roof2.position.y = 1.4;
+            hb.add(hull2, cabin, roof2);
+            hb.position.set(pos[0], 0.05, pos[1]);
+            g.add(hb);
+          });
+
+          // Mughal-garden style stepped terrace with fountain
+          const terraceMat = new THREE.MeshLambertMaterial({ color: 0x78716c });
+          const grassMat = new THREE.MeshLambertMaterial({ color: 0x15803d });
+          for (let i = 0; i < 3; i++) {
+            const step = new THREE.Mesh(new THREE.BoxGeometry(6 - i * 1.2, 0.3, 2.4), terraceMat);
+            step.position.set(13.5, 0.15 + i * 0.32, 2 + i * 2.6);
+            const grass = new THREE.Mesh(new THREE.BoxGeometry(5.4 - i * 1.2, 0.05, 2.0), grassMat);
+            grass.position.set(13.5, 0.33 + i * 0.32, 2 + i * 2.6);
+            g.add(step, grass);
+          }
+          const fountain = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 0.4, 16), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.2 }));
+          fountain.position.set(13.5, 0.6, 9.5);
+          g.add(fountain);
+
           // Chinar Autumn Trees
           const chinarMat1 = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
           const chinarMat2 = new THREE.MeshLambertMaterial({ color: 0xea580c });
           const trunkMat = new THREE.MeshLambertMaterial({ color: 0x451a03 });
-          [[-8.5, -5.5], [8.2, -5.2], [-10.5, -10.5], [9.5, -10.2]].forEach((pos, idx) => {
+          [[-14.5, -5.5], [14.2, -5.2], [-16.5, -10.5], [15.5, -10.2]].forEach((pos, idx) => {
             const t = new THREE.Group();
             const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.38, 3.0, 8), trunkMat);
             trunk.position.y = 1.5;
@@ -1470,7 +1766,7 @@
         const snowMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
         for (let i = 0; i < 16; i++) {
           const angle = (i / 16) * Math.PI * 2;
-          const dist = 28 + (i % 3) * 6;
+          const dist = 34 + (i % 3) * 6;
           const h = 15 + (i % 4) * 5;
           const m = new THREE.Mesh(new THREE.ConeGeometry(8.5, h, 5), mtnMat);
           m.position.set(Math.cos(angle) * dist, h / 2 - 1.2, Math.sin(angle) * dist);
@@ -1495,9 +1791,11 @@
         const particles = new THREE.Points(pGeo, pMat);
         scene.add(particles);
 
-        // Gopalson Travel 3D Taxi Parked Nearby with Headlights
+        // =====================================================
+        // Gopalson Travel 3D Taxi — now a drivable vehicle
+        // =====================================================
         const cab = new THREE.Group();
-        const cabWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.15 });
+        const cabWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.2 });
         const cabTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.35 });
         const cabOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x441900, roughness: 0.3 });
         const cabDark = new THREE.MeshStandardMaterial({ color: 0x0f2238, roughness: 0.5 });
@@ -1515,26 +1813,44 @@
         const hlL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), hlMat);
         hlL.position.set(-0.68, 0.72, 2.0);
         const hlR = hlL.clone(); hlR.position.x = 0.68;
-        cab.add(cabBody, cabBand, cabTop, cabGlass, cabSign, hlL, hlR);
+        const tlMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+        const tlL = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), tlMat);
+        tlL.position.set(-0.68, 0.72, -2.0);
+        const tlR = tlL.clone(); tlR.position.x = 0.68;
+        const headlightSpot1 = new THREE.SpotLight(0xfff3c4, 0, 9, Math.PI / 6, 0.5);
+        headlightSpot1.position.set(-0.4, 0.75, 2.0);
+        const headlightSpot2 = headlightSpot1.clone();
+        headlightSpot2.position.set(0.4, 0.75, 2.0);
+        cab.add(cabBody, cabBand, cabTop, cabGlass, cabSign, hlL, hlR, tlL, tlR, headlightSpot1, headlightSpot2);
+        const wheels = [];
         [[-1.02, 0.38, -1.2], [1.02, 0.38, -1.2], [-1.02, 0.38, 1.2], [1.02, 0.38, 1.2]].forEach(p => {
           const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 14), cabDark);
           w.rotation.z = Math.PI / 2;
           w.position.set(p[0], p[1], p[2]);
           cab.add(w);
+          wheels.push(w);
         });
-        cab.position.set(4.5, 0.14, -2.0);
-        cab.rotation.y = -0.58;
+        cab.position.set(10.8, 0.14, 0);
+        cab.rotation.y = -Math.PI / 2;
         scene.add(cab);
 
-        // Articulated 3D Character (Upgraded Details)
+        // Cab driving physics state
+        const cabState = { speed: 0, heading: cab.rotation.y };
+        const keysDown = {};
+        window.addEventListener('keydown', e => { keysDown[e.key] = true; });
+        window.addEventListener('keyup', e => { keysDown[e.key] = false; });
+
+        // Articulated 3D Character (Upgraded Details: layered clothing, jewelry, regional texture bands)
         const characterGroup = new THREE.Group();
         const skinMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.skin, roughness: 0.65 });
         const outfitMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.outfit, roughness: 0.75 });
+        const outfitTrimMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5, metalness: 0.15 });
         const shawlMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.shawl, roughness: 0.7 });
         const headgearMat = new THREE.MeshStandardMaterial({ color: REGIONS.punjab.turbanOrCap, roughness: 0.6 });
         const hairMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
         const mouthMat = new THREE.MeshBasicMaterial({ color: 0x7f1d1d });
+        const jewelryMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.75, roughness: 0.25 });
 
         // Legs + Footwear
         const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 1.15, 12), hairMat);
@@ -1545,31 +1861,54 @@
         const shoeR = shoeL.clone(); shoeR.position.x = 0.22;
         characterGroup.add(legL, legR, shoeL, shoeR);
 
-        // Torso
+        // Torso with a layered regional vest / kurta look
         const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.48, 1.35, 18), outfitMat);
         torso.position.y = 1.78;
         characterGroup.add(torso);
+        const vestTrim = new THREE.Mesh(new THREE.CylinderGeometry(0.405, 0.405, 0.16, 18), outfitTrimMat);
+        vestTrim.position.y = 2.32;
+        characterGroup.add(vestTrim);
+        const waistband = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.14, 18), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 }));
+        waistband.position.y = 1.16;
+        characterGroup.add(waistband);
+        // Embroidered front panel strip (regional pattern cue)
+        const frontPanel = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.0, 0.04), outfitTrimMat);
+        frontPanel.position.set(0, 1.78, 0.44);
+        characterGroup.add(frontPanel);
 
         // Shawl / Dupatta / Scarf
         const shawl = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.11, 10, 22), shawlMat);
         shawl.rotation.x = Math.PI / 2.4;
         shawl.position.y = 2.28;
         characterGroup.add(shawl);
+        const shawlTail = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.9, 0.04), shawlMat);
+        shawlTail.position.set(-0.35, 1.55, -0.25);
+        shawlTail.rotation.z = 0.18;
+        characterGroup.add(shawlTail);
+
+        // Neck jewelry / mala
+        const neckpiece = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.03, 8, 16), jewelryMat);
+        neckpiece.rotation.x = Math.PI / 2;
+        neckpiece.position.y = 2.42;
+        characterGroup.add(neckpiece);
 
         // Arms (welcoming gesture)
         const armLPivot = new THREE.Group();
         armLPivot.position.set(-0.5, 2.32, 0);
         const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.95, 10), outfitMat);
         armL.position.y = -0.45;
+        const cuffL = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.1, 10), outfitTrimMat);
+        cuffL.position.y = -0.88;
         const handL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), skinMat);
         handL.position.y = -0.95;
-        armLPivot.add(armL, handL);
+        armLPivot.add(armL, cuffL, handL);
 
         const armRPivot = new THREE.Group();
         armRPivot.position.set(0.5, 2.32, 0);
         const armR = armL.clone();
+        const cuffR = cuffL.clone();
         const handR = handL.clone();
-        armRPivot.add(armR, handR);
+        armRPivot.add(armR, cuffR, handR);
         characterGroup.add(armLPivot, armRPivot);
 
         // Head Group
@@ -1579,6 +1918,12 @@
         headSphere.scale.set(0.95, 1.08, 0.96);
         headSphere.position.y = 0.36;
         headGroup.add(headSphere);
+
+        // Ears
+        const earL = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), skinMat);
+        earL.position.set(-0.4, 0.38, 0.02);
+        const earR = earL.clone(); earR.position.x = 0.4;
+        headGroup.add(earL, earR);
 
         // Eyes + Eyebrows
         const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), eyeMat);
@@ -1600,7 +1945,7 @@
         mouthMesh.position.set(0, 0.21, 0.37);
         headGroup.add(mouthMesh);
 
-        // Regional Headgear Variants
+        // Regional Headgear Variants + decorative band layers
         const headgear = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.62), headgearMat);
         headgear.position.set(0, 0.58, -0.02);
         headgear.rotation.x = -0.15;
@@ -1609,6 +1954,16 @@
         const capBand = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.12, 18), shawlMat);
         capBand.position.set(0, 0.63, 0);
         headGroup.add(capBand);
+
+        // Extra turban wrap rings (Punjab) for a fuller pagri silhouette
+        const turbanWrap1 = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.06, 10, 20), headgearMat);
+        turbanWrap1.rotation.x = Math.PI / 2;
+        turbanWrap1.position.set(0, 0.74, -0.02);
+        headGroup.add(turbanWrap1);
+        const turbanFan = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.32, 8), headgearMat);
+        turbanFan.position.set(0.12, 0.98, -0.08);
+        turbanFan.rotation.z = -0.3;
+        headGroup.add(turbanFan);
 
         characterGroup.add(headGroup);
         characterGroup.position.set(-0.35, 0.16, 0.2);
@@ -1619,14 +1974,18 @@
           if (currentTimeMode === 'morning') {
             hemi.intensity = 1.15; dir.intensity = 1.35; warmPoint.intensity = 0.25;
             dir.color.setHex(0xffffff);
+            headlightSpot1.intensity = 0; headlightSpot2.intensity = 0;
           } else if (currentTimeMode === 'sunset') {
             hemi.intensity = 0.95; dir.intensity = 1.15; warmPoint.intensity = 0.9;
             dir.color.setHex(0xffd6a5);
+            headlightSpot1.intensity = 0; headlightSpot2.intensity = 0;
           } else {
             hemi.intensity = 0.45; dir.intensity = 0.4; warmPoint.intensity = 1.65;
             dir.color.setHex(0x93c5fd);
+            headlightSpot1.intensity = 1.4; headlightSpot2.intensity = 1.4;
           }
-          scene.background.setHex(r.sky[currentTimeMode]);
+          skyMat.map = makeSkyTexture(r.sky[currentTimeMode][0], r.sky[currentTimeMode][1]);
+          skyMat.map.needsUpdate = true;
           scene.fog.color.setHex(r.fog[currentTimeMode]);
         }
 
@@ -1689,6 +2048,8 @@
           headgearMat.color.setHex(r.turbanOrCap);
           beard.visible = r.hasBeard;
           capBand.visible = (r.headgearType === 'pahadi');
+          turbanWrap1.visible = (r.headgearType === 'turban');
+          turbanFan.visible = (r.headgearType === 'turban');
           headgear.scale.set(
             r.headgearType === 'turban' ? 1.08 : 0.96,
             r.headgearType === 'turban' ? 1.15 : 0.85,
@@ -1760,7 +2121,75 @@
           if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
         });
 
-        // Orbit Drag + Raycast Click on Character
+        // =====================================================
+        // GTA-style "enter the cab, sit and drive" mechanic
+        // =====================================================
+        function enterCab() {
+          if (driving) return;
+          driving = true;
+          autoOrbit = false;
+          btnAutoTour.classList.remove('active-tour');
+          characterGroup.visible = false;
+          btnEnterCab.classList.add('drive-active');
+          driveHud.classList.add('show');
+          touchDrivePad.classList.add('show');
+          enterCabPrompt.classList.remove('show');
+          showToast('You hopped in the cab — drive with arrow keys / WASD, or the on-screen pad on touch');
+        }
+        function exitCab() {
+          if (!driving) return;
+          driving = false;
+          btnEnterCab.classList.remove('drive-active');
+          driveHud.classList.remove('show');
+          touchDrivePad.classList.remove('show');
+          Object.keys(keysDown).forEach(k => { keysDown[k] = false; });
+          // Place character standing just beside the parked cab
+          characterGroup.visible = true;
+          const besideX = cab.position.x + Math.cos(cab.rotation.y + Math.PI / 2) * 1.6;
+          const besideZ = cab.position.z + Math.sin(cab.rotation.y + Math.PI / 2) * 1.6;
+          characterGroup.position.set(besideX, 0.16, besideZ);
+          cabState.speed = 0;
+          showToast('Stepped out of the cab');
+        }
+        btnEnterCab.addEventListener('click', () => { driving ? exitCab() : enterCab(); });
+        btnExitCab.addEventListener('click', exitCab);
+
+        // Touch / pointer driving pad — works with touch, mouse, and pen alike,
+        // and drives the cab through the same keysDown flags the keyboard controls use.
+        function bindPadButton(el, key) {
+          if (!el) return;
+          const press = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            keysDown[key] = true;
+            el.classList.add('pressed');
+            try { el.setPointerCapture(e.pointerId); } catch (err) {}
+          };
+          const release = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            keysDown[key] = false;
+            el.classList.remove('pressed');
+          };
+          el.addEventListener('pointerdown', press);
+          el.addEventListener('pointerup', release);
+          el.addEventListener('pointercancel', release);
+          el.addEventListener('pointerleave', release);
+          el.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
+        bindPadButton(padGas, 'ArrowUp');
+        bindPadButton(padBrake, 'ArrowDown');
+        bindPadButton(padLeft, 'ArrowLeft');
+        bindPadButton(padRight, 'ArrowRight');
+        window.addEventListener('keydown', (e) => {
+          if (e.key === '1') applyRegion('punjab', true);
+          else if (e.key === '2') applyRegion('himachal', true);
+          else if (e.key === '3') applyRegion('jk', true);
+          else if (e.key.toLowerCase() === 'e' && !driving) enterCab();
+          else if (e.key === 'Escape' && driving) exitCab();
+        });
+
+        // Orbit Drag + Raycast Click on Character or Cab
         let dragging = false, moved = false, lastX = 0, lastY = 0;
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
@@ -1774,8 +2203,10 @@
           const dx = e.clientX - lastX;
           const dy = e.clientY - lastY;
           if (Math.hypot(dx, dy) > 4) moved = true;
-          camYaw -= dx * 0.007;
-          camPitch = Math.max(0.08, Math.min(0.82, camPitch + dy * 0.005));
+          if (!driving) {
+            camYaw -= dx * 0.007;
+            camPitch = Math.max(0.08, Math.min(0.82, camPitch + dy * 0.005));
+          }
           lastX = e.clientX; lastY = e.clientY;
         });
         window.addEventListener('pointerup', (e) => {
@@ -1786,20 +2217,18 @@
             pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
             pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
             raycaster.setFromCamera(pointer, camera);
-            const hits = raycaster.intersectObjects(characterGroup.children, true);
-            if (hits.length > 0) speakText(REGIONS[currentKey]);
+            if (!driving) {
+              const charHits = raycaster.intersectObjects(characterGroup.children, true);
+              if (charHits.length > 0) { speakText(REGIONS[currentKey]); return; }
+              const cabHits = raycaster.intersectObjects(cab.children, true);
+              if (cabHits.length > 0) { enterCab(); return; }
+            }
           }
         });
         wrap.addEventListener('wheel', (e) => {
           e.preventDefault();
-          camDist = Math.max(6.2, Math.min(18.5, camDist + e.deltaY * 0.008));
+          if (!driving) camDist = Math.max(6.2, Math.min(18.5, camDist + e.deltaY * 0.008));
         }, { passive: false });
-
-        window.addEventListener('keydown', (e) => {
-          if (e.key === '1') applyRegion('punjab', true);
-          else if (e.key === '2') applyRegion('himachal', true);
-          else if (e.key === '3') applyRegion('jk', true);
-        });
 
         window.addEventListener('resize', () => {
           const w = wrap.clientWidth, h = wrap.clientHeight;
@@ -1820,12 +2249,63 @@
           const r = REGIONS[currentKey];
           groundMat.color.lerp(new THREE.Color(r.ground), dt * 2.2);
 
-          if (autoOrbit && !dragging) camYaw += dt * 0.22;
-          const target = new THREE.Vector3(0.2, 1.9, -0.5);
-          camera.position.x = target.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
-          camera.position.y = target.y + Math.sin(camPitch) * camDist;
-          camera.position.z = target.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
-          camera.lookAt(target);
+          // Drift the clouds slowly across the sky
+          cloudGroup.children.forEach(puff => {
+            puff.position.x += Math.cos(now * 0.00003 * puff.userData.speed) * 0.002;
+            puff.rotation.y += dt * 0.01 * puff.userData.speed;
+          });
+
+          // Show / hide the "click cab to drive" prompt when looking near the cab, only when not already driving
+          if (!driving) {
+            const camDistToCab = camera.position.distanceTo(cab.position);
+            if (camDistToCab < 9) {
+              const v = cab.position.clone().project(camera);
+              const rect = wrap.getBoundingClientRect();
+              const x = (v.x * 0.5 + 0.5) * rect.width;
+              const y = (-v.y * 0.5 + 0.5) * rect.height;
+              enterCabPrompt.style.left = (x - 70) + 'px';
+              enterCabPrompt.style.top = (y - 60) + 'px';
+              enterCabPrompt.classList.add('show');
+            } else {
+              enterCabPrompt.classList.remove('show');
+            }
+          }
+
+          if (driving) {
+            // Simple arcade driving physics: accelerate / brake / steer
+            const accel = (keysDown['ArrowUp'] || keysDown['w'] || keysDown['W']) ? 1
+                        : (keysDown['ArrowDown'] || keysDown['s'] || keysDown['S']) ? -1 : 0;
+            const steer = (keysDown['ArrowLeft'] || keysDown['a'] || keysDown['A']) ? 1
+                        : (keysDown['ArrowRight'] || keysDown['d'] || keysDown['D']) ? -1 : 0;
+            cabState.speed += accel * dt * 4.2;
+            cabState.speed *= 0.965;
+            cabState.speed = Math.max(-3.2, Math.min(6.5, cabState.speed));
+            if (Math.abs(cabState.speed) > 0.05) {
+              cab.rotation.y += steer * dt * 1.6 * Math.sign(cabState.speed || 1) * (Math.min(Math.abs(cabState.speed), 3) / 3);
+            }
+            cab.position.x += Math.sin(cab.rotation.y) * cabState.speed * dt;
+            cab.position.z += Math.cos(cab.rotation.y) * cabState.speed * dt;
+            const distFromCenter = Math.hypot(cab.position.x, cab.position.z);
+            if (distFromCenter > 19) {
+              const sc = 19 / distFromCenter;
+              cab.position.x *= sc; cab.position.z *= sc;
+              cabState.speed *= 0.4;
+            }
+            wheels.forEach(w => { w.rotation.x -= cabState.speed * dt * 2.2; });
+
+            // Chase camera follows behind the cab
+            const behindX = cab.position.x - Math.sin(cab.rotation.y) * 6.2;
+            const behindZ = cab.position.z - Math.cos(cab.rotation.y) * 6.2;
+            camera.position.lerp(new THREE.Vector3(behindX, cab.position.y + 3.2, behindZ), dt * 4);
+            camera.lookAt(cab.position.x, cab.position.y + 0.8, cab.position.z);
+          } else {
+            if (autoOrbit && !dragging) camYaw += dt * 0.22;
+            const target = new THREE.Vector3(0.2, 1.9, -0.5);
+            camera.position.x = target.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+            camera.position.y = target.y + Math.sin(camPitch) * camDist;
+            camera.position.z = target.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+            camera.lookAt(target);
+          }
 
           // Animate Shikara bobbing in J&K
           if (landmarkGroups.shikara) {
@@ -1844,13 +2324,15 @@
           }
           posAttr.needsUpdate = true;
 
-          // Character breathing, blinking, waving & lip-sync
-          const breath = Math.sin(now * 0.003) * 0.04;
-          characterGroup.position.y = 0.16 + breath;
-          armRPivot.rotation.z = isSpeaking ? -1.08 + Math.sin(now * 0.014) * 0.3 : -0.24 + Math.sin(now * 0.0025) * 0.06;
-          armLPivot.rotation.z = isSpeaking ? 0.65 + Math.cos(now * 0.012) * 0.18 : 0.2;
-          headGroup.rotation.y = isSpeaking ? Math.sin(now * 0.009) * 0.14 : Math.sin(now * 0.0018) * 0.08;
-          mouthMesh.scale.y = isSpeaking ? 1.2 + Math.abs(Math.sin(now * 0.026)) * 2.8 : 0.55;
+          // Character breathing, blinking, waving & lip-sync (only while not driving)
+          if (!driving) {
+            const breath = Math.sin(now * 0.003) * 0.04;
+            characterGroup.position.y = 0.16 + breath;
+            armRPivot.rotation.z = isSpeaking ? -1.08 + Math.sin(now * 0.014) * 0.3 : -0.24 + Math.sin(now * 0.0025) * 0.06;
+            armLPivot.rotation.z = isSpeaking ? 0.65 + Math.cos(now * 0.012) * 0.18 : 0.2;
+            headGroup.rotation.y = isSpeaking ? Math.sin(now * 0.009) * 0.14 : Math.sin(now * 0.0018) * 0.08;
+            mouthMesh.scale.y = isSpeaking ? 1.2 + Math.abs(Math.sin(now * 0.026)) * 2.8 : 0.55;
+          }
 
           const blink = Math.sin(now * 0.0012) > 0.992 ? 0.15 : 1.0;
           eyeL.scale.y = blink; eyeR.scale.y = blink;
